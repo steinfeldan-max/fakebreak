@@ -455,6 +455,9 @@
   .disclaimer { font-size: 14px; color: #C9C4F2; text-align: center; line-height: 1.5; }
   /* "Not 100% accurate" notice: on the welcome screen, both homes and the simple result */
   .accuracy-note { background: var(--amber-soft); color: var(--amber-dark); border-radius: 12px; padding: 10px 12px; font-size: 15px; line-height: 1.45; text-align: center; }
+  /* "Still in development" line next to the recording buttons */
+  .rec-beta { font-size: 15px; line-height: 1.4; color: var(--amber-dark); text-align: center; margin-top: -6px; }
+  .rec-beta.dark, #record.pro .rec-beta { color: #FAC775; }
   .accuracy-note.dark { background: rgba(239, 159, 39, .16); color: #FAC775; }
   .badge-live { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green-dark); margin-top: 6px; }
 
@@ -559,6 +562,7 @@
       <span data-t="home.drop"></span>
     </div>
     <button class="btn btn-text-simple" onclick="openRecord()" data-t="home.record"></button>
+    <p class="rec-beta" data-t="rec.beta"></p>
     <p class="accuracy-note" data-t="notice.accuracy"></p>
     <button class="about-link" onclick="openAbout()" data-t="about.link"></button>
   </section>
@@ -585,6 +589,7 @@
         <div class="small" data-t="home.recordSub"></div>
       </button>
     </div>
+    <p class="rec-beta dark" data-t="rec.beta"></p>
     <button class="btn btn-call btn-call-pro" onclick="openCall()" data-t="call.btn"></button>
     <p class="accuracy-note dark" data-t="notice.accuracy"></p>
     <div class="stats">
@@ -607,6 +612,7 @@
     </div>
     <h1 data-t="rec.title"></h1>
     <p class="hint" data-t="rec.hint"></p>
+    <p class="rec-beta" data-t="rec.beta"></p>
     <button class="mic" id="mic-btn" onclick="toggleRecording()" aria-label="Record">
       <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
     </button>
@@ -900,6 +906,7 @@
     'home.recordSub': ['שיחה · קול', 'Call · Voice', 'مكالمة · صوت', 'Звонок · Голос'],
     'rec.title': ['הקלטת קול', 'Record a voice', 'تسجيل صوت', 'Запись голоса'],
     'rec.hint': ['אפשר להקליט שיחה: שים אותה על רמקול וקרב את הטלפון.', 'You can record a call: put it on speaker and hold the phone close.', 'يمكنك تسجيل مكالمة: شغّل مكبر الصوت وقرّب الهاتف.', 'Можно записать звонок: включите громкую связь и поднесите телефон ближе.'],
+    'rec.beta': ["🛠️ ההקלטה עדיין לא מפותחת ב-100%, אבל אפשר לנסות", "🛠️ Recording isn't 100% developed yet, but you can try it", "🛠️ التسجيل لم يكتمل تطويره 100% بعد، لكن يمكنك تجربته", "🛠️ Запись ещё не доработана на 100%, но её можно попробовать"],
     'rec.start': ['לחץ כדי להתחיל להקליט', 'Tap to start recording', 'اضغط لبدء التسجيل', 'Нажмите, чтобы начать запись'],
     'rec.stop': ['לחץ כדי לעצור ולבדוק', 'Tap to stop and check', 'اضغط للإيقاف والفحص', 'Нажмите, чтобы остановить и проверить'],
     'rec.denied': ['אין גישה למיקרופון. אשר גישה בהגדרות הדפדפן ונסה שוב.', 'No microphone access. Allow it in your browser settings and try again.', 'لا يوجد وصول إلى الميكروفون. اسمح به في إعدادات المتصفح وحاول مرة أخرى.', 'Нет доступа к микрофону. Разрешите его в настройках браузера и попробуйте снова.'],
