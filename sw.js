@@ -2,7 +2,7 @@
 // files shared to it from other apps (Android "Share" → FakeBreak).
 // Network first (so updates arrive right away), falling back to the last copy we saw.
 // Model files are left alone: the app caches those itself.
-const SHELL = 'fakebreak-shell-v2';
+const SHELL = 'fakebreak-shell-v3';
 const SHARE = 'fakebreak-share';
 
 self.addEventListener('install', event => {
@@ -31,6 +31,16 @@ async function receiveShare(request) {
   return Response.redirect('./?shared=1', 303);
 }
 
+// These two headers let the page use several processor cores (engine-worker.js). GitHub Pages can't send them,
+// so they are added here.
+function isolate(res) {
+  if (!res || !res.body || res.type === 'opaque' || res.type === 'opaqueredirect') return res;
+  const headers = new Headers(res.headers);
+  headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+  headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method === 'POST' && url.searchParams.has('share-target')) {
@@ -45,8 +55,8 @@ self.addEventListener('fetch', event => {
           const copy = res.clone();
           caches.open(SHELL).then(cache => cache.put(event.request, copy));
         }
-        return res;
+        return isolate(res);
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(event.request).then(isolate))
   );
 });
