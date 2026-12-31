@@ -1,7 +1,7 @@
 // Prepares a photo for the photo engine: decode, WhatsApp-like copy, and the engine's two 448x448 views.
 // The page loads this file as a script, and also starts it as a background worker, so that the screen doesn't freeze:
 // a 12-megapixel photo froze a phone for about 6 seconds.
-// Worker messages: { id, source: Blob or ImageData, isJpeg } -> { id, ok, data } or { id, ok: false, error }.
+// Worker messages: { id, source: Blob or ImageData, isJpeg } -> { id, ok, data } or { id, ok: false, error, tooBig }.
 const Pixels = (() => {
   const GT_RES = 448;
   const newCanvas = (w, h) => {
@@ -26,6 +26,11 @@ const Pixels = (() => {
   // Decode without colour management (Pillow ignores colour profiles too).
   async function blobPixels(blob) {
     const bmp = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+    // Crafted or giant pictures: resizing a 1x1600 strip needs about 1 GB, and so does a 200-megapixel photo.
+    if (bmp.width * bmp.height > 110e6 || Math.max(bmp.width, bmp.height) > 25 * Math.min(bmp.width, bmp.height)) {
+      bmp.close();
+      throw Object.assign(new Error('picture too big or too narrow'), { tooBig: true });
+    }
     const canvas = newCanvas(bmp.width, bmp.height);
     canvas.getContext('2d').drawImage(bmp, 0, 0);
     bmp.close();
@@ -154,7 +159,7 @@ const Pixels = (() => {
     try {
       pixels = source instanceof Blob ? await blobPixels(source) : rgbPixels(source);
     } catch (e) {
-      throw Object.assign(new Error('open: ' + (e && e.message || e)), { stage: 'open' });
+      throw Object.assign(new Error('open: ' + (e && e.message || e)), { stage: 'open', tooBig: !!(e && e.tooBig) });
     }
     return gtViews(await whatsappCopy(pixels, isJpeg));
   }
@@ -168,7 +173,7 @@ if (typeof document === 'undefined') {
       const data = await Pixels.prepare(m.source, m.isJpeg);
       self.postMessage({ id: m.id, ok: true, data }, [data.buffer]);
     } catch (e) {
-      self.postMessage({ id: m.id, ok: false, error: String(e && e.message || e) });
+      self.postMessage({ id: m.id, ok: false, tooBig: !!(e && e.tooBig), error: String(e && e.message || e) });
     }
   };
 }
