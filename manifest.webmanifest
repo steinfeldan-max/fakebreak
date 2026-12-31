@@ -1,7 +1,7 @@
 {
   "name": "FakeBreak",
   "short_name": "FakeBreak",
-  "description": "Check if a photo, video, voice or text was made with AI.",
+  "description": "Check if a photo, video or voice was made with AI.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
