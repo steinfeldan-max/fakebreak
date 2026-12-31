@@ -415,6 +415,26 @@
   .heat-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); direction: ltr; }
   .heat-grid div { border: 1px solid rgba(255, 255, 255, .15); }
   .heat-note { font-size: 12px; color: #AFA9EC; margin-top: 8px; line-height: 1.5; }
+  /* "Signs to check": faces, eyes, hands and the engine's most suspicious area, marked on the photo */
+  .signs { display: none; flex-direction: column; gap: 10px; background: var(--violet-soft); border-radius: 18px; padding: 14px; text-align: start; }
+  .signs.show { display: flex; }
+  .signs h2 { font-size: 20px; }
+  .signs.pro { background: var(--ink-2); }
+  .signs.pro h2 { font-size: 16px; font-weight: 500; }
+  .signs-img { position: relative; border-radius: 12px; overflow: hidden; line-height: 0; }
+  .signs-img img { width: 100%; display: block; }
+  .signs-boxes { position: absolute; inset: 0; direction: ltr; }
+  .signs-boxes div { position: absolute; border: 3px solid; border-radius: 6px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
+  .signs-boxes .b-face { border-color: #FAC775; }
+  .signs-boxes .b-eye { border-color: #F0997B; border-width: 2px; }
+  .signs-boxes .b-hand { border-color: #5DCAA5; }
+  .signs-boxes .b-suspect { border-color: #E24B4A; border-style: dashed; }
+  .signs-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.45; color: var(--ink); }
+  .signs.pro .signs-list { font-size: 14px; color: #fff; }
+  .signs-list li { display: flex; gap: 8px; }
+  .signs-list .dot { flex: 0 0 12px; height: 12px; border-radius: 3px; margin-top: 6px; }
+  .signs-note { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .signs.pro .signs-note { color: #AFA9EC; }
   .web-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; direction: ltr; }
   .web-btns .btn { font-size: 13px; padding: 10px 4px; }
   .bar-row { margin-bottom: 10px; }
@@ -674,6 +694,12 @@
       <div class="verdict-title" id="rs-title"></div>
       <div class="verdict-line" id="rs-line"></div>
     </div>
+    <div class="signs" id="rs-signs">
+      <h2 data-t="signs.title"></h2>
+      <div class="signs-img"><img id="rs-signs-img" alt=""><div class="signs-boxes" id="rs-signs-boxes"></div></div>
+      <ul class="signs-list" id="rs-signs-list"></ul>
+      <p class="signs-note" data-t="signs.note"></p>
+    </div>
     <a class="btn btn-big btn-family" id="rs-family" href="#"></a>
     <button class="btn btn-big btn-again-simple" onclick="speakResult()" data-t="speak.btn"></button>
     <button class="btn btn-big btn-share-simple" onclick="share()" id="rs-share"></button>
@@ -729,6 +755,13 @@
         <p id="rp-sub"></p>
         <span id="rp-badge"></span>
       </div>
+    </div>
+
+    <div class="card signs pro" id="rp-signs">
+      <h2 data-t="signs.title"></h2>
+      <div class="signs-img"><img id="rp-signs-img" alt=""><div class="signs-boxes" id="rp-signs-boxes"></div></div>
+      <ul class="signs-list" id="rp-signs-list"></ul>
+      <p class="signs-note" data-t="signs.note"></p>
     </div>
 
     <div class="card" id="rp-heat-card">
@@ -912,7 +945,7 @@
     'legal.draft': ['טיוטה לגרסת ההדגמה. לפני השקה רשמית היא תיבדק עם עורך דין.', 'Draft for the demo version. It will be reviewed by a lawyer before an official launch.', 'مسودة لنسخة العرض. ستتم مراجعتها مع محامٍ قبل الإطلاق الرسمي.', 'Черновик для демо-версии. Перед официальным запуском его проверит юрист.'],
     'legal.p1': ["הבדיקה עצמה רצה בתוך הטלפון שלך. התמונות, הסרטונים וההקלטות שאתה בודק לא נשלחים לשום שרת שלנו.", "The check itself runs inside your phone. The photos, videos and recordings you check are not sent to any server of ours.", "يتم الفحص داخل هاتفك. الصور والفيديوهات والتسجيلات التي تفحصها لا تُرسل إلى أي خادم لنا.", "Проверка выполняется внутри вашего телефона. Фото, видео и записи, которые вы проверяете, не отправляются ни на какой наш сервер."],
     'legal.p2': ['מה נשמר בטלפון בלבד: היסטוריית הבדיקות (בלי הקבצים עצמם), השפה, גודל הטקסט ופרטי בן המשפחה אם הזנת. אפשר למחוק הכול דרך ניקוי נתוני האתר בדפדפן.', 'Stored on your phone only: the check history (without the files themselves), language, text size and the family helper details if you entered them. You can erase all of it by clearing the site data in your browser.', 'ما يُحفظ على هاتفك فقط: سجل الفحوصات (بدون الملفات نفسها)، اللغة، حجم النص وبيانات فرد العائلة إن أدخلتها. يمكنك حذف كل ذلك بمسح بيانات الموقع في المتصفح.', 'Хранится только на вашем телефоне: история проверок (без самих файлов), язык, размер текста и данные родственника, если вы их ввели. Всё это можно стереть, очистив данные сайта в браузере.'],
-    'legal.p3': ['מנועי הזיהוי מורדים פעם אחת מאתרים חיצוניים (Hugging Face ו-jsDelivr). כמו בכל אתר, הם רואים את כתובת ה-IP של המכשיר, אבל לא את מה שאתה בודק.', 'The detection engines are downloaded once from outside sites (Hugging Face and jsDelivr). Like any website, they see your device\'s IP address, but not what you check.', 'تُنزَّل محركات الكشف مرة واحدة من مواقع خارجية (Hugging Face وjsDelivr). مثل أي موقع، ترى عنوان IP لجهازك، لكن ليس ما تفحصه.', 'Движки распознавания загружаются один раз с внешних сайтов (Hugging Face и jsDelivr). Как любой сайт, они видят IP-адрес устройства, но не то, что вы проверяете.'],
+    'legal.p3': ["מנועי הזיהוי מורדים פעם אחת מאתרים חיצוניים (Hugging Face, jsDelivr ו-Google). כמו בכל אתר, הם רואים את כתובת ה-IP של המכשיר, אבל לא את מה שאתה בודק.", "The detection engines are downloaded once from outside sites (Hugging Face, jsDelivr and Google). Like any website, they see your device's IP address, but not what you check.", "تُنزَّل محركات الكشف مرة واحدة من مواقع خارجية (Hugging Face وjsDelivr وGoogle). مثل أي موقع، ترى عنوان IP لجهازك، لكن ليس ما تفحصه.", "Движки распознавания загружаются один раз с внешних сайтов (Hugging Face, jsDelivr и Google). Как любой сайт, они видят IP-адрес устройства, но не то, что вы проверяете."],
     'legal.p4': ['רק אם תלחץ בעצמך על "חיפוש ברשת" או "שתף", התמונה נשלחת לשירות שבחרת (למשל Google או WhatsApp), לפי מדיניות הפרטיות שלו.', 'Only if you tap "search the web" or "share" yourself is the image sent to the service you chose (e.g. Google or WhatsApp), under that service\'s privacy policy.', 'فقط إذا ضغطت بنفسك على "البحث في الويب" أو "مشاركة"، تُرسل الصورة إلى الخدمة التي اخترتها (مثل Google أو WhatsApp)، وفق سياسة الخصوصية الخاصة بها.', 'Только если вы сами нажмёте «поиск в интернете» или «поделиться», изображение отправится в выбранный вами сервис (например Google или WhatsApp) по его политике конфиденциальности.'],
     'legal.p5': ['אין פרסומות, אין מעקב ואין מכירת מידע. לא צריך להירשם או להכניס מספר טלפון כדי להשתמש באפליקציה.', 'No ads, no tracking and no selling of data. You don\'t need to sign up or give a phone number to use the app.', 'لا إعلانات ولا تتبع ولا بيع للبيانات. لا تحتاج إلى التسجيل أو إدخال رقم هاتف لاستخدام التطبيق.', 'Никакой рекламы, слежки и продажи данных. Для работы приложения не нужно регистрироваться или вводить номер телефона.'],
     'legal.termsH': ['📜 תנאי שימוש', '📜 Terms of use', '📜 شروط الاستخدام', '📜 Условия использования'],
@@ -980,6 +1013,13 @@
     'bar.patch':['האזור הכי חשוד בתמונה', 'Most suspicious area', 'المنطقة الأكثر اشتباهًا', 'Самая подозрительная область'],
     'sub.patch':['התמונה כולה נראית אמיתית, אבל באזור קטן בה נמצאו סימני AI חזקים. היזהר.', 'The image looks real overall, but strong AI traces were found in a small area. Be careful.', 'تبدو الصورة حقيقية إجمالًا، لكن وُجدت آثار قوية للذكاء الاصطناعي في منطقة صغيرة. كن حذرًا.', 'В целом снимок выглядит настоящим, но в небольшой области найдены явные следы ИИ. Будьте осторожны.'],
     'scan.heat': ['מסמן אזורים חשודים...', 'Marking suspicious areas...', 'جارٍ تحديد المناطق المشبوهة...', 'Отмечаем подозрительные области...'],
+    'signs.title': ["🔎 סימנים לבדוק בעצמכם", "🔎 Signs to check yourself", "🔎 علامات تفحصها بنفسك", "🔎 Признаки, которые стоит проверить"],
+    'signs.faces': ["נמצאו {n} פנים (מסומנות בצהוב). בדקו את העיניים המסומנות: האם האישונים עגולים? האם ההשתקפות זהה בשתי העיניים? בדקו גם שיניים, אוזניים, עגילים ושיער ליד הפנים.", "Found {n} face(s) (marked in yellow). Check the marked eyes: are the pupils round? Is the reflection the same in both eyes? Also check teeth, ears, earrings and hair near the face.", "وُجد {n} وجه (باللون الأصفر). افحص العيون المحددة: هل البؤبؤ دائري؟ هل الانعكاس متطابق في العينين؟ افحص أيضًا الأسنان والأذنين والأقراط والشعر قرب الوجه.", "Найдено лиц: {n} (жёлтая рамка). Проверьте отмеченные глаза: круглые ли зрачки? Одинаковый ли блик в обоих глазах? Проверьте также зубы, уши, серьги и волосы у лица."],
+    'signs.hands': ["נמצאו {n} ידיים (מסומנות בירוק). ספרו את האצבעות, בדקו ציפורניים ומפרקים, ואיך היד אוחזת בחפצים.", "Found {n} hand(s) (marked in green). Count the fingers, check nails and joints, and how the hand holds things.", "وُجدت {n} يد (باللون الأخضر). عُدّ الأصابع، وافحص الأظافر والمفاصل، وكيف تمسك اليد بالأشياء.", "Найдено рук: {n} (зелёная рамка). Посчитайте пальцы, проверьте ногти и суставы, и как рука держит предметы."],
+    'signs.suspect': ["האזור שבו המנוע מצא הכי הרבה סימני AI (מסומן באדום). הסתכלו שם מקרוב.", "The area where the engine found the most AI traces (marked in red). Look there closely.", "المنطقة التي وجد فيها المحرك أكثر آثار الذكاء الاصطناعي (باللون الأحمر). انظر إليها عن قرب.", "Область, где движок нашёл больше всего следов ИИ (красная рамка). Присмотритесь к ней."],
+    'signs.always': ["בכל תמונה: ידיים ואצבעות, טקסט ושלטים (אותיות משובשות?), צללים ותאורה שמגיעים מכיוונים שונים, רקע חלק או מטושטש מדי, ודברים שמתמזגים זה בזה.", "In every photo: hands and fingers, text and signs (garbled letters?), shadows and light coming from different directions, a background that is too smooth or blurry, and things that melt into each other.", "في كل صورة: الأيدي والأصابع، النصوص واللافتات (حروف مشوهة؟)، الظلال والإضاءة من اتجاهات مختلفة، خلفية ناعمة أو ضبابية أكثر من اللازم، وأشياء تذوب في بعضها.", "На любом фото: руки и пальцы, текст и вывески (искажённые буквы?), тени и свет с разных сторон, слишком гладкий или размытый фон и предметы, сливающиеся друг с другом."],
+    'signs.note': ["הסימנים עוזרים לכם לבדוק בעיניים. ההחלטה מגיעה מהמנועים: מחוללי AI חדשים כמעט לא משאירים סימנים שרואים בעין, וגם בתמונות אמיתיות יש לפעמים דברים שנראים מוזר.", "The signs help you check with your own eyes. The verdict comes from the engines: new AI generators rarely leave visible signs, and real photos sometimes look odd too.", "العلامات تساعدك على الفحص بعينيك. الحكم يأتي من المحركات: مولدات الذكاء الاصطناعي الحديثة نادرًا ما تترك علامات مرئية، والصور الحقيقية تبدو أحيانًا غريبة أيضًا.", "Признаки помогают проверить своими глазами. Вердикт выносят движки: новые генераторы ИИ редко оставляют видимые следы, а настоящие фото тоже иногда выглядят странно."],
+    'scan.signs': ["מחפש פנים וידיים לבדיקה...", "Looking for faces and hands to check...", "جارٍ البحث عن الوجوه والأيدي للفحص...", "Ищем лица и руки для проверки..."],
     'rp.none':['לא נמצאו קטעים חשודים', 'No suspicious parts found', 'لم يتم العثور على أجزاء مريبة', 'Подозрительных фрагментов нет'],
     'rp.details': ['פירוט הבדיקה', 'Check details', 'تفاصيل الفحص', 'Детали проверки'],
     'rp.frames': ['ציון AI לכל פריים', 'AI score per frame', 'نسبة الذكاء الاصطناعي لكل إطار', 'Оценка ИИ по кадрам'],
@@ -1244,7 +1284,7 @@
   function saveToHistory(d) {
     if (!d.live || d.saved) return;
     d.saved = Date.now();
-    const { preview, heat, ...rest } = d; // the photo itself stays out of storage
+    const { preview, heat, signs, ...rest } = d; // the photo itself stays out of storage
     const list = [{ ...rest, when: d.saved }, ...loadHistory()].slice(0, HISTORY_MAX);
     try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch (e) { /* storage full or blocked */ }
   }
@@ -1844,6 +1884,80 @@
     return { verdict: 'real', pct: Math.max(2, Math.round(30 + (z - GT_REAL) * 10)) };
   }
 
+  // ---------- Signs to check: where a person should look (faces, eyes, hands), found on the phone ----------
+  // MediaPipe's face and hand landmark models find faces (with exact eye and mouth points) and hands. They don't
+  // judge anything: AI tells like extra fingers or odd pupils are rare in 2026 generators, and real photos have
+  // odd-looking hands and eyes too, so the verdict stays with the engines. This shows people where to look.
+  const MP_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+  const MP_FACE = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+  const MP_HAND = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+  let mpTasks = null;
+
+  async function getMpTasks() {
+    if (!mpTasks) {
+      mpTasks = (async () => {
+        const vision = await import(MP_URL + '/vision_bundle.mjs');
+        const files = await vision.FilesetResolver.forVisionTasks(MP_URL + '/wasm');
+        const opts = path => ({ baseOptions: { modelAssetPath: path, delegate: 'CPU' }, runningMode: 'IMAGE' });
+        const [face, hand] = await Promise.all([
+          vision.FaceLandmarker.createFromOptions(files, { ...opts(MP_FACE), numFaces: 5 }),
+          vision.HandLandmarker.createFromOptions(files, { ...opts(MP_HAND), numHands: 6 })
+        ]);
+        return { face, hand };
+      })().catch(e => { mpTasks = null; throw e; });
+    }
+    return mpTasks;
+  }
+
+  // Bounding box [x, y, w, h] (0..1) of some landmarks, with a little padding.
+  function landmarkBox(points, pad = 0.15) {
+    const xs = points.map(p => p.x), ys = points.map(p => p.y);
+    let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const px = (x1 - x0) * pad, py = (y1 - y0) * pad;
+    x0 = Math.max(0, x0 - px); y0 = Math.max(0, y0 - py); x1 = Math.min(1, x1 + px); y1 = Math.min(1, y1 + py);
+    return [x0, y0, x1 - x0, y1 - y0];
+  }
+
+  // Face-mesh points around each eye (with the iris points) — the standard MediaPipe indices.
+  const EYE_POINTS = [[33, 133, 159, 145, 160, 144, 468, 469, 470, 471, 472], [362, 263, 386, 374, 387, 373, 473, 474, 475, 476, 477]];
+
+  async function findSigns(src) {
+    const { face, hand } = await getMpTasks();
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    const faces = (face.detect(img).faceLandmarks || []).map(lm => ({
+      box: landmarkBox(lm, 0.05),
+      eyes: EYE_POINTS.map(ids => landmarkBox(ids.filter(i => lm[i]).map(i => lm[i]), 0.6))
+    }));
+    const hands = (hand.detect(img).landmarks || []).map(lm => ({ box: landmarkBox(lm, 0.2) }));
+    return { faces, hands };
+  }
+
+  // Fill the "signs to check" card (prefix 'rs' simple / 'rp' detailed) for an image result.
+  function renderSigns(prefix, d) {
+    const card = document.getElementById(prefix + '-signs');
+    card.classList.toggle('show', !!(d.preview && d.signs));
+    if (!d.preview || !d.signs) return;
+    document.getElementById(prefix + '-signs-img').src = d.preview;
+    const boxes = [];
+    const box = (b, cls) => boxes.push(`<div class="${cls}" style="left:${b[0] * 100}%;top:${b[1] * 100}%;width:${b[2] * 100}%;height:${b[3] * 100}%"></div>`);
+    d.signs.faces.forEach(f => { box(f.box, 'b-face'); f.eyes.forEach(e => box(e, 'b-eye')); });
+    d.signs.hands.forEach(h => box(h.box, 'b-hand'));
+    // The patch scan finds "suspicious" patches in many real photos too, so the red area is shown only when the
+    // verdict isn't "real" (otherwise it would contradict the answer and scare people for nothing).
+    const suspect = d.verdict !== 'real' && d.signs.suspect;
+    if (suspect) box(suspect, 'b-suspect');
+    document.getElementById(prefix + '-signs-boxes').innerHTML = boxes.join('');
+    const item = (color, text) => `<li><span class="dot" style="background:${color}"></span><span>${text}</span></li>`;
+    const items = [];
+    if (d.signs.faces.length) items.push(item('#FAC775', t('signs.faces', { n: d.signs.faces.length })));
+    if (d.signs.hands.length) items.push(item('#5DCAA5', t('signs.hands', { n: d.signs.hands.length })));
+    if (suspect) items.push(item('#E24B4A', t('signs.suspect')));
+    items.push(item('#AFA9EC', t('signs.always')));
+    document.getElementById(prefix + '-signs-list').innerHTML = items.join('');
+  }
+
   // ---------- GPTTrace AI-video detector v8 (nakas/gpttrace-video-v8, CC BY-SA 4.0) ----------
   // The engine that decides for videos. Its per-frame browser model scores 16 frames from the middle of the
   // clip (8 in a row + 8 at 4 per second); the clip score is the median. Tested Dec 2026 on 30 Veo 3 videos and
@@ -1930,7 +2044,7 @@
       for (let c = 0; c < PATCH_COLS; c++) {
         const region = [c * (W - S) / (PATCH_COLS - 1), r * (H - S) / (PATCH_ROWS - 1), S, S];
         const out = await second.run({ [second.inputNames[0]]: toTensor(img, 256, true, undefined, undefined, region) });
-        cells.push({ p: softmaxFirst(out[second.outputNames[0]].data), flagged: false });
+        cells.push({ p: softmaxFirst(out[second.outputNames[0]].data), flagged: false, box: [region[0] / W, region[1] / H, S / W, S / H] });
       }
     }
     return cells;
@@ -2013,6 +2127,12 @@
         const z = await gtScore(file, file.type === 'image/jpeg');
         setProgress(t('scan.heat'));
         const heat = await heatScan(url);
+        // Signs to check: faces, eyes, hands, plus the most suspicious area when the patch scan found one.
+        setProgress(t('scan.signs'));
+        let signs = null;
+        try { signs = await findSigns(url); } catch (e) { console.info('signs skipped:', e); signs = { faces: [], hands: [] }; }
+        const top = heat.reduce((a, b) => (b.p > a.p ? b : a));
+        signs.suspect = top.p >= 0.5 ? top.box : null;
         let c = gtVerdict(z);
         let proSub = c.verdict === 'maybe' ? t('sub.gtMaybe') : null;
         const bars = [[t('bar.engine1'), c.pct], [t('bar.patch'), Math.round(Math.max(...heat.map(h => h.p)) * 100)]];
@@ -2031,7 +2151,7 @@
         if (label) bars.unshift([t('bar.label'), 100]);
         if (current && current.preview) URL.revokeObjectURL(current.preview);
         showResult(callAdvice(buildResult('image', file.name, label ? 98 : c.pct, {
-          verdict: c.verdict, bars, preview: url, heat, ...(proSub ? { proSub } : {}), ...labelled
+          verdict: c.verdict, bars, preview: url, heat, signs, ...(proSub ? { proSub } : {}), ...labelled
         })));
         return;
       }
@@ -2348,6 +2468,7 @@
       } else {
         famBtn.style.display = 'none';
       }
+      renderSigns('rs', d);
       if (callMode) speakResult();
       go('result-simple');
       return;
@@ -2367,6 +2488,7 @@
       : `<span class="badge-demo">${t('badge.demo')}</span>`;
 
     document.getElementById('rp-web-card').style.display = d.preview ? '' : 'none';
+    renderSigns('rp', d);
     const heatCard = document.getElementById('rp-heat-card');
     heatCard.style.display = d.heat ? '' : 'none';
     if (d.heat) {
