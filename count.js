@@ -27,7 +27,7 @@
 			e: !!(vars.event || goatcounter.event),
 			s: window.screen.width,
 			b: is_bot(),
-			q: location.search,
+			q: '', // FakeBreak: links from social apps carry personal ids, so the address's query is not sent
 		}
 
 		var rcb, pcb, tcb  // Save callbacks to apply later.
@@ -35,7 +35,7 @@
 		if (typeof(data.t) === 'function') tcb = data.t
 		if (typeof(data.p) === 'function') pcb = data.p
 
-		if (is_empty(data.r)) data.r = document.referrer
+		if (is_empty(data.r)) data.r = document.referrer.split('?')[0] // FakeBreak: without the query, as above
 		if (is_empty(data.t)) data.t = document.title
 		if (is_empty(data.p)) data.p = get_path()
 		if (vars.no_session) data.ns = (typeof(vars.no_session) === 'function' ? vars.no_session(false) : vars.no_session)
