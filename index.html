@@ -765,7 +765,7 @@
     </div>
     <h1 data-t="about.title"></h1>
     <div class="about-card"><h2 data-t="about.privacyH"></h2><p data-t="about.privacy"></p></div>
-    <div class="about-card"><h2 data-t="about.enginesH"></h2><p data-t="about.engines"></p></div>
+    <div class="about-card"><h2 data-t="about.enginesH"></h2><p data-t="about.engines"></p><p class="legal-date" data-t="about.credits"></p></div>
     <div class="about-card"><h2 data-t="about.testsH"></h2>
       <ul>
         <li data-t="about.testImg"></li>
@@ -1125,11 +1125,12 @@
     'about.privacyH': ['🔒 הפרטיות שלך', '🔒 Your privacy', '🔒 خصوصيتك', '🔒 Ваша конфиденциальность'],
     'about.privacy': ['תמונות, סרטונים והקלטות נבדקים בתוך הטלפון שלך ולא נשלחים לשום מקום. מספר הטלפון לא נשמר, ורשימת הבדיקות נשמרת רק אצלך. רק אם תבחר "חפש באינטרנט", התמונה נשלחת לאתר החיפוש שבחרת.', 'Photos, videos and recordings are checked on your phone and never sent anywhere. Your phone number isn’t stored, and your list of checks stays with you. Only if you choose "Search online" is the image sent to the search site you pick.', 'تُفحص الصور والفيديوهات والتسجيلات على هاتفك ولا تُرسل إلى أي مكان. لا يُحفظ رقم هاتفك، وقائمة فحوصاتك تبقى عندك. فقط إذا اخترت "البحث على الإنترنت" تُرسل الصورة إلى موقع البحث الذي تختاره.', 'Фото, видео и записи проверяются на вашем телефоне и никуда не отправляются. Номер телефона не сохраняется, а список проверок остаётся у вас. Только если вы выберете «Искать в интернете», фото уйдёт на выбранный сайт поиска.'],
     'about.enginesH': ['🧠 המנועים', '🧠 The engines', '🧠 المحركات', '🧠 Движки'],
-    'about.engines': ['שלושה מנועי AI לתמונות "מצביעים" על כל תמונה ועל כל פריים בסרטון. מנוע קול (pellav2) בודק קולות, וגלאי דיבור מוודא שבודקים רק דיבור. בנוסף מחפשים חותמת AI בתוך הקובץ ופרטי מצלמה, וסורקים כל אזור בתמונה.', 'Three AI image engines "vote" on every photo and every video frame. A voice engine (pellav2) checks voices, and a speech detector makes sure only speech is checked. We also look for AI labels and camera details inside the file, and scan every area of the image.', 'ثلاثة محركات ذكاء اصطناعي للصور "تصوّت" على كل صورة وكل إطار فيديو. محرك صوت (pellav2) يفحص الأصوات، وكاشف كلام يتأكد من فحص الكلام فقط. نبحث أيضًا عن علامات الذكاء الاصطناعي وبيانات الكاميرا داخل الملف، ونفحص كل منطقة في الصورة.', 'Три ИИ-движка для изображений «голосуют» по каждому фото и кадру видео. Голосовой движок (pellav2) проверяет голоса, а детектор речи следит, чтобы проверялась только речь. Мы также ищем метки ИИ и данные камеры в файле и сканируем каждую область снимка.'],
+    'about.engines': ['תמונות נבדקות במנוע GPTTrace לתמונות, וסרטונים במנוע GPTTrace לווידאו, שבודק 16 פריימים. מנוע קול (pellav2) בודק קולות, וגלאי דיבור מוודא שבודקים רק דיבור. בנוסף מחפשים חותמת AI בתוך הקובץ ופרטי מצלמה, ומסמנים על התמונה את האזורים הכי חשודים.', 'Photos are checked by the GPTTrace image engine, and videos by the GPTTrace video engine, which looks at 16 frames. A voice engine (pellav2) checks voices, and a speech detector makes sure only speech is checked. We also look for AI labels and camera details inside the file, and mark the most suspicious areas of the image.', 'تُفحص الصور بمحرك GPTTrace للصور، والفيديوهات بمحرك GPTTrace للفيديو الذي يفحص 16 إطارًا. محرك صوت (pellav2) يفحص الأصوات، وكاشف كلام يتأكد من فحص الكلام فقط. نبحث أيضًا عن علامات الذكاء الاصطناعي وبيانات الكاميرا داخل الملف، ونحدد أكثر المناطق اشتباهًا في الصورة.', 'Фото проверяет движок GPTTrace для изображений, видео — видеодвижок GPTTrace, который смотрит 16 кадров. Голосовой движок (pellav2) проверяет голоса, а детектор речи следит, чтобы проверялась только речь. Мы также ищем метки ИИ и данные камеры в файле и отмечаем самые подозрительные области снимка.'],
+    'about.credits': ['מנועי התמונות והווידאו: GPTTrace AI-image detector v7 ו-GPTTrace AI-video detector v8 מאת nakas, ברישיון CC BY-SA 4.0. מנוע הקול: pellav2.', 'Image and video engines: GPTTrace AI-image detector v7 and GPTTrace AI-video detector v8 by nakas, licensed CC BY-SA 4.0. Voice engine: pellav2.', 'محركا الصور والفيديو: GPTTrace AI-image detector v7 وGPTTrace AI-video detector v8 من nakas، بترخيص CC BY-SA 4.0. محرك الصوت: pellav2.', 'Движки для фото и видео: GPTTrace AI-image detector v7 и GPTTrace AI-video detector v8 от nakas, лицензия CC BY-SA 4.0. Голосовой движок: pellav2.'],
     'about.testsH': ['📊 מה בדקנו', '📊 What we tested', '📊 ما اختبرناه', '📊 Что мы проверили'],
-    'about.testImg': ['תמונות: מתוך 25 תמונות AI, 22 זוהו כמזויפות ו-3 כ"לא בטוח". אף אחת לא סומנה כאמיתית.', 'Photos: of 25 AI images, 22 were flagged fake and 3 "not sure". None was called real.', 'الصور: من 25 صورة ذكاء اصطناعي، 22 كُشفت كمزيفة و3 "غير متأكد". لم تُعتبر أي منها حقيقية.', 'Фото: из 25 ИИ-изображений 22 помечены как подделка, 3 — «не уверены». Ни одно не названо настоящим.'],
+    'about.testImg': ['תמונות (דצמבר 2026, העתקי וואטסאפ): מתוך 100 תמונות AI מהמחוללים הכי חדשים, 93 זוהו כמזויפות, 7 כ"לא בטוח" ואף אחת לא כאמיתית. מתוך 100 תמונות אמיתיות, 97 זוהו כאמיתיות ו-2 סומנו בטעות כמזויפות.', 'Photos (Dec 2026, WhatsApp copies): of 100 AI images from the newest generators, 93 were flagged fake, 7 "not sure" and none real. Of 100 real photos, 97 were called real and 2 were wrongly flagged fake.', 'الصور (ديسمبر 2026، نسخ واتساب): من 100 صورة ذكاء اصطناعي من أحدث المولدات، كُشفت 93 كمزيفة و7 "غير متأكد" ولا واحدة كحقيقية. من 100 صورة حقيقية، اعتُبرت 97 حقيقية ووُسمت 2 خطأً كمزيفة.', 'Фото (декабрь 2026, копии из WhatsApp): из 100 ИИ-изображений новейших генераторов 93 помечены подделкой, 7 — «не уверены», ни одно — настоящим. Из 100 настоящих фото 97 признаны настоящими, 2 ошибочно помечены подделкой.'],
     'about.testVoice': ['קול: 41 מתוך 41 הקלטות באנגלית ו-26 מתוך 26 בעברית זוהו נכון.', 'Voice: 41 of 41 English and 26 of 26 Hebrew recordings were identified correctly.', 'الصوت: 41 من 41 تسجيلًا بالإنجليزية و26 من 26 بالعبرية حُددت بشكل صحيح.', 'Голос: 41 из 41 английских и 26 из 26 записей на иврите определены верно.'],
-    'about.testVideo': ['סרטונים: בדיקה קטנה של 5 סרטונים, כולם זוהו נכון.', 'Videos: a small test of 5 videos, all identified correctly.', 'الفيديو: اختبار صغير على 5 فيديوهات، كلها حُددت بشكل صحيح.', 'Видео: небольшой тест на 5 роликах, все определены верно.'],
+    'about.testVideo': ['סרטונים (דצמבר 2026, העתקי וואטסאפ): מתוך 30 סרטוני Veo 3, 29 זוהו כמזויפים, 1 כ"לא בטוח" ואף אחד לא כאמיתי. מתוך 30 סרטונים אמיתיים, 22 זוהו כאמיתיים, 8 כ"לא בטוח" ואף אחד לא סומן כמזויף.', 'Videos (Dec 2026, WhatsApp copies): of 30 Veo 3 videos, 29 were flagged fake, 1 "not sure" and none real. Of 30 real videos, 22 were called real, 8 "not sure" and none fake.', 'الفيديو (ديسمبر 2026، نسخ واتساب): من 30 فيديو Veo 3، كُشف 29 كمزيف و1 "غير متأكد" ولا واحد كحقيقي. من 30 فيديو حقيقيًا، اعتُبر 22 حقيقيًا و8 "غير متأكد" ولم يُوسم أي منها كمزيف.', 'Видео (декабрь 2026, копии из WhatsApp): из 30 роликов Veo 3 29 помечены подделкой, 1 — «не уверены», ни один — настоящим. Из 30 настоящих видео 22 признаны настоящими, 8 — «не уверены», ни одно не помечено подделкой.'],
     'about.limitsH': ['⚠️ המגבלות', '⚠️ Limitations', '⚠️ القيود', '⚠️ Ограничения'],
     'about.limits': ['אף מערכת לא מושלמת. סרטונים ממחוללים חדשים (Veo, Sora), במיוחד אחרי וואטסאפ, קשים מאוד לזיהוי, ולכן כשיש ספק נגיד "לא בטוח" ולא "אמיתי". בדיקת טקסט בעברית עוד לא זמינה.', 'No system is perfect. Videos from the newest generators (Veo, Sora), especially after WhatsApp, are very hard to detect, so when in doubt we say "not sure", never "real". Hebrew text checks aren’t available yet.', 'لا يوجد نظام مثالي. فيديوهات المولدات الحديثة (Veo وSora)، خاصة بعد واتساب، صعبة الكشف جدًا، لذلك عند الشك نقول "غير متأكد" وليس "حقيقي". فحص النص العبري غير متاح بعد.', 'Ни одна система не идеальна. Видео новейших генераторов (Veo, Sora), особенно после WhatsApp, очень трудно распознать, поэтому при сомнении мы говорим «не уверены», а не «настоящее». Проверка текста на иврите пока недоступна.'],
     'legal.privacyH': ['📄 מדיניות פרטיות', '📄 Privacy policy', '📄 سياسة الخصوصية', '📄 Политика конфиденциальности'],
@@ -1192,7 +1193,11 @@
     'text.nonEn.line': ['עדיין קשה לנו לבדוק טקסט בשפה הזאת. אל תסמוך על התוצאה הזאת.', "We can't reliably check text in this language yet. Don't rely on this result.", 'لا يمكننا بعد فحص النصوص بهذه اللغة بدقة. لا تعتمد على هذه النتيجة.', 'Мы пока не умеем надёжно проверять текст на этом языке. Не полагайтесь на результат.'],
     'text.nonEn.sub': ['המנוע אומן על אנגלית, ולכן בשפות אחרות התוצאה לא אמינה. נשפר את זה בהמשך.', "The engine was trained on English, so results in other languages aren't reliable yet.", 'تم تدريب المحرك على الإنجليزية، لذا النتائج بلغات أخرى غير موثوقة بعد.', 'Движок обучен на английском, поэтому для других языков результат пока ненадёжен.'],
 
-    'bar.engine1': ['מנוע 1: סימני יצירה ב-AI', 'Engine 1: signs of AI generation', 'المحرك 1: علامات توليد بالذكاء الاصطناعي', 'Движок 1: признаки генерации ИИ'],
+    'bar.engine1': ['המנוע הראשי (GPTTrace): סימני AI', 'Main engine (GPTTrace): AI signs', 'المحرك الرئيسي (GPTTrace): علامات الذكاء الاصطناعي', 'Основной движок (GPTTrace): признаки ИИ'],
+    'bar.videoEngine': ['מנוע הווידאו (GPTTrace): כל הסרטון', 'Video engine (GPTTrace): whole video', 'محرك الفيديو (GPTTrace): الفيديو كله', 'Видеодвижок (GPTTrace): всё видео'],
+    'sub.gtMaybe': ['המנוע באמצע: יש כמה סימנים, אבל לא מספיק כדי לקבוע. אל תסמוך על התמונה עד שתבדוק את המקור.', 'The engine is in between: some signs, but not enough to decide. Don’t trust the image until you check the source.', 'المحرك في المنتصف: بعض العلامات، لكنها لا تكفي للحكم. لا تثق بالصورة حتى تتحقق من المصدر.', 'Движок колеблется: есть признаки, но их мало для вывода. Не доверяйте снимку, пока не проверите источник.'],
+    'sub.videoSafety': ['מנוע הווידאו לא מצא סימנים, אבל מנוע התמונות מצא סימנים בחלק מהפריימים. סרטוני AI חדשים, במיוחד אחרי וואטסאפ, קשים מאוד לזיהוי, אז לא נגיד שהוא אמיתי.', 'The video engine found no signs, but the image engine found some in the frames. New AI videos, especially after WhatsApp, are very hard to detect, so we won’t call it real.', 'لم يجد محرك الفيديو علامات، لكن محرك الصور وجد بعضها في الإطارات. فيديوهات الذكاء الاصطناعي الحديثة، خاصة بعد واتساب، صعبة الكشف جدًا، لذا لن نقول إنه حقيقي.', 'Видеодвижок признаков не нашёл, но движок для фото нашёл их в кадрах. Новые ИИ-видео, особенно после WhatsApp, очень трудно распознать, поэтому мы не назовём его настоящим.'],
+    'sub.videoFallback': ['מנוע הווידאו לא הצליח לעלות בטלפון הזה, אז בדקנו פריימים עם מנוע התמונות. לסרטונים הוא פחות מדויק, ולכן הוא אומר רק "אמיתי" כשזה ברור, ואחרת "לא בטוח".', 'The video engine couldn’t load on this phone, so we checked frames with the image engine. It’s less accurate for videos, so it only says "real" when that’s clear, otherwise "not sure".', 'تعذر تحميل محرك الفيديو على هذا الهاتف، ففحصنا الإطارات بمحرك الصور. إنه أقل دقة للفيديو، لذا يقول "حقيقي" فقط عندما يكون ذلك واضحًا، وإلا "غير متأكد".', 'Видеодвижок не загрузился на этом телефоне, поэтому кадры проверил движок для фото. Для видео он менее точен, поэтому говорит «настоящее» только когда это очевидно, иначе — «не уверены».'],
     'bar.engine2': ['מנוע 2: דפוסים של מחוללי AI חדשים', 'Engine 2: patterns of newer AI generators', 'المحرك 2: أنماط مولدات الذكاء الاصطناعي الحديثة', 'Движок 2: признаки новых генераторов ИИ'],
     'bar.label': ['סימון AI בתוך הקובץ', 'AI label inside the file', 'علامة ذكاء اصطناعي داخل الملف', 'Метка ИИ внутри файла'],
     'sub.label': ['בתוך הקובץ נמצא סימון דיגיטלי שהוא נוצר ב-AI ({src}).', 'The file carries a digital label saying it was made with AI ({src}).', 'يحمل الملف علامة رقمية تفيد بأنه صُنع بالذكاء الاصطناعي ({src}).', 'В файле есть цифровая метка, что он создан ИИ ({src}).'],
@@ -1762,22 +1767,11 @@
   const TRANSFORMERS_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1';
   // The WebGPU build also contains the regular (wasm) engine, so it's the only copy we load.
   const ORT_URL = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.webgpu.bundle.min.mjs';
-  // SwinV2 AI-image detector (haywoodsloan/ai-image-detector-deploy). Output 0 = artificial, 1 = real.
-  // Transformers.js doesn't support swinv2 yet, so we run it with ONNX Runtime directly.
-  const IMAGE_MODEL_URL = 'https://huggingface.co/LPX55/detection-model-1-ONNX/resolve/main/onnx/model_quantized.onnx';
-  const IMAGE_SIZE = 256;
-  const IMAGE_MEAN = [0.485, 0.456, 0.406];
-  const IMAGE_STD = [0.229, 0.224, 0.225];
-  // Second engine: Perception Encoder classifier trained on the newest generators (Nano Banana Pro, FLUX.2,
-  // GPT-Image, Imagen 4). Output 0 = fake, 1 = real. Input: shorter side 256, center crop, RGB in [0, 1].
-  // On its own it flags too many real photos, so it only turns a "real" verdict into "not sure".
+  // Perception Encoder classifier (Deckard618/imdet pe_small). Output 0 = fake, 1 = real. Input: shorter
+  // side 256, center crop, RGB in [0, 1]. Small and fast, so it draws the heatmap of where to look; the
+  // verdicts come from the GPTTrace engines (the SwinV2 and Community Forensics engines we used before
+  // called 44% of WhatsApp copies of new AI photos real, so they were removed in Dec 2026).
   const PE_MODEL_URL = 'https://huggingface.co/Deckard618/imdet/resolve/main/pe_small/model.onnx';
-  // Third engine: Community Forensics ViT (CVPR 2025, trained on 4,803 generators). One logit, sigmoid = fake.
-  // Input: shorter side 440, center crop 384, CLIP normalization. Few false alarms on real photos.
-  // We use the FP32 export: the card warns its quantized versions can drift a lot.
-  const CF_MODEL_URL = 'https://huggingface.co/buildborderless/CommunityForensics-DeepfakeDet-ViT/resolve/main/onnx/model.onnx';
-  const CF_MEAN = [0.4815, 0.4578, 0.4082];
-  const CF_STD = [0.2686, 0.2613, 0.2758];
 
   // Text found inside files made by AI tools (IPTC/C2PA "digital source type", generator names, SD parameters).
   const AI_MARKERS = [
@@ -1806,14 +1800,11 @@
   // 1 s: short WhatsApp-style clips (Kan news snippets had 1-1.5 s of speech) were being skipped at 1.5 s.
   const MIN_SPEECH_SECONDS = 1.0;
   const TEXT_MODEL = 'onnx-community/tmr-ai-text-detector-ONNX'; // labels: human / ai
-  const VIDEO_FRAMES = 8;
 
   let transformers = null;
   const pipes = {};
   let ort = null;
-  let imageSession = null;
   let peSession = null;
-  let cfSession = null;
 
   function downloadProgress(loaded, total) {
     setProgress(t('scan.download', { p: Math.round(loaded / total * 100) }));
@@ -1888,11 +1879,6 @@
       } catch (e) { /* no usable GPU: fall back to the processor */ }
     }
     return ort.InferenceSession.create(bytes, { executionProviders: ['wasm'] });
-  }
-
-  async function getImageSession() {
-    if (!imageSession) imageSession = loadSession(IMAGE_MODEL_URL).catch(e => { imageSession = null; throw e; });
-    return imageSession;
   }
 
   async function getPeSession() {
@@ -2078,11 +2064,6 @@
     return { duration: mono.length / PELLA_SR, windows };
   }
 
-  async function getCfSession() {
-    if (!cfSession) cfSession = loadSession(CF_MODEL_URL, true).catch(e => { cfSession = null; throw e; });
-    return cfSession;
-  }
-
   function softmaxFirst(logits) {
     const [a, b] = logits;
     const m = Math.max(a, b);
@@ -2171,107 +2152,271 @@
     return new ort.Tensor('float32', data, [1, 3, N, N]);
   }
 
-  // AI probability (0..1) from all three engines: { main, second, third }.
-  async function scoreImage(src) {
-    const [main, second, third] = await Promise.all([getImageSession(), getPeSession(), getCfSession()]);
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.src = src;
-    await img.decode();
-    // Community Forensics wants the shorter side at 440 then a 384 center crop: same as a 384 "cover" of a 440/384-zoomed region.
-    const W = img.naturalWidth, H = img.naturalHeight, k = 384 / 440;
-    const cfRegion = [(W - W * k) / 2, (H - H * k) / 2, W * k, H * k];
-    const a = await main.run({ pixel_values: toTensor(img, IMAGE_SIZE, false, IMAGE_MEAN, IMAGE_STD) });
-    const b = await second.run({ [second.inputNames[0]]: toTensor(img, 256, true) });
-    const c = await third.run({ [third.inputNames[0]]: toTensor(img, 384, true, CF_MEAN, CF_STD, cfRegion) });
-    return {
-      main: softmaxFirst(a.logits.data),
-      second: softmaxFirst(b[second.outputNames[0]].data),
-      third: 1 / (1 + Math.exp(-c[third.outputNames[0]].data[0]))
-    };
+  // ---------- GPTTrace AI-image detector v7 (nakas/gpttrace-img-v7, CC BY-SA 4.0) ----------
+  // The engine that decides for photos (and video frames). Tested Dec 2026 on 200 photos (100 AI from
+  // GPT Image 2, Nano Banana 2, FLUX.2, Qwen Image 2.1; 100 real) as WhatsApp copies: 93 AI → fake, 7 → not sure,
+  // 0 → real; real photos: 97 real, 1 not sure, 2 fake. The old three engines on the same copies called 44%
+  // of the AI photos real. It was trained on re-saved JPEGs, so we first make the same kind of copy WhatsApp
+  // makes (long side 1600, JPEG 75%): on the original PNGs that lifted it from 67% to 93% caught.
+  // Score = mean of two view logits (centre crop after a short-side resize, whole image squashed) minus the
+  // calibration offset; 0 = the point where 3% of real photos are flagged.
+  const GT_IMG_URL = 'https://huggingface.co/nakas/gpttrace-img-v7/resolve/main/onnx/web/model_q4.onnx';
+  const GT_RES = 448, GT_OFFSET = 1.6993;
+  const GT_FAKE = 0, GT_REAL = -1;  // fake above 0, real at -1 or below, "not sure" in between
+  let gtSession = null;
+
+  async function getGtSession() {
+    if (!gtSession) gtSession = loadSession(GT_IMG_URL, true).catch(e => { gtSession = null; throw e; });
+    return gtSession;
   }
 
-  // Combine the three engines (and the patch scan) into a displayed percentage and verdict.
-  // Tested on 50 images (25 AI, 25 real) plus a real user's AI patio photo:
-  // - 2 of 3 engines agree → "fake".
-  // - Only 1 engine suspicious → "not sure", unless the others are confidently real
-  //   (Community Forensics under 5%, second engine under 70%, no suspicious patch) and the main
-  //   engine isn't very sure (under 90%) → "real". (Sora video frames: main 99-100%, the others ~0.)
-  // - A suspicious full-resolution patch alone → "not sure".
-  // Never show 0% or 100%: no detector is certain.
-  function combine({ main, second, third }, patchSuspicious = false) {
-    const clamp = p => Math.min(98, Math.max(2, Math.round(p)));
-    const scores = [main, second, third];
-    const votes = scores.filter(p => p >= 0.5);
-    if (votes.length >= 2) return { pct: clamp(Math.max(70, votes.reduce((a, b) => a + b) / votes.length * 100)), verdict: 'fake' };
-    if (votes.length === 1 && third < 0.05 && second < 0.7 && main < 0.9 && !patchSuspicious) return { pct: clamp(Math.min(30, main * 100)), verdict: 'real' };
-    if (votes.length === 1) return { pct: clamp(31 + (votes[0] - 0.5) * 2 * 38), verdict: 'maybe', split: true };
-    if (patchSuspicious) return { pct: 55, verdict: 'maybe', patch: true };
-    return { pct: clamp(Math.min(30, scores.reduce((a, b) => a + b) / scores.length * 100)), verdict: 'real' };
+  // Images as plain RGB pixel arrays { w, h, px: Uint8Array(w*h*3) }. The engine is sensitive to how an image
+  // is shrunk: with the browser's own canvas scaling it caught 71 of 100 AI WhatsApp photos instead of 93, so
+  // we resize exactly like the Pillow library it was trained with (pilResize below).
+  function canvasPixels(canvas) {
+    const { width: w, height: h } = canvas;
+    const rgba = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+    const px = new Uint8Array(w * h * 3);
+    for (let i = 0, j = 0; i < rgba.length; i += 4, j += 3) { px[j] = rgba[i]; px[j + 1] = rgba[i + 1]; px[j + 2] = rgba[i + 2]; }
+    return { w, h, px };
   }
 
-  // Patch scan at full resolution. Shrinking a big image to 256px for the whole-image check can wipe out
-  // AI traces, so we also look at 12 small 256px patches (4×3 grid) without shrinking them.
-  // The fast second engine scores every patch (that's the heatmap); the main engine re-checks the 2 most
-  // suspicious ones. A patch counts as suspicious only when both engines flag it at 70%+.
-  const PATCH_COLS = 4, PATCH_ROWS = 3, PATCH_THRESHOLD = 0.7;
+  // Decode without colour management (Pillow ignores colour profiles too).
+  async function blobPixels(blob) {
+    const bmp = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+    const canvas = document.createElement('canvas');
+    canvas.width = bmp.width;
+    canvas.height = bmp.height;
+    canvas.getContext('2d').drawImage(bmp, 0, 0);
+    bmp.close();
+    return canvasPixels(canvas);
+  }
 
-  async function patchScan(src) {
-    const [main, second] = await Promise.all([getImageSession(), getPeSession()]);
-    const img = new Image();
-    img.src = src;
-    await img.decode();
-    const W = img.naturalWidth, H = img.naturalHeight, S = Math.min(256, W, H);
-    const patches = [];
-    for (let r = 0; r < PATCH_ROWS; r++) {
-      for (let c = 0; c < PATCH_COLS; c++) {
-        const region = [c * (W - S) / (PATCH_COLS - 1), r * (H - S) / (PATCH_ROWS - 1), S, S];
-        const out = await second.run({ [second.inputNames[0]]: toTensor(img, 256, true, undefined, undefined, region) });
-        patches.push({ region, second: softmaxFirst(out[second.outputNames[0]].data), main: null });
+  // Port of Pillow's resampling (Resample.c): separable, antialiased, horizontal pass then vertical, 8-bit
+  // fixed-point coefficients with rounding and clipping after each pass. Filters: bicubic (a = -0.5), lanczos.
+  const PIL_FILTERS = {
+    bicubic: { support: 2, f: x => { const a = -0.5; x = Math.abs(x); return x < 1 ? ((a + 2) * x - (a + 3)) * x * x + 1 : x < 2 ? (((x - 5) * x + 8) * x - 4) * a : 0; } },
+    lanczos: { support: 3, f: x => { const s = v => v === 0 ? 1 : Math.sin(Math.PI * v) / (Math.PI * v); return x > -3 && x < 3 ? s(x) * s(x / 3) : 0; } }
+  };
+  const PIL_PRECISION = 22;
+
+  function pilCoeffs(inSize, outSize, filter) {
+    const scale = inSize / outSize, fscale = Math.max(1, scale), support = filter.support * fscale;
+    const ksize = Math.ceil(support) * 2 + 1;
+    const bounds = new Int32Array(outSize * 2), kk = new Int32Array(outSize * ksize);
+    for (let xx = 0; xx < outSize; xx++) {
+      const center = (xx + 0.5) * scale;
+      const xmin = Math.max(0, Math.trunc(center - support + 0.5));
+      const xmax = Math.min(inSize, Math.trunc(center + support + 0.5)) - xmin;
+      const k = new Float64Array(xmax);
+      let ww = 0;
+      for (let x = 0; x < xmax; x++) { k[x] = filter.f((x + xmin - center + 0.5) / fscale); ww += k[x]; }
+      for (let x = 0; x < xmax; x++) {
+        const v = ww ? k[x] / ww : 0;
+        kk[xx * ksize + x] = Math.trunc(v < 0 ? v * (1 << PIL_PRECISION) - 0.5 : v * (1 << PIL_PRECISION) + 0.5);
+      }
+      bounds[xx * 2] = xmin;
+      bounds[xx * 2 + 1] = xmax;
+    }
+    return { ksize, bounds, kk };
+  }
+
+  function pilResize(img, outW, outH, filterName) {
+    const filter = PIL_FILTERS[filterName];
+    const clip = v => (v < 0 ? 0 : v > 255 ? 255 : v);
+    let { w, h, px } = img;
+    if (outW !== w) {
+      const { ksize, bounds, kk } = pilCoeffs(w, outW, filter);
+      const out = new Uint8Array(outW * h * 3);
+      for (let y = 0; y < h; y++) {
+        for (let xx = 0; xx < outW; xx++) {
+          const xmin = bounds[xx * 2], xmax = bounds[xx * 2 + 1], ko = xx * ksize;
+          let s0 = 1 << (PIL_PRECISION - 1), s1 = s0, s2 = s0;
+          for (let x = 0; x < xmax; x++) {
+            const k = kk[ko + x], p = (y * w + x + xmin) * 3;
+            s0 += px[p] * k; s1 += px[p + 1] * k; s2 += px[p + 2] * k;
+          }
+          const o = (y * outW + xx) * 3;
+          out[o] = clip(Math.floor(s0 / (1 << PIL_PRECISION)));
+          out[o + 1] = clip(Math.floor(s1 / (1 << PIL_PRECISION)));
+          out[o + 2] = clip(Math.floor(s2 / (1 << PIL_PRECISION)));
+        }
+      }
+      px = out;
+      w = outW;
+    }
+    if (outH !== h) {
+      const { ksize, bounds, kk } = pilCoeffs(h, outH, filter);
+      const out = new Uint8Array(w * outH * 3);
+      for (let yy = 0; yy < outH; yy++) {
+        const ymin = bounds[yy * 2], ymax = bounds[yy * 2 + 1], ko = yy * ksize;
+        for (let x = 0; x < w; x++) {
+          let s0 = 1 << (PIL_PRECISION - 1), s1 = s0, s2 = s0;
+          for (let y = 0; y < ymax; y++) {
+            const k = kk[ko + y], p = ((y + ymin) * w + x) * 3;
+            s0 += px[p] * k; s1 += px[p + 1] * k; s2 += px[p + 2] * k;
+          }
+          const o = (yy * w + x) * 3;
+          out[o] = clip(Math.floor(s0 / (1 << PIL_PRECISION)));
+          out[o + 1] = clip(Math.floor(s1 / (1 << PIL_PRECISION)));
+          out[o + 2] = clip(Math.floor(s2 / (1 << PIL_PRECISION)));
+        }
+      }
+      px = out;
+      h = outH;
+    }
+    return { w, h, px };
+  }
+
+  // A WhatsApp-like copy (long side at most 1600 with Lanczos, JPEG quality 75), decoded again.
+  // A JPEG that is already that small (e.g. one forwarded on WhatsApp) is used as it is: compressing it a
+  // second time wiped out the traces (a Nano Banana photo went from "fake" to "real" in our test).
+  async function whatsappCopy(img, isJpeg) {
+    const long = Math.max(img.w, img.h);
+    if (isJpeg && long <= 1600) return img;
+    const k = Math.min(1, 1600 / long);
+    const small = k < 1 ? pilResize(img, Math.max(1, Math.round(img.w * k)), Math.max(1, Math.round(img.h * k)), 'lanczos') : img;
+    const canvas = document.createElement('canvas');
+    canvas.width = small.w;
+    canvas.height = small.h;
+    const ctx = canvas.getContext('2d');
+    const data = ctx.createImageData(small.w, small.h);
+    for (let i = 0, j = 0; j < small.px.length; i += 4, j += 3) {
+      data.data[i] = small.px[j]; data.data[i + 1] = small.px[j + 1]; data.data[i + 2] = small.px[j + 2]; data.data[i + 3] = 255;
+    }
+    ctx.putImageData(data, 0, 0);
+    const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.75));
+    return blobPixels(blob);
+  }
+
+  // The engine's two views as one [2, 3, 448, 448] tensor in -1..1: centre crop after a bicubic short-side
+  // resize, and the whole image squashed to 448×448 (bicubic), exactly as in the model's detector.py.
+  function gtViews(img) {
+    const N = GT_RES, s = N / Math.min(img.w, img.h);
+    const r = pilResize(img, Math.max(N, Math.round(img.w * s)), Math.max(N, Math.round(img.h * s)), 'bicubic');
+    const cx = (r.w - N) >> 1, cy = (r.h - N) >> 1;
+    const full = pilResize(img, N, N, 'bicubic');
+    const data = new Float32Array(2 * 3 * N * N);
+    for (let y = 0; y < N; y++) {
+      for (let x = 0; x < N; x++) {
+        const i = y * N + x, pc = ((y + cy) * r.w + x + cx) * 3, pf = i * 3;
+        for (let c = 0; c < 3; c++) {
+          data[c * N * N + i] = r.px[pc + c] / 127.5 - 1;
+          data[3 * N * N + c * N * N + i] = full.px[pf + c] / 127.5 - 1;
+        }
       }
     }
-    const top = [...patches].sort((a, b) => b.second - a.second).slice(0, 2);
-    for (const p of top) {
-      const out = await main.run({ pixel_values: toTensor(img, IMAGE_SIZE, false, IMAGE_MEAN, IMAGE_STD, p.region) });
-      p.main = softmaxFirst(out.logits.data);
-    }
-    const flagged = p => p.main != null && p.main >= PATCH_THRESHOLD && p.second >= PATCH_THRESHOLD;
-    return { cells: patches.map(p => ({ p: p.second, flagged: flagged(p) })), suspicious: patches.some(flagged) };
+    return new ort.Tensor('float32', data, [2, 3, N, N]);
   }
 
-  // Grab evenly spaced frames from a video file as JPEG data URLs.
-  async function videoFrames(file, n) {
+  // Calibrated logit for one image (higher = more likely AI). `source` is a Blob (an uploaded file) or a
+  // canvas (a video frame); `isJpeg` says the file is already a JPEG.
+  async function gtScore(source, isJpeg = false) {
+    const session = await getGtSession();
+    const pixels = source instanceof Blob ? await blobPixels(source) : canvasPixels(source);
+    const img = await whatsappCopy(pixels, isJpeg);
+    const out = await session.run({ [session.inputNames[0]]: gtViews(img) });
+    const logits = out[session.outputNames[0]].data;
+    return (logits[0] + logits[1]) / 2 - GT_OFFSET;
+  }
+
+  // Verdict and displayed percentage from a GPTTrace logit, kept consistent with verdictFor() (70+ fake, 30- real).
+  function gtVerdict(z) {
+    if (z > GT_FAKE) return { verdict: 'fake', pct: Math.min(98, Math.round(70 + z * 10)) };
+    if (z > GT_REAL) return { verdict: 'maybe', pct: Math.round(31 + (z - GT_REAL) / (GT_FAKE - GT_REAL) * 38) };
+    return { verdict: 'real', pct: Math.max(2, Math.round(30 + (z - GT_REAL) * 10)) };
+  }
+
+  // ---------- GPTTrace AI-video detector v8 (nakas/gpttrace-video-v8, CC BY-SA 4.0) ----------
+  // The engine that decides for videos. Its per-frame browser model scores 16 frames from the middle of the
+  // clip (8 in a row + 8 at 4 per second); the clip score is the median. Tested Dec 2026 on 30 Veo 3 videos and
+  // 30 real ones, originals and WhatsApp copies: 29 of 30 AI → fake, 1 → real; all 30 real → real, both ways.
+  // Our image engine on video frames caught every AI video too, but called 5 of 30 real videos fake, so it is
+  // only the fallback when this 634 MB model can't load (old phone, not enough memory). Downloaded only when
+  // someone checks a video.
+  const GT_VID_URL = 'https://huggingface.co/nakas/gpttrace-video-v8/resolve/main/onnx/frames_fp16w.onnx';
+  const GT_VID_FAKE = 0, GT_VID_REAL = -1;
+  let gtVidSession = null;
+
+  async function getGtVidSession() {
+    if (!gtVidSession) gtVidSession = loadSession(GT_VID_URL, true).catch(e => { gtVidSession = null; throw e; });
+    return gtVidSession;
+  }
+
+  // Frames for the video engine, as canvases: 8 in a row (assuming ~30 fps) + 8 at 4 per second, around the middle.
+  async function gtVideoFrames(file) {
     const v = document.createElement('video');
     v.muted = true;
     v.preload = 'auto';
     v.src = URL.createObjectURL(file);
     await new Promise((res, rej) => { v.onloadeddata = res; v.onerror = () => rej(new Error('video')); });
-    // Seek and wait, but never hang: some files never fire "seeked" for odd positions.
     const seek = at => new Promise(r => {
       const done = () => { clearTimeout(timer); v.onseeked = null; r(); };
       const timer = setTimeout(done, 5000);
       v.onseeked = done;
       v.currentTime = at;
     });
-    // Recordings made in a browser (and some phone videos) have no duration in their header.
-    // Seeking far past the end makes the browser scan the file and fill it in.
     if (!isFinite(v.duration)) {
       await seek(1e7);
       if (!isFinite(v.duration)) throw new Error('video duration unknown');
     }
-    const canvas = document.createElement('canvas');
-    canvas.width = v.videoWidth;
-    canvas.height = v.videoHeight;
-    const ctx = canvas.getContext('2d');
+    const mid = v.duration / 2;
+    const times = [...Array(8)].map((_, i) => mid + (i - 3.5) / 30)
+      .concat([...Array(8)].map((_, k) => mid + (k - 3.5) / 4))
+      .map(x => Math.max(0, Math.min(v.duration - 0.05, x)));
     const frames = [];
-    for (let i = 0; i < n; i++) {
-      const at = v.duration * (i + 0.5) / n;
+    for (const at of times) {
       await seek(at);
-      ctx.drawImage(v, 0, 0);
-      frames.push({ t: at, url: canvas.toDataURL('image/jpeg', 0.92) });
+      const c = document.createElement('canvas');
+      c.width = v.videoWidth;
+      c.height = v.videoHeight;
+      c.getContext('2d').drawImage(v, 0, 0);
+      frames.push({ t: at, canvas: c });
     }
     URL.revokeObjectURL(v.src);
     return { duration: v.duration, frames };
+  }
+
+  // One frame as the video engine's [1, 3, 448, 448] input: short side to 448, centre crop, RGB/127.5 - 1.
+  function gtFrameTensor(src) {
+    const N = GT_RES, W = src.width, H = src.height, s = N / Math.min(W, H);
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = N;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(src, (N - W * s) / 2, (N - H * s) / 2, W * s, H * s);
+    const px = ctx.getImageData(0, 0, N, N).data;
+    const data = new Float32Array(3 * N * N);
+    for (let i = 0; i < N * N; i++) {
+      for (let c = 0; c < 3; c++) data[c * N * N + i] = px[i * 4 + c] / 127.5 - 1;
+    }
+    return new ort.Tensor('float32', data, [1, 3, N, N]);
+  }
+
+  function median(xs) {
+    const s = [...xs].sort((a, b) => a - b), m = s.length >> 1;
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+
+  // Heatmap only: the fast second engine scores 12 patches (4×3 grid) at full resolution to show where AI
+  // traces are strongest. It doesn't affect the verdict (GPTTrace decides).
+  const PATCH_COLS = 4, PATCH_ROWS = 3;
+
+  async function heatScan(src) {
+    const second = await getPeSession();
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    const W = img.naturalWidth, H = img.naturalHeight, S = Math.min(256, W, H);
+    const cells = [];
+    for (let r = 0; r < PATCH_ROWS; r++) {
+      for (let c = 0; c < PATCH_COLS; c++) {
+        const region = [c * (W - S) / (PATCH_COLS - 1), r * (H - S) / (PATCH_ROWS - 1), S, S];
+        const out = await second.run({ [second.inputNames[0]]: toTensor(img, 256, true, undefined, undefined, region) });
+        cells.push({ p: softmaxFirst(out[second.outputNames[0]].data), flagged: false });
+      }
+    }
+    return cells;
   }
 
   function verdictFor(pct) { return pct >= 70 ? 'fake' : pct <= 30 ? 'real' : 'maybe'; }
@@ -2347,14 +2492,13 @@
 
       if (kind === 'image') {
         const url = URL.createObjectURL(file);
-        const s = await scoreImage(url);
+        // GPTTrace decides; the second engine's patch scan only draws the heatmap of where to look.
+        const z = await gtScore(file, file.type === 'image/jpeg');
         setProgress(t('scan.heat'));
-        const patches = await patchScan(url);
-        const heat = patches.cells;
-        let c = combine(s, patches.suspicious);
-        let proSub = c.split ? t('sub.split') : c.patch ? t('sub.patch') : null;
-        const bars = [[t('bar.engine1'), Math.round(s.main * 100)], [t('bar.engine2'), Math.round(s.second * 100)],
-          [t('bar.engine3'), Math.round(s.third * 100)], [t('bar.patch'), Math.round(Math.max(...heat.map(h => h.p)) * 100)]];
+        const heat = await heatScan(url);
+        let c = gtVerdict(z);
+        let proSub = c.verdict === 'maybe' ? t('sub.gtMaybe') : null;
+        const bars = [[t('bar.engine1'), c.pct], [t('bar.patch'), Math.round(Math.max(...heat.map(h => h.p)) * 100)]];
 
         // 2. Proof of a real camera: camera credentials settle it; plain EXIF camera details move the verdict one step toward "real".
         const camera = label ? null : cameraModel(buf);
@@ -2369,51 +2513,76 @@
         }
         if (label) bars.unshift([t('bar.label'), 100]);
         if (current && current.preview) URL.revokeObjectURL(current.preview);
-        // "Not sure" only because of a patch: the engines gave no overall number, so show "?" rather than one we made up.
-        const unsure = !label && c.patch && c.verdict === 'maybe';
         showResult(buildResult('image', file.name, label ? 98 : c.pct, {
-          verdict: c.verdict, bars, preview: url, heat, unsure, ...(proSub ? { proSub } : {}), ...labelled
+          verdict: c.verdict, bars, preview: url, heat, ...(proSub ? { proSub } : {}), ...labelled
         }));
         return;
       }
 
-      const { duration, frames } = await videoFrames(file, VIDEO_FRAMES);
-      const scores = [];
-      for (let i = 0; i < frames.length; i++) {
-        setProgress(t('scan.frame', { i: i + 1, n: frames.length }));
-        scores.push(await scoreImage(frames[i].url));
+      const { duration, frames } = await gtVideoFrames(file);
+      // The video engine scores each frame; the clip is judged by the median. If it can't load on this
+      // phone, the image engine scores the frames instead, and since it calls some real videos fake, it may
+      // only say "real" (clearly real) or "not sure", never "fake".
+      let logits = [], fallback = false;
+      try {
+        const session = await getGtVidSession();
+        for (let i = 0; i < frames.length; i++) {
+          setProgress(t('scan.frame', { i: i + 1, n: frames.length }));
+          const out = await session.run({ [session.inputNames[0]]: gtFrameTensor(frames[i].canvas) });
+          logits.push(out[session.outputNames[0]].data[0]);
+        }
+      } catch (e) {
+        console.error('video engine unavailable, using the image engine:', e);
+        fallback = true;
+        logits = [];
+        const picks = frames.slice(8);  // the 8 frames spread at 4 per second
+        for (let i = 0; i < picks.length; i++) {
+          setProgress(t('scan.frame', { i: i + 1, n: picks.length }));
+          logits.push(await gtScore(picks[i].canvas));
+        }
       }
-      // Judge each frame on its own, then the video by how many frames look AI. Averaging the engines
-      // over all frames hid AI videos: on Sora clips the main engine said 99-100% on nearly every frame,
-      // but the average with the other two engines came out "not sure" or even "real".
-      // Tested on 2 Sora videos and 3 real videos (8 frames each): all frames of the real videos came out real.
-      const perFrame = scores.map(s => combine(s));
-      const fakeFrames = perFrame.filter(c => c.verdict === 'fake').length;
-      const maybeFrames = perFrame.filter(c => c.verdict === 'maybe').length;
-      let verdict = fakeFrames >= Math.max(2, Math.ceil(frames.length / 4)) ? 'fake'
-        : fakeFrames >= 1 || maybeFrames >= 2 ? 'maybe' : 'real';
-      const meanPct = Math.round(perFrame.reduce((a, c) => a + c.pct, 0) / perFrame.length);
-      let pct = verdict === 'fake' ? Math.max(70, meanPct) : verdict === 'maybe' ? Math.min(69, Math.max(31, meanPct)) : Math.min(30, meanPct);
-      let proSub = t('sub.frames', { n: fakeFrames + maybeFrames, total: frames.length });
-
-      // The newest video generators (Veo 3, Sora 2) fool our image engines, especially after WhatsApp
-      // compression: on a user's Veo-style WhatsApp clip the main engine and Community Forensics said ~0%
-      // on all 12 frames, while the second engine sat at 24-70% (mean ~39%). Real camera videos we tested
-      // kept it at 5-13%. So a video only gets "looks real" when the second engine is also calm; otherwise
-      // "not sure", with a plain explanation. Telling someone a fake is real is the worst mistake we can make.
-      const meanSecond = scores.reduce((a, s) => a + s.second, 0) / scores.length;
-      let newGenerator = false;
-      if (verdict === 'real' && meanSecond >= 0.25) {
-        verdict = 'maybe';
-        pct = Math.max(pct, 45);
-        proSub = t('sub.videoNew');
-        newGenerator = true;
+      const zv = median(logits);
+      let verdict, pct;
+      if (fallback) {
+        verdict = zv <= -1.5 ? 'real' : 'maybe';
+        pct = verdict === 'real' ? Math.max(2, Math.round(30 + (zv + 1.5) * 10)) : 50;
+      } else {
+        verdict = zv > GT_VID_FAKE ? 'fake' : zv > GT_VID_REAL ? 'maybe' : 'real';
+        pct = verdict === 'fake' ? Math.min(98, Math.round(70 + zv * 6))
+          : verdict === 'maybe' ? Math.round(31 + (zv - GT_VID_REAL) / (GT_VID_FAKE - GT_VID_REAL) * 38)
+          : Math.max(2, Math.round(30 + (zv - GT_VID_REAL) * 7));
       }
-      const half = duration / frames.length / 2;
-      const flagged = frames.map((f, i) => ({ ...f, c: perFrame[i] })).filter(f => f.c.verdict !== 'real');
+      // The timeline and bars show the 8 frames spread at 4 per second (the 8 in a row would pile up on one spot).
+      // Safety net before saying "real": the image engine also scores the 8 spread-out frames. The video engine
+      // called a user's Veo-style WhatsApp clip real (-3.8), while the image engine put its frames at -0.42 and
+      // every real video we have at -2 or lower. Above -0.5 → "not sure". On the Dec 2026 test this left no AI
+      // video called real (the one the video engine missed became "not sure"), at the cost of 5 of 30 real
+      // WhatsApp videos (11 of 30 originals) becoming "not sure" too.
+      let safety = false;
+      if (!fallback && verdict === 'real') {
+        const zi = [];
+        const picks = frames.slice(8);
+        for (let i = 0; i < picks.length; i++) {
+          setProgress(t('scan.frame', { i: i + 1, n: picks.length }));
+          zi.push(await gtScore(picks[i].canvas));
+        }
+        if (median(zi) > -0.5) {
+          verdict = 'maybe';
+          pct = 45;
+          safety = true;
+        }
+      }
+      const fakeTh = fallback ? 0 : GT_VID_FAKE;
+      const shown = frames.slice(8);
+      const shownLogits = fallback ? logits : logits.slice(8);
+      const framePct = z => Math.min(98, Math.max(2, Math.round(100 / (1 + Math.exp(-z)))));
+      let proSub = fallback ? t('sub.videoFallback') : safety ? t('sub.videoSafety')
+        : t('sub.frames', { n: logits.filter(z => z > fakeTh).length, total: logits.length });
+      const half = 0.125;
+      const flagged = shown.map((f, i) => ({ ...f, z: shownLogits[i] })).filter(f => f.z > fakeTh);
       const segments = flagged.map(f => [Math.max(0, f.t - half), Math.min(duration, f.t + half)]);
-      const marks = flagged.map(f => [f.t, t('mark.frame', { p: f.c.pct })]);
-      const bars = frames.map((f, i) => [t('bar.frame', { t: fmtTime(f.t) }), perFrame[i].pct]);
+      const marks = flagged.map(f => [f.t, t('mark.frame', { p: framePct(f.z) })]);
+      const bars = [[t('bar.videoEngine'), pct]].concat(shown.map((f, i) => [t('bar.frame', { t: fmtTime(f.t) }), framePct(shownLogits[i])]));
 
       // The voice in the video: many deepfakes pair a real-looking picture with a cloned voice.
       // No audio track or no speech → we simply skip this part.
@@ -2439,7 +2608,7 @@
 
       showResult(buildResult('video', file.name, label ? 98 : Math.min(98, pct), {
         verdict, proSub, total: duration, segments, marks, bars,
-        ...(newGenerator && verdict === 'maybe' ? { simpleLine: t('line.videoNew'), unsure: true } : {}),
+        ...(verdict === 'maybe' ? { simpleLine: t('line.videoNew') } : {}),
         ...labelled
       }));
     } catch (e) {
@@ -2770,7 +2939,7 @@
     document.getElementById('demo-next').disabled = true;
     showScanning('FakeBreak', t('scan.connecting'));
     try {
-      await getImageSession(); await getPeSession(); await getCfSession();
+      await getGtSession(); await getPeSession();
       await getVoiceSession(); await getVadSession();
     } catch (e) {
       console.error(e);
