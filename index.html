@@ -740,6 +740,7 @@
     <div class="title" id="scan-title"></div>
     <div class="file" id="scan-file"></div>
     <div class="progress" id="scan-progress"></div>
+    <div class="progress" id="scan-wait" role="status" style="font-weight:700"></div>
     <ul class="steps" id="scan-steps"></ul>
   </section>
 
@@ -939,7 +940,8 @@
     'bar.videoVoice': ['הקול בסרטון', 'Voice in the video', 'الصوت في الفيديو', 'Голос в видео'],
     'sub.videoVoice': ['התמונה בסרטון נראית אמיתית, אבל הקול נשמע כמו קול שנוצר ב-AI. היזהר.', 'The picture looks real, but the voice sounds AI-made. Be careful.', 'تبدو الصورة حقيقية، لكن الصوت يبدو مصنوعًا بالذكاء الاصطناعي. كن حذرًا.', 'Картинка выглядит настоящей, но голос похож на созданный ИИ. Будьте осторожны.'],
     'sub.videoNew': ['המנועים לא מצאו סימנים ברורים, אבל מנוע 2 חושד. סרטונים של מחוללים חדשים (Veo, Sora) קשים מאוד לזיהוי, במיוחד אחרי וואטסאפ. אל תסמוך על הסרטון.', 'No clear signs, but engine 2 is suspicious. Videos from the newest generators (Veo, Sora) are very hard to detect, especially after WhatsApp. Don’t trust this video.', 'لم تجد المحركات علامات واضحة، لكن المحرك 2 يشتبه. فيديوهات المولدات الحديثة (Veo وSora) صعبة الكشف جدًا، خاصة بعد واتساب. لا تثق بهذا الفيديو.', 'Явных признаков нет, но движок 2 подозревает. Видео новейших генераторов (Veo, Sora) очень трудно распознать, особенно после WhatsApp. Не доверяйте этому видео.'],
-    'line.videoNew': ['לא הצלחנו לוודא שהסרטון אמיתי. סרטוני AI חדשים קשים מאוד לזיהוי. אל תאמין לו ואל תעביר אותו הלאה עד שתבדוק במקור אמין (אתר חדשות, הדובר הרשמי).', "We couldn't confirm this video is real. New AI videos are very hard to detect. Don't believe it or pass it on until you check a trusted source (a news site, the official spokesperson).", 'لم نتمكن من التأكد من أن الفيديو حقيقي. فيديوهات الذكاء الاصطناعي الجديدة صعبة الكشف جدًا. لا تصدقه ولا تعيد إرساله حتى تتحقق من مصدر موثوق.', 'Не удалось подтвердить, что видео настоящее. Новые ИИ-видео очень трудно распознать. Не верьте и не пересылайте, пока не проверите надёжный источник.'],
+    'line.videoNew': ["לא הצלחנו לדעת. זה לא אומר שהסרטון מזויף, וגם לא שהוא אמיתי. סרטוני AI חדשים קשים מאוד לזיהוי. כדאי לבדוק מי שלח אותו ומאיפה הוא הגיע לפני שמאמינים לו או מעבירים אותו הלאה.", "We couldn't tell. That doesn't mean the video is fake, and it doesn't mean it's real. New AI videos are very hard to detect. Check who sent it and where it came from before you believe it or pass it on.", "لم نتمكن من المعرفة. هذا لا يعني أن الفيديو مزيف، ولا يعني أنه حقيقي. فيديوهات الذكاء الاصطناعي الجديدة صعبة الكشف جدًا. تحقق ممن أرسله ومن أين جاء قبل أن تصدقه أو تعيد إرساله.", "Мы не смогли определить. Это не значит, что видео поддельное, и не значит, что оно настоящее. Новые ИИ-видео очень трудно распознать. Проверьте, кто его прислал и откуда оно, прежде чем верить ему или пересылать."],
+    'line.videoVoiceMaybe': ['לא הצלחנו לוודא שהסרטון אמיתי. סרטוני AI חדשים קשים מאוד לזיהוי. אל תאמין לו ואל תעביר אותו הלאה עד שתבדוק במקור אמין (אתר חדשות, הדובר הרשמי).', "We couldn't confirm this video is real. New AI videos are very hard to detect. Don't believe it or pass it on until you check a trusted source (a news site, the official spokesperson).", 'لم نتمكن من التأكد من أن الفيديو حقيقي. فيديوهات الذكاء الاصطناعي الجديدة صعبة الكشف جدًا. لا تصدقه ولا تعيد إرساله حتى تتحقق من مصدر موثوق.', 'Не удалось подтвердить, что видео настоящее. Новые ИИ-видео очень трудно распознать. Не верьте и не пересылайте, пока не проверите надёжный источник.'],
     'sub.videoVoiceFake': ["הקול בסרטון כנראה נוצר ב-AI (קול משובט), גם אם התמונה נראית אמיתית.", "The voice in this video was probably made with AI (a cloned voice), even if the picture looks real.", "الصوت في هذا الفيديو صُنع على الأرجح بالذكاء الاصطناعي (صوت مستنسخ)، حتى لو بدت الصورة حقيقية.", "Голос в этом видео, вероятно, создан ИИ (клонированный голос), даже если картинка выглядит настоящей."],
     'sub.videoBoth':['גם התמונה וגם הקול בסרטון נראים כמו AI.', 'Both the picture and the voice look AI-made.', 'الصورة والصوت كلاهما يبدوان مصنوعين بالذكاء الاصطناعي.', 'И картинка, и голос похожи на созданные ИИ.'],
     'mark.videoVoice': ['קול חשוד כ-AI ({p}%)', 'Voice suspected AI ({p}%)', 'صوت يُشتبه أنه ذكاء اصطناعي ({p}%)', 'Голос похож на ИИ ({p}%)'],
@@ -1033,7 +1035,7 @@
     'home.historyEmpty': ["עוד לא בדקת כלום. העלה קובץ או הקלט כדי להתחיל. הרשימה נשמרת רק בטלפון שלך.", "You haven't checked anything yet. Upload a file or record to start. This list stays on your phone only.", "لم تفحص شيئًا بعد. ارفع ملفًا أو سجّل للبدء. القائمة تبقى على هاتفك فقط.", "Вы ещё ничего не проверяли. Загрузите файл или запишите голос. Список хранится только на вашем телефоне."],
     'recheck.title': ["צריך לבדוק שוב", "Please check again", "يرجى الفحص مرة أخرى", "Проверьте ещё раз"],
     'recheck.line': ["בחלק מהטלפונים הייתה תקלה, והתשובה הישנה \"נראה אמיתי\" אולי לא נכונה. תיקנו את התקלה. כדאי לבדוק את הקובץ שוב.", "Some phones had a fault, and the old answer \"looks real\" may be wrong. We fixed the fault. Please check this file again.", "كان هناك خلل في بعض الهواتف، وقد تكون الإجابة القديمة \"يبدو حقيقيًا\" خاطئة. أصلحنا الخلل. يرجى فحص الملف مرة أخرى.", "На некоторых телефонах был сбой, и старый ответ «похоже на настоящее» может быть неверным. Мы исправили сбой. Проверьте этот файл ещё раз."],
-    'recheck.note': ["תיקנו תקלה: בחלק מהטלפונים תמונות וסרטונים קיבלו \"נראה אמיתי\" בטעות. בדיקות עם \"?\" כדאי לעשות שוב.", "We fixed a fault: on some phones, photos and videos could wrongly get \"looks real\". Please repeat the checks marked \"?\".", "أصلحنا خللًا: في بعض الهواتف حصلت صور وفيديوهات على \"يبدو حقيقيًا\" بالخطأ. يرجى إعادة الفحوصات التي عليها \"?\".", "Мы исправили сбой: на некоторых телефонах фото и видео могли ошибочно получить «похоже на настоящее». Повторите проверки с пометкой «?»."],
+    'recheck.note': ["תיקנו תקלה: בחלק מהטלפונים תמונות וסרטונים קיבלו \"נראה אמיתי\" בטעות. בדיקות עם 🔄 כדאי לעשות שוב.", "We fixed a fault: on some phones, photos and videos could wrongly get \"looks real\". Please repeat the checks marked 🔄.", "أصلحنا خللًا: في بعض الهواتف حصلت صور وفيديوهات على \"يبدو حقيقيًا\" بالخطأ. يرجى إعادة الفحوصات التي عليها 🔄.", "Мы исправили сбой: на некоторых телефонах фото и видео могли ошибочно получить «похоже на настоящее». Повторите проверки с пометкой 🔄."],
 
     'text.back': ['חזרה', 'Back', 'رجوع', 'Назад'],
 
@@ -1044,7 +1046,12 @@
     'img.fail.l': ["מנוע הבדיקה לא הצליח לעלות בטלפון הזה (אולי אין מספיק זיכרון או שהחיבור נקטע). נסו לסגור אפליקציות אחרות, להתחבר ל-Wi-Fi ולנסות שוב, או לבדוק ממחשב.", "The checking engine couldn't start on this phone (maybe not enough memory, or the connection dropped). Try closing other apps, connecting to Wi-Fi and trying again, or check from a computer.", "تعذّر تشغيل محرك الفحص على هذا الهاتف (ربما لا توجد ذاكرة كافية أو انقطع الاتصال). جرّب إغلاق التطبيقات الأخرى والاتصال بشبكة Wi-Fi والمحاولة مجددًا، أو افحص من حاسوب.", "Движок проверки не запустился на этом телефоне (возможно, не хватает памяти или прервалась связь). Закройте другие приложения, подключитесь к Wi-Fi и попробуйте снова или проверьте с компьютера."],
     'img.open.l': ["לא הצלחנו לפתוח את הקובץ. אולי הוא פגום או גדול מדי, או שזה לא קובץ של תמונה, סרטון או קול. נסו לבדוק צילום מסך של התמונה.", "We couldn't open this file. It may be damaged or too big, or it isn't a photo, video or voice file. Try a screenshot of the photo instead.", "لم نتمكن من فتح الملف. قد يكون تالفًا أو كبيرًا جدًا، أو ليس ملف صورة أو فيديو أو صوت. جرّب لقطة شاشة للصورة.", "Не удалось открыть файл. Возможно, он повреждён или слишком большой, или это не фото, видео или голос. Попробуйте проверить скриншот фото."],
     'scan.preparing': ['מכין את המנוע...', 'Preparing the engine...', 'جارٍ تجهيز المحرك...', 'Готовим движок...'],
-    'scan.cpu': ["בודק... עברו {s} שניות. בטלפון הזה זה יכול לקחת כמה דקות, אל תסגרו את המסך.", "Checking... {s} seconds so far. On this phone it can take a few minutes, keep the screen open.", "جارٍ الفحص... مرت {s} ثانية. على هذا الهاتف قد يستغرق بضع دقائق، لا تغلق الشاشة.", "Проверяем... прошло {s} с. На этом телефоне это может занять несколько минут, не закрывайте экран."],
+    'scan.cpu': ["בודק... עברו {s} שניות. אל תסגרו את המסך.", "Checking... {s} seconds so far. Keep the screen open.", "جارٍ الفحص... مرت {s} ثانية. لا تغلق الشاشة.", "Проверяем... прошло {s} с. Не закрывайте экран."],
+    'line.voiceMaybe': ["חלק מההקלטה נשמע כמו AI, אבל אנחנו לא בטוחים. אם מבקשים כסף או פרטים, נתקו והתקשרו למספר שאתם מכירים.", "Part of the recording sounds like AI, but we're not sure. If you're asked for money or details, hang up and call a number you know.", "جزء من التسجيل يبدو كأنه ذكاء اصطناعي، لكننا لسنا متأكدين. إذا طُلب منك مال أو بيانات، أغلق الخط واتصل برقم تعرفه.", "Часть записи похожа на ИИ, но мы не уверены. Если просят деньги или данные, положите трубку и позвоните на известный вам номер."],
+    'wait.soon': ["עוד רגע מוכן 🙂", "Ready in a moment 🙂", "سيكون جاهزًا بعد لحظة 🙂", "Ещё немного, и готово 🙂"],
+    'wait.more': ["עדיין בודקים, עוד קצת סבלנות. במכשיר הזה זה יכול לקחת כמה דקות.", "Still checking, a little more patience. On this device it can take a few minutes.", "ما زلنا نفحص، قليلًا من الصبر. على هذا الجهاز قد يستغرق بضع دقائق.", "Ещё проверяем, немного терпения. На этом устройстве это может занять несколько минут."],
+    'wait.long': ["הבדיקה לוקחת יותר זמן מהרגיל. התשובה תופיע כאן כשהיא תסתיים. השאירו את המסך פתוח.", "This check is taking longer than usual. The answer will appear here when it ends. Keep the screen open.", "يستغرق هذا الفحص وقتًا أطول من المعتاد. ستظهر الإجابة هنا عند انتهائه. اترك الشاشة مفتوحة.", "Проверка идёт дольше обычного. Ответ появится здесь, когда она закончится. Не закрывайте экран."],
+    'wait.download': ["בדרך כלל כל מנוע יורד רק פעם אחת, אז בפעם הבאה זה אמור להיות מהיר יותר.", "Usually each engine downloads only once, so next time should be faster.", "عادةً يُنزَّل كل محرك مرة واحدة فقط، لذا ستكون المرة القادمة أسرع على الأرجح.", "Обычно каждый движок загружается только один раз, так что в следующий раз должно быть быстрее."],
     'scan.connecting': ['מתחבר למנוע הזיהוי...', 'Connecting to the detection engine...', 'جارٍ الاتصال بمحرك الكشف...', 'Подключаемся к движку...'],
     'scan.video': ['מכין את הסרטון...', 'Preparing the video...', 'جارٍ تجهيز الفيديو...', 'Готовим видео...'],
     'scan.frame': ['בודק פריים {i} מתוך {n}', 'Checking frame {i} of {n}', 'فحص الإطار {i} من {n}', 'Кадр {i} из {n}'],
@@ -1060,7 +1067,7 @@
     'line.image.real': ["לא מצאנו סימנים לכך שהתמונה הזאת נוצרה על ידי מחשב. זה לא מבטיח שהיא אמיתית. אם מבקשים כסף, תמיד בדוק שוב.", "We found no signs this photo was made by a computer. That doesn't guarantee it's real. If money is involved, always double-check.", "لم نجد علامات على أن هذه الصورة صُنعت بواسطة حاسوب. هذا لا يضمن أنها حقيقية. إذا كان الأمر يتعلق بالمال، تحقق دائمًا مرة أخرى.", "Мы не нашли признаков того, что это фото создал компьютер. Это не гарантирует, что оно настоящее. Если речь о деньгах, всегда перепроверяйте."],
     'line.video.fake': ['הסרטון הזה כנראה נוצר על ידי מחשב (AI). אל תאמין לו ואל תעביר אותו הלאה.', "This video was likely made by a computer (AI). Don't trust it or pass it on.", 'هذا الفيديو على الأرجح من صنع حاسوب (ذكاء اصطناعي). لا تصدقه ولا تعيد إرساله.', 'Это видео, вероятно, создано компьютером (ИИ). Не верьте ему и не пересылайте.'],
     'line.video.real': ["לא מצאנו סימנים ל-AI בחלק שבדקנו (בערך 2 שניות מאמצע הסרטון). זה לא מבטיח שהוא אמיתי. אם מבקשים כסף, תמיד בדוק שוב.", "We found no signs of AI in the part we checked (about 2 seconds from the middle of the video). That doesn't guarantee it's real. If money is involved, always double-check.", "لم نجد علامات ذكاء اصطناعي في الجزء الذي فحصناه (نحو ثانيتين من منتصف الفيديو). هذا لا يضمن أنه حقيقي. إذا كان الأمر يتعلق بالمال، تحقق دائمًا مرة أخرى.", "Мы не нашли признаков ИИ в проверенной части (около 2 секунд из середины видео). Это не гарантирует, что оно настоящее. Если речь о деньгах, всегда перепроверяйте."],
-    'line.maybe': ['יש סימנים חשודים. אל תסמוך על זה עד שתבדוק במקור נוסף.', "There are suspicious signs. Don't rely on it until you check another source.", 'هناك علامات مريبة. لا تعتمد عليه حتى تتحقق من مصدر آخر.', 'Есть подозрительные признаки. Не доверяйте, пока не проверите в другом источнике.'],
+    'line.maybe': ["לא הצלחנו לדעת. זה לא אומר שזה מזויף, וגם לא שזה אמיתי. כדאי לבדוק מי שלח את זה ומאיפה זה הגיע, ולא לסמוך על זה עד אז.", "We couldn't tell. That doesn't mean it's fake, and it doesn't mean it's real. Check who sent it and where it came from, and don't rely on it until then.", "لم نتمكن من المعرفة. هذا لا يعني أنه مزيف، ولا يعني أنه حقيقي. تحقق ممن أرسله ومن أين جاء، ولا تعتمد عليه حتى ذلك الحين.", "Мы не смогли определить. Это не значит, что это подделка, и не значит, что это настоящее. Проверьте, кто это прислал и откуда оно, и до этого не полагайтесь на него."],
     'sub.live': ['נבדק במנוע זיהוי שרץ במכשיר שלך. הקובץ לא נשלח לשום מקום.', 'Checked by a detection engine running on your device. The file never leaves it.', 'تم الفحص بمحرك يعمل على جهازك. الملف لا يُرسل إلى أي مكان.', 'Проверено движком на вашем устройстве. Файл никуда не отправляется.'],
 
     'bar.engine1': ['המנוע הראשי (GPTTrace): סימני AI', 'Main engine (GPTTrace): AI signs', 'المحرك الرئيسي (GPTTrace): علامات الذكاء الاصطناعي', 'Основной движок (GPTTrace): признаки ИИ'],
@@ -1476,7 +1483,7 @@
       row.querySelector('.h-name').textContent = h.file;
       const pill = row.querySelector('.pill');
       pill.classList.add(h.verdict === 'fake' ? 'bad' : h.verdict === 'real' ? 'ok' : 'maybe');
-      pill.textContent = h.pct == null || h.unsure ? '?' : 'AI ' + h.pct + '%';
+      pill.textContent = h.recheck ? '🔄' : noNumber(h) ? '?' : 'AI ' + h.pct + '%';
       row.onclick = () => showResult({ ...h, saved: true });
       box.appendChild(row);
     }
@@ -1565,7 +1572,8 @@
   // The engines are big (photos ~220 MB, videos ~630 MB, voice ~370 MB) and downloaded once, so show the
   // megabytes and suggest Wi-Fi: on mobile data a silent percentage looked stuck.
   function downloadProgress(loaded, total) {
-    setProgress(t('scan.download', { p: Math.round(loaded / total * 100), mb: Math.round(loaded / 1048576), total: Math.round(total / 1048576) }));
+    lastDownload = Date.now();
+        setProgress(t('scan.download', { p: Math.round(loaded / total * 100), mb: Math.round(loaded / 1048576), total: Math.round(total / 1048576) }));
   }
 
   // Download a model file once, showing progress, and keep it in the browser cache for next time.
@@ -2214,8 +2222,8 @@
 
   // Seconds counter while the processor works, so a long check doesn't look stuck. Returns a function that stops it.
   function showElapsed() {
-    const start = Date.now();
-    const tick = () => setProgress(t('scan.cpu', { s: Math.round((Date.now() - start) / 1000) }));
+    const start = scanStart || Date.now();
+    const tick = () => setProgress((scanStep && scanStep + '. ') + t('scan.cpu', { s: Math.round((Date.now() - start) / 1000) }));
     tick();
     const timer = setInterval(tick, 1000);
     return () => clearInterval(timer);
@@ -2426,6 +2434,9 @@
   }
 
   function verdictFor(pct) { return pct >= 70 ? 'fake' : pct <= 30 ? 'real' : 'maybe'; }
+  // "Not sure" shows "?": a number like 50% looked like a real score, and made people suspect real videos.
+  const noNumber = d => d.pct == null || !!d.unsure || d.verdict === 'maybe';
+
   function verdictLine(kind, verdict) {
     if (verdict === 'maybe') return t('line.maybe');
     return t(`line.${kind}.${verdict}`);
@@ -2433,7 +2444,7 @@
 
   function buildResult(kind, fileName, pct, extra = {}) {
     const verdict = extra.verdict || verdictFor(pct);
-    return Object.assign({
+    const d = Object.assign({
       kind, file: fileName, verdict, pct, live: true,
       simpleTitle: t('v.simple.' + verdict),
       simpleLine: verdictLine(kind, verdict),
@@ -2441,6 +2452,8 @@
       proSub: t('sub.live'),
       total: null, segments: [], marks: [], bars: []
     }, extra);
+    if (verdict === 'maybe' && !extra.simpleLine) d.proSub += ' ' + t('line.maybe');
+    return d;
   }
 
   async function analyzeFile(file) {
@@ -2484,7 +2497,8 @@
         const flagged = v.windows.filter(w => w.p >= 0.5);
         const r = withLabel(label, {
           verdict, pct,
-          proSub: t(v.noVad ? 'sub.voiceNoVad' : 'sub.voice'),
+          ...(verdict === 'maybe' ? { simpleLine: t('line.voiceMaybe') } : {}),
+          proSub: t(v.noVad ? 'sub.voiceNoVad' : 'sub.voice') + (verdict === 'maybe' ? ' ' + t('line.voiceMaybe') : ''),
           total: Math.max(v.duration, 4),
           segments: flagged.map(w => [w.start, Math.min(v.duration, w.start + 4)]),
           marks: flagged.map(w => [w.start, t('mark.window', { p: Math.round(w.p * 100) })]),
@@ -2512,7 +2526,7 @@
         }
         const c = gtVerdict(z);
         let proSub = c.verdict === 'maybe' ? t('sub.gtMaybe') : null;
-        const bars = [[t('bar.engine1'), c.pct]];
+        const bars = c.verdict === 'maybe' ? [] : [[t('bar.engine1'), c.pct]];
 
         // 2. Camera details are shown but never change the answer: anyone can write them into a file.
         let camera = null;
@@ -2553,7 +2567,7 @@
         const eight = frames.slice(-8), scores = [];
         let gpu = await gpuReady();
         for (const i of [0, 3, 7, 1, 2, 4, 5, 6]) {
-          setProgress(t('scan.frame', { i: logits.length + 1, n: gpu ? 8 : 3 }));
+          setProgress(scanStep = t('scan.frame', { i: logits.length + 1, n: gpu ? 8 : 3 }));
           scores[i] = await gtScore(eight[i].canvas);
           gpu = await gpuReady(); // it can fail in the middle
           logits.push(scores[i]);
@@ -2587,7 +2601,7 @@
         const zi = [];
         const picks = frames.slice(8);
         for (let i = 0; i < picks.length; i++) {
-          setProgress(t('scan.frame', { i: i + 1, n: picks.length }));
+          setProgress(scanStep = t('scan.frame', { i: i + 1, n: picks.length }));
           zi.push(await gtScore(picks[i].canvas));
         }
         if (median(zi) > -0.5) {
@@ -2605,7 +2619,7 @@
       const flagged = shown.map((f, i) => ({ ...f, z: shownLogits[i] })).filter(f => f.z > fakeTh);
       const segments = flagged.map(f => [Math.max(0, f.t - half), Math.min(duration, f.t + half)]);
       const marks = flagged.map(f => [f.t, t('mark.frame', { p: framePct(f.z) })]);
-      const bars = [[t('bar.videoEngine'), pct]].concat(shown.map((f, i) => [t('bar.frame', { t: fmtTime(f.t) }), framePct(shownLogits[i])]));
+      const bars = (verdict === 'maybe' ? [] : [[t('bar.videoEngine'), pct]]).concat(shown.map((f, i) => [t('bar.frame', { t: fmtTime(f.t) }), framePct(shownLogits[i])]));
 
       // The voice in the video: many deepfakes pair a real-looking picture with a cloned voice.
       // No audio track or no speech → we simply skip this part.
@@ -2633,10 +2647,13 @@
       }
       marks.sort((a, b) => a[0] - b[0]);
 
+      // A suspicious voice gets the stronger warning.
+      const maybeLine = verdict === 'maybe' && t(voice && voice.windows.some(w => w.p >= 0.5) ? 'line.videoVoiceMaybe' : 'line.videoNew');
+      if (maybeLine) proSub += ' ' + maybeLine;
       if (voiceSkipped) proSub += ' ' + t('sub.videoNoVoice');
       const r = withLabel(label, {
         verdict, pct: Math.min(98, pct), proSub, total: duration, segments, marks, bars,
-        ...(verdict === 'maybe' ? { simpleLine: t('line.videoNew') } : {}),
+        ...(maybeLine ? { simpleLine: maybeLine } : {}),
         ...(verdict === 'real' && voiceSkipped ? { simpleLine: t('line.video.real') + ' ' + t('sub.videoNoVoice') } : {})
       });
       showResult(callAdvice(buildResult('video', file.name, r.pct, r)));
@@ -2833,6 +2850,27 @@
     document.getElementById('scan-steps').innerHTML = '';
     setProgress(progress || '');
     go('scan');
+    startWaiting();
+  }
+
+  // People leave when a long check says nothing new, so a second line tells them it is still going.
+  let scanStart = 0, scanStep = '', lastDownload = 0, waitTimer = null;
+  function startWaiting() {
+    const line = document.getElementById('scan-wait');
+    scanStart = Date.now();
+    scanStep = '';
+    lastDownload = 0;
+    line.textContent = '';
+    clearInterval(waitTimer);
+    let from = scanStart;
+    waitTimer = setInterval(() => {
+      if (!document.getElementById('scan').classList.contains('active')) return clearInterval(waitTimer);
+      const now = Date.now();
+      if (now - lastDownload < 5000) from = now; // the download has its own numbers: count from its end
+      const s = (now - from) / 1000;
+      const text = from === now ? t('wait.download') : s < 8 ? '' : t(s < 40 ? 'wait.soon' : s < 120 ? 'wait.more' : 'wait.long');
+      if (line.textContent !== text) line.textContent = text;
+    }, 1000);
   }
   function setProgress(msg) { document.getElementById('scan-progress').textContent = msg; }
 
@@ -2850,7 +2888,7 @@
       document.getElementById('rs-icon').innerHTML = ICONS[d.verdict];
       document.getElementById('rs-title').textContent = d.simpleTitle;
       document.getElementById('rs-line').textContent = d.simpleLine;
-      document.getElementById('rs-share').textContent = t(d.verdict === 'real' ? 'rs.shareReal' : 'rs.shareWarn');
+      document.getElementById('rs-share').textContent = t(d.verdict === 'fake' ? 'rs.shareWarn' : 'rs.shareReal');
       document.getElementById('rs-web').style.display = d.preview ? '' : 'none';
       // A family member to call, when one is set and the result is not "real".
       const fam = loadFamily(), famBtn = document.getElementById('rs-family');
@@ -2869,10 +2907,10 @@
 
     const ring = document.getElementById('rp-ring');
     ring.style.transition = 'none';
-    ring.setAttribute('stroke', COLORS[d.verdict]);
+    ring.setAttribute('stroke', noNumber(d) ? 'none' : COLORS[d.verdict]);
     ring.setAttribute('stroke-dasharray', '0 100');
     // "?" when the engines couldn't give a real number (rather than showing one we picked to mean "not sure").
-    document.getElementById('rp-pct').textContent = d.pct == null || d.unsure ? '?' : d.pct + '%';
+    document.getElementById('rp-pct').textContent = noNumber(d) ? '?' : d.pct + '%';
     document.getElementById('rp-title').textContent = d.proTitle;
     document.getElementById('rp-title').style.color = COLORS[d.verdict];
     document.getElementById('rp-sub').textContent = d.proSub;
@@ -2911,7 +2949,7 @@
     go('result-pro');
     requestAnimationFrame(() => setTimeout(() => {
       ring.style.transition = 'stroke-dasharray .9s ease-out';
-      ring.setAttribute('stroke-dasharray', (d.unsure ? 0 : d.pct || 0) + ' 100');
+      ring.setAttribute('stroke-dasharray', (noNumber(d) ? 0 : d.pct) + ' 100');
     }, 50));
   }
 
