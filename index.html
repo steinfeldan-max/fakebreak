@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FakeBreak</title>
+<title>FakeBreak – Check before you believe</title>
+<meta name="description" content="Check if a photo, video or voice was made with AI – free, right on your phone, files never leave it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FakeBreak – Check before you believe">
+<meta property="og:description" content="בודקים אם תמונה, סרטון או קול נוצרו ב-AI. חינם, בתוך הטלפון, בפרטיות.">
+<meta property="og:image" content="https://steinfeldan-max.github.io/fakebreak/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://steinfeldan-max.github.io/fakebreak/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -410,10 +419,6 @@
   .marks { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
   .marks div { display: flex; justify-content: space-between; gap: 8px; }
   .marks .t { direction: ltr; color: var(--coral); font-weight: 500; }
-  .heat { position: relative; border-radius: 12px; overflow: hidden; line-height: 0; }
-  .heat img { width: 100%; display: block; }
-  .heat-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); direction: ltr; }
-  .heat-grid div { border: 1px solid rgba(255, 255, 255, .15); }
   .heat-note { font-size: 12px; color: #AFA9EC; margin-top: 8px; line-height: 1.5; }
   /* "Signs to check": faces, eyes, hands and the engine's most suspicious area, marked on the photo */
   .signs { display: none; flex-direction: column; gap: 10px; background: var(--violet-soft); border-radius: 18px; padding: 14px; text-align: start; }
@@ -452,7 +457,6 @@
   .accuracy-note { background: var(--amber-soft); color: var(--amber-dark); border-radius: 12px; padding: 10px 12px; font-size: 15px; line-height: 1.45; text-align: center; }
   .accuracy-note.dark { background: rgba(239, 159, 39, .16); color: #FAC775; }
   .badge-live { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green-dark); margin-top: 6px; }
-  .badge-demo { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: var(--amber-soft); color: var(--amber-dark); margin-top: 6px; }
 
   .toast {
     position: absolute;
@@ -694,16 +698,16 @@
       <div class="verdict-title" id="rs-title"></div>
       <div class="verdict-line" id="rs-line"></div>
     </div>
+    <a class="btn btn-big btn-family" id="rs-family" href="#"></a>
+    <button class="btn btn-big btn-again-simple" onclick="speakResult()" data-t="speak.btn"></button>
+    <button class="btn btn-big btn-share-simple" onclick="share()" id="rs-share"></button>
+    <button class="btn btn-big btn-again-simple" onclick="webSearch('lens')" id="rs-web" data-t="web.simpleBtn"></button>
     <div class="signs" id="rs-signs">
       <h2 data-t="signs.title"></h2>
       <div class="signs-img"><img id="rs-signs-img" alt=""><div class="signs-boxes" id="rs-signs-boxes"></div></div>
       <ul class="signs-list" id="rs-signs-list"></ul>
       <p class="signs-note" data-t="signs.note"></p>
     </div>
-    <a class="btn btn-big btn-family" id="rs-family" href="#"></a>
-    <button class="btn btn-big btn-again-simple" onclick="speakResult()" data-t="speak.btn"></button>
-    <button class="btn btn-big btn-share-simple" onclick="share()" id="rs-share"></button>
-    <button class="btn btn-big btn-again-simple" onclick="webSearch('lens')" id="rs-web" data-t="web.simpleBtn"></button>
     <button class="btn btn-big btn-again-simple" onclick="goHome()" data-t="rs.again"></button>
     <p class="accuracy-note" data-t="notice.accuracy"></p>
     <div class="feedback" data-fb>
@@ -762,12 +766,6 @@
       <div class="signs-img"><img id="rp-signs-img" alt=""><div class="signs-boxes" id="rp-signs-boxes"></div></div>
       <ul class="signs-list" id="rp-signs-list"></ul>
       <p class="signs-note" data-t="signs.note"></p>
-    </div>
-
-    <div class="card" id="rp-heat-card">
-      <h2 data-t="rp.heat"></h2>
-      <div class="heat"><img id="rp-heat-img" alt=""><div class="heat-grid" id="rp-heat-grid"></div></div>
-      <p class="heat-note" data-t="rp.heatNote"></p>
     </div>
 
     <div class="card" id="rp-web-card">
@@ -964,7 +962,9 @@
 
     'scan.simple': ['בודק... רגע אחד', 'Checking... one moment', 'جارٍ الفحص... لحظة', 'Проверяем... секунду'],
     'scan.pro': ['סורק', 'Scanning', 'جارٍ الفحص', 'Сканирование'],
-    'scan.download': ['מוריד את מנוע הזיהוי (רק בפעם הראשונה) {p}%', 'Downloading the detection engine (first time only) {p}%', 'جارٍ تنزيل محرك الكشف (للمرة الأولى فقط) {p}%', 'Загружаем движок проверки (только в первый раз) {p}%'],
+    'scan.download': ["מוריד את מנוע הזיהוי, רק בפעם הראשונה: {mb} מתוך {total} MB ({p}%). מומלץ להיות מחוברים ל-Wi-Fi.", "Downloading the detection engine, first time only: {mb} of {total} MB ({p}%). Wi-Fi recommended.", "جارٍ تنزيل محرك الكشف، للمرة الأولى فقط: {mb} من {total} MB ({p}%). يُنصح بالاتصال بشبكة Wi-Fi.", "Загружаем движок проверки, только в первый раз: {mb} из {total} МБ ({p}%). Лучше через Wi-Fi."],
+    'img.fail.t': ["לא הצלחנו לבדוק את התמונה", "We couldn't check the photo", "لم نتمكن من فحص الصورة", "Не удалось проверить фото"],
+    'img.fail.l': ["מנוע הבדיקה לא הצליח לעלות בטלפון הזה (אולי אין מספיק זיכרון או שהחיבור נקטע). נסו לסגור אפליקציות אחרות, להתחבר ל-Wi-Fi ולנסות שוב, או לבדוק ממחשב.", "The checking engine couldn't start on this phone (maybe not enough memory, or the connection dropped). Try closing other apps, connecting to Wi-Fi and trying again, or check from a computer.", "تعذّر تشغيل محرك الفحص على هذا الهاتف (ربما لا توجد ذاكرة كافية أو انقطع الاتصال). جرّب إغلاق التطبيقات الأخرى والاتصال بشبكة Wi-Fi والمحاولة مجددًا، أو افحص من حاسوب.", "Движок проверки не запустился на этом телефоне (возможно, не хватает памяти или прервалась связь). Закройте другие приложения, подключитесь к Wi-Fi и попробуйте снова или проверьте с компьютера."],
     'scan.preparing': ['מכין את המנוע...', 'Preparing the engine...', 'جارٍ تجهيز المحرك...', 'Готовим движок...'],
     'scan.connecting': ['מתחבר למנוע הזיהוי...', 'Connecting to the detection engine...', 'جارٍ الاتصال بمحرك الكشف...', 'Подключаемся к движку...'],
     'scan.video': ['מכין את הסרטון...', 'Preparing the video...', 'جارٍ تجهيز الفيديو...', 'Готовим видео...'],
@@ -1007,8 +1007,6 @@
     'sub.camera': ['בקובץ נמצאו פרטי מצלמה ({cam}), סימן שהתמונה צולמה במצלמה אמיתית.', 'The file has camera details ({cam}), a sign it was taken with a real camera.', 'يحتوي الملف على بيانات كاميرا ({cam})، وهذه علامة على أنها التُقطت بكاميرا حقيقية.', 'В файле есть данные камеры ({cam}) — признак того, что снимок сделан настоящей камерой.'],
     'sub.capture': ['בקובץ נמצא אישור דיגיטלי שהתמונה צולמה במצלמה (Content Credentials).', 'The file has a digital certificate that it was captured by a camera (Content Credentials).', 'يحتوي الملف على شهادة رقمية بأنها التُقطت بكاميرا (Content Credentials).', 'В файле есть цифровое подтверждение, что снимок сделан камерой (Content Credentials).'],
     'bar.camera': ['פרטי מצלמה בקובץ', 'Camera details in the file', 'بيانات الكاميرا في الملف', 'Данные камеры в файле'],
-    'rp.heat':['מפת חום: אזורים שנראים כמו AI', 'Heatmap: areas that look AI-made', 'خريطة حرارية: مناطق تبدو مصنوعة بالذكاء الاصطناعي', 'Тепловая карта: области, похожие на ИИ'],
-    'rp.heatNote': ['מסגרת אדומה = שני המנועים מצאו שם סימני AI. כתום = מנוע אחד חושד. זו הערכה לפי אזורים, לא סימון מדויק של כל פיקסל.', 'Red frame = both engines found AI traces there. Orange = one engine is suspicious. An estimate by area, not an exact pixel-by-pixel map.', 'إطار أحمر = وجد المحركان آثار ذكاء اصطناعي هناك. برتقالي = محرك واحد يشتبه. هذا تقدير حسب المنطقة وليس تحديدًا دقيقًا لكل بكسل.', 'Красная рамка = оба движка нашли там следы ИИ. Оранжевый = подозревает один движок. Это оценка по областям, а не точная карта пикселей.'],
     'sub.frames': ['נמצאו סימני AI ב-{n} מתוך {total} פריימים שנבדקו בסרטון.', 'AI traces found in {n} of {total} frames checked in the video.', 'وُجدت آثار ذكاء اصطناعي في {n} من {total} إطارات تم فحصها في الفيديو.', 'Следы ИИ найдены в {n} из {total} проверенных кадров видео.'],
     'bar.patch':['האזור הכי חשוד בתמונה', 'Most suspicious area', 'المنطقة الأكثر اشتباهًا', 'Самая подозрительная область'],
     'sub.patch':['התמונה כולה נראית אמיתית, אבל באזור קטן בה נמצאו סימני AI חזקים. היזהר.', 'The image looks real overall, but strong AI traces were found in a small area. Be careful.', 'تبدو الصورة حقيقية إجمالًا، لكن وُجدت آثار قوية للذكاء الاصطناعي في منطقة صغيرة. كن حذرًا.', 'В целом снимок выглядит настоящим, но в небольшой области найдены явные следы ИИ. Будьте осторожны.'],
@@ -1028,7 +1026,6 @@
     'rp.disclaimer': ["⚠️ האפליקציה לא צודקת ב-100%. התוצאה היא הערכה של מערכת AI, לא הוכחה, ולפעמים היא טועה.", "⚠️ This app is not 100% accurate. The result is an AI estimate, not proof, and it is sometimes wrong.", "⚠️ التطبيق ليس دقيقًا بنسبة 100%. النتيجة تقدير من نظام ذكاء اصطناعي وليست دليلًا، وقد تكون خاطئة أحيانًا.", "⚠️ Приложение не точно на 100%. Результат — оценка ИИ, а не доказательство, и иногда он ошибочен."],
     'notice.accuracy': ["⚠️ האפליקציה לא צודקת ב-100%. היא נותנת הערכה, לא הוכחה, ולפעמים טועה. כשיש ספק, בדקו מול מקור אמין או אדם שאתם מכירים.", "⚠️ This app is not 100% accurate. It gives an estimate, not proof, and it sometimes makes mistakes. When in doubt, check with a trusted source or someone you know.", "⚠️ التطبيق ليس دقيقًا بنسبة 100%. إنه يعطي تقديرًا وليس دليلًا، وأحيانًا يخطئ. عند الشك، تحقق من مصدر موثوق أو من شخص تعرفه.", "⚠️ Приложение не точно на 100%. Оно даёт оценку, а не доказательство, и иногда ошибается. Если сомневаетесь, проверьте у надёжного источника или знакомого человека."],
     'badge.live': ['בדיקה אמיתית', 'Live check', 'فحص حقيقي', 'Реальная проверка'],
-    'badge.demo': ['דוגמה מוכנה', 'Demo example', 'مثال جاهز', 'Демо-пример'],
     'share.text': ['בדקתי את זה ב-FakeBreak: {verdict}. בדקו גם אתם:', 'I checked this with FakeBreak: {verdict}. Check yours too:', 'فحصت هذا في FakeBreak: {verdict}. افحصوا أنتم أيضًا:', 'Я проверил это в FakeBreak: {verdict}. Проверьте и вы:'],
     'share.footer': ['נבדק באפליקציית FakeBreak', 'Checked with FakeBreak', 'تم الفحص في FakeBreak', 'Проверено в FakeBreak'],
     'toast.errFile': ['משהו השתבש בבדיקה. נסה שוב או נסה קובץ אחר.', 'Something went wrong. Try again or try another file.', 'حدث خطأ ما. حاول مرة أخرى أو جرّب ملفًا آخر.', 'Что-то пошло не так. Попробуйте ещё раз или другой файл.'],
@@ -1390,8 +1387,10 @@
   let ort = null;
   let peSession = null;
 
+  // The engines are big (photos ~220 MB, videos ~630 MB, voice ~370 MB) and downloaded once, so show the
+  // megabytes and suggest Wi-Fi: on mobile data a silent percentage looked stuck.
   function downloadProgress(loaded, total) {
-    setProgress(t('scan.download', { p: Math.round(loaded / total * 100) }));
+    setProgress(t('scan.download', { p: Math.round(loaded / total * 100), mb: Math.round(loaded / 1048576), total: Math.round(total / 1048576) }));
   }
 
   // Download a model file once, showing progress, and keep it in the browser cache for next time.
@@ -2124,7 +2123,18 @@
       if (kind === 'image') {
         const url = URL.createObjectURL(file);
         // GPTTrace decides; the second engine's patch scan only draws the heatmap of where to look.
-        const z = await gtScore(file, file.type === 'image/jpeg');
+        // On a phone without enough memory (or a dropped download) the engine can fail to start: say so plainly
+        // instead of a generic error, and still report an AI label found in the file.
+        let z;
+        try {
+          z = await gtScore(file, file.type === 'image/jpeg');
+        } catch (e) {
+          console.error(e);
+          showResult(callAdvice(buildResult('image', file.name, label ? 98 : null, label ? { verdict: 'fake', ...labelled } : {
+            verdict: 'maybe', simpleTitle: t('img.fail.t'), simpleLine: t('img.fail.l'), proTitle: t('img.fail.t'), proSub: t('img.fail.l')
+          })));
+          return;
+        }
         setProgress(t('scan.heat'));
         const heat = await heatScan(url);
         // Signs to check: faces, eyes, hands, plus the most suspicious area when the patch scan found one.
@@ -2483,22 +2493,10 @@
     document.getElementById('rp-title').textContent = d.proTitle;
     document.getElementById('rp-title').style.color = COLORS[d.verdict];
     document.getElementById('rp-sub').textContent = d.proSub;
-    document.getElementById('rp-badge').innerHTML = d.live
-      ? `<span class="badge-live">${t('badge.live')}</span>`
-      : `<span class="badge-demo">${t('badge.demo')}</span>`;
+    document.getElementById('rp-badge').innerHTML = `<span class="badge-live">${t('badge.live')}</span>`;
 
     document.getElementById('rp-web-card').style.display = d.preview ? '' : 'none';
     renderSigns('rp', d);
-    const heatCard = document.getElementById('rp-heat-card');
-    heatCard.style.display = d.heat ? '' : 'none';
-    if (d.heat) {
-      document.getElementById('rp-heat-img').src = d.preview;
-      document.getElementById('rp-heat-grid').innerHTML = d.heat.map(({ p, flagged }) => {
-        const color = flagged ? 'rgba(226, 75, 74, 0.7)'
-          : p >= 0.5 ? `rgba(239, 159, 39, ${(0.15 + (p - 0.5) * 0.6).toFixed(2)})` : 'rgba(93, 202, 165, 0.12)';
-        return `<div style="background:${color}${flagged ? ';outline:3px solid #E24B4A;outline-offset:-3px' : ''}"></div>`;
-      }).join('');
-    }
 
     const tlCard = document.getElementById('rp-timeline-card');
     tlCard.style.display = d.total ? '' : 'none';
