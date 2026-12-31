@@ -1,10 +1,9 @@
-// Runs a detection engine on the processor in the background, for phones without WebGPU: the screen never freezes,
-// and several cores are used when the page is cross-origin isolated (sw.js adds the headers for that).
-// Messages: { id, vad: { bytes, audio } } finds speech; or { id, init: { bytes, single } } then { id, run: { feeds: { name: { type, data, dims } } } }.
+// Runs a detection engine in the background, so the screen doesn't freeze: on the graphics card (init.gpu is the address
+// of the WebGPU build of ONNX Runtime), or on the processor for phones without WebGPU, where several cores are used when
+// the page is cross-origin isolated (sw.js adds the headers for that).
+// Messages: { id, vad: { bytes, audio } } finds speech; or { id, init: { bytes, single, gpu } } then { id, run: { feeds: { name: { type, data, dims } } } }.
 // Every reply carries the same id.
-import * as ort from './ort/ort.wasm.min.mjs';
-
-let session;
+let ort, session;
 
 const int64s = values => new Uint8Array(BigInt64Array.from(values.map(BigInt)).buffer);
 
@@ -54,6 +53,7 @@ async function speechProbs({ bytes, audio }) {
 
 self.onmessage = async ({ data: m }) => {
   try {
+    if (!ort) ort = await import(m.init && m.init.gpu || './ort/ort.wasm.min.mjs');
     if (m.vad) {
       ort.env.wasm.numThreads = 1; // tiny model: more cores only cost memory
       self.postMessage({ id: m.id, ok: true, probs: await speechProbs(m.vad) });
@@ -62,7 +62,8 @@ self.onmessage = async ({ data: m }) => {
     if (m.init) {
       const bytes = new Uint8Array(m.init.bytes);
       if (m.init.single) toSingleView(bytes);
-      session = await ort.InferenceSession.create(bytes, { executionProviders: ['wasm'], logSeverityLevel: 3 });
+      if (m.init.gpu) ort.env.wasm.numThreads = 1;
+      session = await ort.InferenceSession.create(bytes, { executionProviders: [m.init.gpu ? 'webgpu' : 'wasm'], logSeverityLevel: 3 });
       self.postMessage({ id: m.id, ok: true, inputNames: session.inputNames, outputNames: session.outputNames, threads: ort.env.wasm.numThreads });
       return;
     }
