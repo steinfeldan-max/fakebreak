@@ -6,7 +6,7 @@ const SHELL = 'fakebreak-shell-v3';
 const SHARE = 'fakebreak-share';
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(SHELL).then(cache => cache.addAll(['./', 'pella.js', 'icon-192.png'])));
+  event.waitUntil(caches.open(SHELL).then(cache => cache.addAll(['./', 'pella.js', 'pixels.js', 'icon-192.png'])));
   self.skipWaiting();
 });
 
@@ -21,9 +21,11 @@ async function receiveShare(request) {
   await cache.delete('file');
   await cache.delete('text');
   const file = form.get('media');
-  if (file && file.size) {
+  // Any website can send a form here, so take only media, and never keep it under a type the browser would run.
+  const media = file && (/^(image|video|audio)\//.test(file.type) || /\.(opus|ogg|m4a|mp3|wav|aac)$/i.test(file.name || ''));
+  if (media && file.size && file.size < 1024 * 1024 * 1024) {
     await cache.put('file', new Response(file, {
-      headers: { 'Content-Type': file.type || 'application/octet-stream', 'X-File-Name': encodeURIComponent(file.name || 'shared') }
+      headers: { 'Content-Type': 'application/octet-stream', 'X-File-Type': file.type.replace(/[^\w/.+-]/g, ''), 'X-File-Name': encodeURIComponent(file.name || 'shared') }
     }));
   }
   const text = [form.get('title'), form.get('text'), form.get('url')].filter(Boolean).join('\n');
@@ -57,6 +59,6 @@ self.addEventListener('fetch', event => {
         }
         return isolate(res);
       })
-      .catch(() => caches.match(event.request).then(isolate))
+      .catch(() => caches.open(SHELL).then(cache => cache.match(event.request)).then(isolate))
   );
 });
