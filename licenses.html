@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licences and credits | FakeBreak</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<header><div>
+  <div class="bar"><a class="logo" href="./"><s>Fake</s><b>Break</b></a></div>
+  <h1>Licences and credits</h1>
+  <p>FakeBreak is built on engines and tools made by other people. Thank you. None of them made, checked or endorsed FakeBreak.</p>
+</div></header>
+<main>
+  <h2>Detection engines</h2>
+  <ul>
+    <li><b><a href="https://huggingface.co/nakas/gpttrace-img-v7">GPTTrace AI-image detector v7</a></b> and <b><a href="https://huggingface.co/nakas/gpttrace-video-v8">GPTTrace AI-video detector v8</a></b> by nakas, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Loaded from the author's page. When running on the processor, FakeBreak changes the image model in memory to look at one view at a time.</li>
+    <li><b><a href="https://huggingface.co/Sadanie/pellav2-audio-deepfake-detector">pellav2</a></b> voice detector by Pella Research, <a href="https://huggingface.co/Sadanie/pellav2-audio-deepfake-detector/blob/main/LICENSE">Pella Community License</a> (<a href="voice-model/LICENSE-pellav2.txt">copy</a>): "Free for individuals, researchers and companies with under $5M in annual revenue." <b>Modified by FakeBreak:</b> converted to ONNX, compressed to 4-bit and split into parts, with 6 damaged tensors replaced by weights from <a href="https://huggingface.co/facebook/w2v-bert-2.0">w2v-bert-2.0</a> (Meta, MIT).</li>
+    <li><b><a href="https://huggingface.co/Deckard618/imdet">imdet pe_small</a></b> by Deckard618, <a href="https://huggingface.co/Deckard618/imdet/blob/main/pe_small/LICENSE-pe_small.txt">Apache 2.0</a> (<a href="https://huggingface.co/Deckard618/imdet/blob/main/NOTICE">notice</a>), built on <a href="https://huggingface.co/facebook/PE-Core-S16-384">Perception Encoder</a> by Meta, Apache 2.0. Marks the area to look at.</li>
+    <li><b><a href="https://github.com/snakers4/silero-vad">Silero VAD</a></b> speech detector, MIT, Copyright (c) 2020-present Silero Team. ONNX copy from <a href="https://huggingface.co/onnx-community/silero-vad">onnx-community</a>.</li>
+  </ul>
+  <h2>Software and font</h2>
+  <ul>
+    <li><b><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime Web</a></b>, MIT, Copyright (c) Microsoft Corporation.</li>
+    <li><b><a href="https://www.npmjs.com/package/@mediapipe/tasks-vision">MediaPipe Tasks Vision</a></b> by Google, <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. The face and hand models are loaded from Google.</li>
+    <li><b><a href="https://www.goatcounter.com">GoatCounter</a></b> visit counter script, <a href="https://opensource.org/licenses/ISC">ISC</a>. Modified by FakeBreak so that it doesn't send the part of an address after the "?".</li>
+    <li><b><a href="https://github.com/googlefonts/rubik">Rubik</a></b> font, <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>, loaded from Google Fonts.</li>
+  </ul>
+  <h2>The MIT License</h2>
+  <p>This applies to ONNX Runtime (Copyright (c) Microsoft Corporation), Silero VAD (Copyright (c) 2020-present Silero Team) and w2v-bert-2.0 (Meta):</p>
+  <p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+  <p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+  <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+  <a class="cta" href="./">Back to FakeBreak</a>
+</main>
+</body>
+</html>
