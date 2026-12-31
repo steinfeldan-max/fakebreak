@@ -75,6 +75,7 @@ function pellaParseWav(buf) {
           sum += s;
         }
         mono[i] = sum / channels;
+        if (!Number.isFinite(mono[i])) mono[i] = 0; // one broken sample would silence everything around it
       }
       return { rate, mono };
     }
