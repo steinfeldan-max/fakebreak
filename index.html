@@ -837,6 +837,7 @@
 </div>
 
 <script src="pella.js"></script>
+<script src="pixels.js"></script>
 <script>
   // ---------- Translations: [Hebrew, English, Arabic, Russian] ----------
 
@@ -1028,7 +1029,7 @@
     'bar.videoEngine': ['מנוע הווידאו (GPTTrace): כל הסרטון', 'Video engine (GPTTrace): whole video', 'محرك الفيديو (GPTTrace): الفيديو كله', 'Видеодвижок (GPTTrace): всё видео'],
     'sub.gtMaybe': ['המנוע באמצע: יש כמה סימנים, אבל לא מספיק כדי לקבוע. אל תסמוך על התמונה עד שתבדוק את המקור.', 'The engine is in between: some signs, but not enough to decide. Don’t trust the image until you check the source.', 'المحرك في المنتصف: بعض العلامات، لكنها لا تكفي للحكم. لا تثق بالصورة حتى تتحقق من المصدر.', 'Движок колеблется: есть признаки, но их мало для вывода. Не доверяйте снимку, пока не проверите источник.'],
     'sub.videoSafety': ['מנוע הווידאו לא מצא סימנים, אבל מנוע התמונות מצא סימנים בחלק מהפריימים. סרטוני AI חדשים, במיוחד אחרי וואטסאפ, קשים מאוד לזיהוי, אז לא נגיד שהוא אמיתי.', 'The video engine found no signs, but the image engine found some in the frames. New AI videos, especially after WhatsApp, are very hard to detect, so we won’t call it real.', 'لم يجد محرك الفيديو علامات، لكن محرك الصور وجد بعضها في الإطارات. فيديوهات الذكاء الاصطناعي الحديثة، خاصة بعد واتساب، صعبة الكشف جدًا، لذا لن نقول إنه حقيقي.', 'Видеодвижок признаков не нашёл, но движок для фото нашёл их в кадрах. Новые ИИ-видео, особенно после WhatsApp, очень трудно распознать, поэтому мы не назовём его настоящим.'],
-    'sub.videoFallback': ['מנוע הווידאו לא הצליח לעלות בטלפון הזה, אז בדקנו פריימים עם מנוע התמונות. לסרטונים הוא פחות מדויק, ולכן הוא אומר רק "אמיתי" כשזה ברור, ואחרת "לא בטוח".', 'The video engine couldn’t load on this phone, so we checked frames with the image engine. It’s less accurate for videos, so it only says "real" when that’s clear, otherwise "not sure".', 'تعذر تحميل محرك الفيديو على هذا الهاتف، ففحصنا الإطارات بمحرك الصور. إنه أقل دقة للفيديو، لذا يقول "حقيقي" فقط عندما يكون ذلك واضحًا، وإلا "غير متأكد".', 'Видеодвижок не загрузился на этом телефоне, поэтому кадры проверил движок для фото. Для видео он менее точен, поэтому говорит «настоящее» только когда это очевидно, иначе — «не уверены».'],
+    'sub.videoFallback': ["בטלפון בודקים תמונות מתוך הסרטון עם מנוע התמונות, כי מנוע הווידאו כבד מדי. אם זה לא ברור, אנחנו אומרים \"לא בטוח\".", "On phones we check frames from the video with the photo engine, because the video engine is too heavy. When it isn't clear, we say \"not sure\".", "على الهاتف نفحص لقطات من الفيديو بمحرك الصور، لأن محرك الفيديو ثقيل جدًا. إذا لم يكن الأمر واضحًا نقول \"غير متأكد\".", "На телефоне мы проверяем кадры видео движком для фото, потому что видеодвижок слишком тяжёлый. Если неясно, мы говорим «не уверены»."],
     'bar.engine2': ['מנוע 2: דפוסים של מחוללי AI חדשים', 'Engine 2: patterns of newer AI generators', 'المحرك 2: أنماط مولدات الذكاء الاصطناعي الحديثة', 'Движок 2: признаки новых генераторов ИИ'],
     'bar.label': ['סימון AI בתוך הקובץ', 'AI label inside the file', 'علامة ذكاء اصطناعي داخل الملف', 'Метка ИИ внутри файла'],
     'sub.label': ['בתוך הקובץ נמצא סימון דיגיטלי שהוא נוצר ב-AI ({src}).', 'The file carries a digital label saying it was made with AI ({src}).', 'يحمل الملف علامة رقمية تفيد بأنه صُنع بالذكاء الاصطناعي ({src}).', 'В файле есть цифровая метка, что он создан ИИ ({src}).'],
@@ -1538,7 +1539,8 @@
 
   // An engine on the processor, in a background worker: same interface as an ONNX Runtime session.
   // On the page itself it ran on one core and froze the screen: 47 s per photo on a strong laptop, minutes on a phone.
-  async function workerSession(bytes, single) {
+  // gpu: the same worker, but on the graphics card.
+  async function workerSession(bytes, single, gpu) {
     const worker = new Worker('engine-worker.js', { type: 'module' });
     const waiting = new Map();
     let next = 0;
@@ -1558,13 +1560,14 @@
     });
     let info;
     try {
-      info = await ask({ init: { bytes, single } }, [bytes]);
+      info = await ask({ init: { bytes, single, gpu: gpu && ORT_URL } }, [bytes]);
     } catch (e) {
       worker.terminate();
       throw e;
     }
     return {
-      onCpu: true, inputNames: info.inputNames, outputNames: info.outputNames,
+      onCpu: !gpu, inputNames: info.inputNames, outputNames: info.outputNames,
+      close() { worker.terminate(); },
       async run(tensors) {
         const feeds = {};
         for (const [name, x] of Object.entries(tensors)) feeds[name] = { type: x.type, data: x.data, dims: x.dims };
@@ -1579,9 +1582,15 @@
   async function loadSession(url, gpu, single) {
     await getOrt();
     const onGpu = gpu && await gpuReady();
-    const bytes = await fetchModel(url);
+    let bytes = await fetchModel(url);
     setProgress(t('scan.preparing'));
     if (onGpu) {
+      try {
+        return await workerSession(bytes, false, true);
+      } catch (e) {
+        console.warn('GPU not usable in the background, trying on the page:', e);
+        bytes = await fetchModel(url); // the worker took the first copy
+      }
       try {
         return await ort.InferenceSession.create(new Uint8Array(bytes), { executionProviders: ['webgpu'] });
       } catch (e) {
@@ -1597,6 +1606,33 @@
       return ort.InferenceSession.create(await fetchModel(url), { executionProviders: ['wasm'] });
     }
   }
+
+  // Phones close a page that uses too much memory ("Aw, Snap"): checking a video there loaded all three big engines
+  // together, 1.2 GB of files, and crashed a real Android phone. So a phone holds one big engine at a time, and
+  // checks videos with the photo engine instead of the 634 MB video engine.
+  const IS_PHONE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+
+  // Free the engines this check doesn't need now (they reload from the phone's own copy, without a download).
+  async function makeRoomFor(kind) {
+    if (!IS_PHONE) return;
+    const free = async pending => { try { const x = await pending; if (x && x.close) x.close(); } catch (e) { /* it never loaded */ } };
+    if (kind !== 'voice' && voiceSession) { const v = voiceSession; voiceSession = null; await free(v); }
+    if (kind === 'voice' && gtSession) { const g = gtSession; gtSession = null; await free(g); }
+    if (kind !== 'image' && peSession) { const p = peSession; peSession = null; await free(p); }
+  }
+
+  // If the page crashed in the middle of a video, the mark is still there next time: then use the lightest check.
+  // Leaving the app normally removes the mark.
+  const VIDEO_MARK = 'fb-video-running', LIGHT_VIDEO = 'fb-light-video';
+  const markVideo = on => { try { if (on) localStorage.setItem(VIDEO_MARK, '1'); else localStorage.removeItem(VIDEO_MARK); } catch (e) { /* private mode */ } };
+  let lightVideo = false;
+  try {
+    if (localStorage.getItem(VIDEO_MARK)) localStorage.setItem(LIGHT_VIDEO, '1');
+    lightVideo = !!localStorage.getItem(LIGHT_VIDEO);
+  } catch (e) { /* private mode */ }
+  markVideo(false);
+  addEventListener('pagehide', () => markVideo(false));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) markVideo(false); });
 
   async function getPeSession() {
     if (!peSession) peSession = loadSession(PE_MODEL_URL, true).catch(e => { peSession = null; throw e; });
@@ -1925,143 +1961,31 @@
     return gtSession;
   }
 
-  // Images as plain RGB pixel arrays { w, h, px: Uint8Array(w*h*3) }. The engine is sensitive to how an image
-  // is shrunk: with the browser's own canvas scaling it caught 71 of 100 AI WhatsApp photos instead of 93, so
-  // we resize exactly like the Pillow library it was trained with (pilResize below).
-  function canvasPixels(canvas) {
-    const { width: w, height: h } = canvas;
-    const rgba = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
-    const px = new Uint8Array(w * h * 3);
-    for (let i = 0, j = 0; i < rgba.length; i += 4, j += 3) { px[j] = rgba[i]; px[j + 1] = rgba[i + 1]; px[j + 2] = rgba[i + 2]; }
-    return { w, h, px };
-  }
-
-  // Decode without colour management (Pillow ignores colour profiles too).
-  async function blobPixels(blob) {
-    const bmp = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
-    const canvas = document.createElement('canvas');
-    canvas.width = bmp.width;
-    canvas.height = bmp.height;
-    canvas.getContext('2d').drawImage(bmp, 0, 0);
-    bmp.close();
-    return canvasPixels(canvas);
-  }
-
-  // Port of Pillow's resampling (Resample.c): separable, antialiased, horizontal pass then vertical, 8-bit
-  // fixed-point coefficients with rounding and clipping after each pass. Filters: bicubic (a = -0.5), lanczos.
-  const PIL_FILTERS = {
-    bicubic: { support: 2, f: x => { const a = -0.5; x = Math.abs(x); return x < 1 ? ((a + 2) * x - (a + 3)) * x * x + 1 : x < 2 ? (((x - 5) * x + 8) * x - 4) * a : 0; } },
-    lanczos: { support: 3, f: x => { const s = v => v === 0 ? 1 : Math.sin(Math.PI * v) / (Math.PI * v); return x > -3 && x < 3 ? s(x) * s(x / 3) : 0; } }
-  };
-  const PIL_PRECISION = 22;
-
-  function pilCoeffs(inSize, outSize, filter) {
-    const scale = inSize / outSize, fscale = Math.max(1, scale), support = filter.support * fscale;
-    const ksize = Math.ceil(support) * 2 + 1;
-    const bounds = new Int32Array(outSize * 2), kk = new Int32Array(outSize * ksize);
-    for (let xx = 0; xx < outSize; xx++) {
-      const center = (xx + 0.5) * scale;
-      const xmin = Math.max(0, Math.trunc(center - support + 0.5));
-      const xmax = Math.min(inSize, Math.trunc(center + support + 0.5)) - xmin;
-      const k = new Float64Array(xmax);
-      let ww = 0;
-      for (let x = 0; x < xmax; x++) { k[x] = filter.f((x + xmin - center + 0.5) / fscale); ww += k[x]; }
-      for (let x = 0; x < xmax; x++) {
-        const v = ww ? k[x] / ww : 0;
-        kk[xx * ksize + x] = Math.trunc(v < 0 ? v * (1 << PIL_PRECISION) - 0.5 : v * (1 << PIL_PRECISION) + 0.5);
-      }
-      bounds[xx * 2] = xmin;
-      bounds[xx * 2 + 1] = xmax;
+  // The engine's two views of a photo, prepared in the background (pixels.js); on the page itself if that fails.
+  let pixelWorker = null, pixelJobs = 0;
+  async function gtViews(source, isJpeg) {
+    if (!(source instanceof Blob)) {
+      source = source.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, source.width, source.height);
     }
-    return { ksize, bounds, kk };
-  }
-
-  function pilResize(img, outW, outH, filterName) {
-    const filter = PIL_FILTERS[filterName];
-    const clip = v => (v < 0 ? 0 : v > 255 ? 255 : v);
-    let { w, h, px } = img;
-    if (outW !== w) {
-      const { ksize, bounds, kk } = pilCoeffs(w, outW, filter);
-      const out = new Uint8Array(outW * h * 3);
-      for (let y = 0; y < h; y++) {
-        for (let xx = 0; xx < outW; xx++) {
-          const xmin = bounds[xx * 2], xmax = bounds[xx * 2 + 1], ko = xx * ksize;
-          let s0 = 1 << (PIL_PRECISION - 1), s1 = s0, s2 = s0;
-          for (let x = 0; x < xmax; x++) {
-            const k = kk[ko + x], p = (y * w + x + xmin) * 3;
-            s0 += px[p] * k; s1 += px[p + 1] * k; s2 += px[p + 2] * k;
-          }
-          const o = (y * outW + xx) * 3;
-          out[o] = clip(Math.floor(s0 / (1 << PIL_PRECISION)));
-          out[o + 1] = clip(Math.floor(s1 / (1 << PIL_PRECISION)));
-          out[o + 2] = clip(Math.floor(s2 / (1 << PIL_PRECISION)));
-        }
-      }
-      px = out;
-      w = outW;
+    let data;
+    try {
+      if (!pixelWorker) pixelWorker = new Worker('pixels.js');
+      const worker = pixelWorker, id = ++pixelJobs;
+      data = await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('timeout')), 60000);
+        const done = f => { clearTimeout(timer); worker.removeEventListener('message', onMessage); worker.removeEventListener('error', onError); f(); };
+        const onMessage = ({ data: m }) => { if (m.id === id) done(() => (m.ok ? resolve(m.data) : reject(new Error(m.error)))); };
+        const onError = e => done(() => reject(new Error(e.message || 'failed to load')));
+        worker.addEventListener('message', onMessage);
+        worker.addEventListener('error', onError);
+        worker.postMessage({ id, source, isJpeg });
+      });
+    } catch (e) {
+      console.warn('photo not prepared in the background, using the page:', e);
+      if (pixelWorker) { pixelWorker.terminate(); pixelWorker = null; }
+      data = await Pixels.prepare(source, isJpeg);
     }
-    if (outH !== h) {
-      const { ksize, bounds, kk } = pilCoeffs(h, outH, filter);
-      const out = new Uint8Array(w * outH * 3);
-      for (let yy = 0; yy < outH; yy++) {
-        const ymin = bounds[yy * 2], ymax = bounds[yy * 2 + 1], ko = yy * ksize;
-        for (let x = 0; x < w; x++) {
-          let s0 = 1 << (PIL_PRECISION - 1), s1 = s0, s2 = s0;
-          for (let y = 0; y < ymax; y++) {
-            const k = kk[ko + y], p = ((y + ymin) * w + x) * 3;
-            s0 += px[p] * k; s1 += px[p + 1] * k; s2 += px[p + 2] * k;
-          }
-          const o = (yy * w + x) * 3;
-          out[o] = clip(Math.floor(s0 / (1 << PIL_PRECISION)));
-          out[o + 1] = clip(Math.floor(s1 / (1 << PIL_PRECISION)));
-          out[o + 2] = clip(Math.floor(s2 / (1 << PIL_PRECISION)));
-        }
-      }
-      px = out;
-      h = outH;
-    }
-    return { w, h, px };
-  }
-
-  // A WhatsApp-like copy (long side at most 1600 with Lanczos, JPEG quality 75), decoded again.
-  // A JPEG that is already that small (e.g. one forwarded on WhatsApp) is used as it is: compressing it a
-  // second time wiped out the traces (a Nano Banana photo went from "fake" to "real" in our test).
-  async function whatsappCopy(img, isJpeg) {
-    const long = Math.max(img.w, img.h);
-    if (isJpeg && long <= 1600) return img;
-    const k = Math.min(1, 1600 / long);
-    const small = k < 1 ? pilResize(img, Math.max(1, Math.round(img.w * k)), Math.max(1, Math.round(img.h * k)), 'lanczos') : img;
-    const canvas = document.createElement('canvas');
-    canvas.width = small.w;
-    canvas.height = small.h;
-    const ctx = canvas.getContext('2d');
-    const data = ctx.createImageData(small.w, small.h);
-    for (let i = 0, j = 0; j < small.px.length; i += 4, j += 3) {
-      data.data[i] = small.px[j]; data.data[i + 1] = small.px[j + 1]; data.data[i + 2] = small.px[j + 2]; data.data[i + 3] = 255;
-    }
-    ctx.putImageData(data, 0, 0);
-    const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.75));
-    return blobPixels(blob);
-  }
-
-  // The engine's two views as one [2, 3, 448, 448] tensor in -1..1: centre crop after a bicubic short-side
-  // resize, and the whole image squashed to 448×448 (bicubic), exactly as in the model's detector.py.
-  function gtViews(img) {
-    const N = GT_RES, s = N / Math.min(img.w, img.h);
-    const r = pilResize(img, Math.max(N, Math.round(img.w * s)), Math.max(N, Math.round(img.h * s)), 'bicubic');
-    const cx = (r.w - N) >> 1, cy = (r.h - N) >> 1;
-    const full = pilResize(img, N, N, 'bicubic');
-    const data = new Float32Array(2 * 3 * N * N);
-    for (let y = 0; y < N; y++) {
-      for (let x = 0; x < N; x++) {
-        const i = y * N + x, pc = ((y + cy) * r.w + x + cx) * 3, pf = i * 3;
-        for (let c = 0; c < 3; c++) {
-          data[c * N * N + i] = r.px[pc + c] / 127.5 - 1;
-          data[3 * N * N + c * N * N + i] = full.px[pf + c] / 127.5 - 1;
-        }
-      }
-    }
-    return new ort.Tensor('float32', data, [2, 3, N, N]);
+    return new ort.Tensor('float32', data, [2, 3, GT_RES, GT_RES]);
   }
 
   // Calibrated logit for one image (higher = more likely AI). `source` is a Blob (an uploaded file) or a
@@ -2072,15 +1996,10 @@
   const GT_CLEAR_REAL = -2, GT_CLEAR_FAKE = 0.5;
 
   async function gtScore(source, isJpeg = false) {
-    let pixels;
-    try {
-      pixels = source instanceof Blob ? await blobPixels(source) : canvasPixels(source);
-    } catch (e) {
-      throw stageError('open', e); // a damaged file, or a format this browser can't show (e.g. HEIC on Android)
-    }
-    const img = await whatsappCopy(pixels, isJpeg);
+    await getOrt();
+    // Fails with stage 'open' for a damaged file, or a format this browser can't show (e.g. HEIC on Android).
+    const views = await gtViews(source, isJpeg);
     let session = await getGtSession();
-    const views = gtViews(img);
     const input = session.inputNames[0], output = session.outputNames[0];
     if (!session.onCpu) {
       const onGpu = await gpuReady();
@@ -2098,6 +2017,7 @@
         console.warn('GPU check failed, using the processor:', e);
         gpuBroken = true;
         gtSession = null;
+        if (session.close) session.close();
         session = await getGtSession();
         if (!session.onCpu) throw e;
       }
@@ -2171,15 +2091,24 @@
   // Face-mesh points around each eye (with the iris points) — the standard MediaPipe indices.
   const EYE_POINTS = [[33, 133, 159, 145, 160, 144, 468, 469, 470, 471, 472], [362, 263, 386, 374, 387, 373, 473, 474, 475, 476, 477]];
 
+  // A moment for the screen to move between two heavy steps.
+  const breathe = () => new Promise(r => setTimeout(r, 60));
+
   async function findSigns(src) {
     const { face, hand } = await getMpTasks();
-    const img = new Image();
-    img.src = src;
-    await img.decode();
+    const full = await createImageBitmap(await (await fetch(src)).blob());
+    const k = Math.min(1, 1280 / Math.max(full.width, full.height));
+    const img = document.createElement('canvas');
+    img.width = Math.round(full.width * k);
+    img.height = Math.round(full.height * k);
+    img.getContext('2d').drawImage(full, 0, 0, img.width, img.height);
+    full.close();
+    await breathe();
     const faces = (face.detect(img).faceLandmarks || []).map(lm => ({
       box: landmarkBox(lm, 0.05),
       eyes: EYE_POINTS.map(ids => landmarkBox(ids.filter(i => lm[i]).map(i => lm[i]), 0.6))
     }));
+    await breathe();
     const hands = (hand.detect(img).landmarks || []).map(lm => ({ box: landmarkBox(lm, 0.2) }));
     return { faces, hands };
   }
@@ -2240,7 +2169,8 @@
   }
 
   // Frames for the video engine, as canvases: 8 in a row (assuming ~30 fps) + 8 at 4 per second, around the middle.
-  async function gtVideoFrames(file) {
+  // spreadOnly: just the second 8, for the photo engine.
+  async function gtVideoFrames(file, spreadOnly) {
     const v = document.createElement('video');
     v.muted = true;
     v.preload = 'auto';
@@ -2261,12 +2191,14 @@
       .concat([...Array(8)].map((_, k) => mid + (k - 3.5) / 4))
       .map(x => Math.max(0, Math.min(v.duration - 0.05, x)));
     const frames = [];
-    for (const at of times) {
+    // 4K frames would take 33 MB each.
+    const k = Math.min(1, 1920 / Math.max(v.videoWidth, v.videoHeight));
+    for (const at of spreadOnly ? times.slice(8) : times) {
       await seek(at);
       const c = document.createElement('canvas');
-      c.width = v.videoWidth;
-      c.height = v.videoHeight;
-      c.getContext('2d').drawImage(v, 0, 0);
+      c.width = Math.round(v.videoWidth * k);
+      c.height = Math.round(v.videoHeight * k);
+      c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
       frames.push({ t: at, canvas: c });
     }
     URL.revokeObjectURL(v.src);
@@ -2300,18 +2232,18 @@
 
   async function heatScan(src) {
     const second = await getPeSession();
-    const img = new Image();
-    img.src = src;
-    await img.decode();
-    const W = img.naturalWidth, H = img.naturalHeight, S = Math.min(256, W, H);
+    const img = await createImageBitmap(await (await fetch(src)).blob());
+    const W = img.width, H = img.height, S = Math.min(256, W, H);
     const cells = [];
     for (let r = 0; r < PATCH_ROWS; r++) {
       for (let c = 0; c < PATCH_COLS; c++) {
         const region = [c * (W - S) / (PATCH_COLS - 1), r * (H - S) / (PATCH_ROWS - 1), S, S];
         const out = await second.run({ [second.inputNames[0]]: toTensor(img, 256, true, undefined, undefined, region) });
         cells.push({ p: softmaxFirst(out[second.outputNames[0]].data), flagged: false, box: [region[0] / W, region[1] / H, S / W, S / H] });
+        await breathe();
       }
     }
+    img.close();
     return cells;
   }
 
@@ -2338,6 +2270,8 @@
     const kind = isAudio ? 'voice' : file.type.startsWith('video') ? 'video' : 'image';
     showScanning(file.name, t(kind === 'video' ? 'scan.video' : 'scan.connecting'));
     try {
+      await makeRoomFor(kind);
+      if (kind === 'video') markVideo(true);
       // 1. AI label inside the file: when present, it's the most reliable signal there is.
       const buf = await file.arrayBuffer();
       const label = findAiMarker(buf);
@@ -2426,12 +2360,14 @@
         return;
       }
 
-      const { duration, frames } = await gtVideoFrames(file);
-      // The video engine scores each frame; the clip is judged by the median. If it can't load on this
-      // phone, the image engine scores the frames instead, and since it calls some real videos fake, it may
-      // only say "real" (clearly real) or "not sure", never "fake".
-      let logits = [], fallback = false, shown = frames.slice(8);
+      const photoEngineOnly = IS_PHONE || lightVideo;
+      const { duration, frames } = await gtVideoFrames(file, photoEngineOnly);
+      // The video engine scores each frame; the clip is judged by the median. On phones, or if it can't load, the
+      // photo engine scores the frames instead. On the Dec 2026 test videos (60 AI, 60 real, half of them WhatsApp
+      // copies) a median above 0.5 over 8 frames caught 58 AI videos and no real one, so only then it says "fake".
+      let logits = [], fallback = false, shown = frames.slice(-8);
       try {
+        if (photoEngineOnly) throw new Error('phone: the video engine needs too much memory');
         if (!await gpuReady()) throw new Error('no GPU: the video engine would take many minutes');
         const session = await getGtVidSession();
         for (let i = 0; i < frames.length; i++) {
@@ -2440,11 +2376,12 @@
           logits.push(out[session.outputNames[0]].data[0]);
         }
       } catch (e) {
-        console.error('video engine unavailable, using the image engine:', e);
+        console.info('video engine not used, checking with the photo engine:', e.message || e);
         fallback = true;
         logits = [];
-        // 3 of the 8 frames spread at 4 per second (all 8 when only the video engine failed and the GPU works).
-        const picks = await gpuReady() ? frames.slice(8) : [frames[8], frames[11], frames[15]];
+        // The 8 frames spread at 4 per second, or 3 of them without a graphics card (each takes long).
+        const eight = frames.slice(-8);
+        const picks = await gpuReady() ? eight : [eight[0], eight[3], eight[7]];
         shown = picks;
         for (let i = 0; i < picks.length; i++) {
           setProgress(t('scan.frame', { i: i + 1, n: picks.length }));
@@ -2454,8 +2391,8 @@
       const zv = median(logits);
       let verdict, pct;
       if (fallback) {
-        verdict = zv <= -1.5 ? 'real' : 'maybe';
-        pct = verdict === 'real' ? Math.max(2, Math.round(30 + (zv + 1.5) * 10)) : 50;
+        verdict = zv <= -1.5 ? 'real' : zv > 0.5 && logits.length === 8 ? 'fake' : 'maybe';
+        pct = verdict === 'real' ? Math.max(2, Math.round(30 + (zv + 1.5) * 10)) : verdict === 'fake' ? Math.min(95, Math.round(72 + (zv - 0.5) * 20)) : 50;
       } else {
         verdict = zv > GT_VID_FAKE ? 'fake' : zv > GT_VID_REAL ? 'maybe' : 'real';
         pct = verdict === 'fake' ? Math.min(98, Math.round(70 + zv * 6))
@@ -2496,7 +2433,11 @@
       // The voice in the video: many deepfakes pair a real-looking picture with a cloned voice.
       // No audio track or no speech → we simply skip this part.
       let voice = null;
-      try { voice = await scoreVoice(file); } catch (e) { console.info('video voice skipped:', e.stage || e); }
+      if (!lightVideo) {
+        await makeRoomFor('voice');
+        try { voice = await scoreVoice(file); } catch (e) { console.info('video voice skipped:', e.stage || e); }
+      }
+      markVideo(false);
       if (voice) {
         const vMean = voice.windows.reduce((a, w) => a + w.p, 0) / voice.windows.length;
         bars.push([t('bar.videoVoice'), Math.round(vMean * 100)]);
@@ -2521,6 +2462,7 @@
         ...labelled
       })));
     } catch (e) {
+      markVideo(false);
       console.error(e);
       goHome();
       toast(t('toast.errFile'));
