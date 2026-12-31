@@ -1,6 +1,6 @@
 // Runs a detection engine on the processor in the background, for phones without WebGPU: the screen never freezes,
 // and several cores are used when the page is cross-origin isolated (sw.js adds the headers for that).
-// Messages: { id, init: { bytes, single } } then { id, run: { feeds: { name: { type, data, dims } } } }.
+// Messages: { id, vad: { bytes, audio } } finds speech; or { id, init: { bytes, single } } then { id, run: { feeds: { name: { type, data, dims } } } }.
 // Every reply carries the same id.
 import * as ort from './ort/ort.wasm.min.mjs';
 
@@ -35,8 +35,30 @@ function toSingleView(bytes) {
     bytes[at + 5] = 1;
   }
 }
+// Speech probability for every 32 ms of 16 kHz audio (Silero v5: 512 samples + 64 samples of context).
+async function speechProbs({ bytes, audio }) {
+  const vad = await ort.InferenceSession.create(new Uint8Array(bytes), { executionProviders: ['wasm'], logSeverityLevel: 3 });
+  let state = new ort.Tensor('float32', new Float32Array(256), [2, 1, 128]);
+  const sr = new ort.Tensor('int64', BigInt64Array.from([16000n]), []);
+  const probs = [];
+  for (let s = 0; s + 512 <= audio.length; s += 512) {
+    const chunk = new Float32Array(576);
+    if (s) chunk.set(audio.subarray(s - 64, s), 0);
+    chunk.set(audio.subarray(s, s + 512), 64);
+    const out = await vad.run({ input: new ort.Tensor('float32', chunk, [1, 576]), state, sr });
+    probs.push(out.output.data[0]);
+    state = out.stateN;
+  }
+  return probs;
+}
+
 self.onmessage = async ({ data: m }) => {
   try {
+    if (m.vad) {
+      ort.env.wasm.numThreads = 1; // tiny model: more cores only cost memory
+      self.postMessage({ id: m.id, ok: true, probs: await speechProbs(m.vad) });
+      return;
+    }
     if (m.init) {
       const bytes = new Uint8Array(m.init.bytes);
       if (m.init.single) toSingleView(bytes);
