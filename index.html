@@ -698,7 +698,8 @@
     </div>
     <h1 data-t="about.title"></h1>
     <div class="about-card"><h2 data-t="about.privacyH"></h2><p data-t="about.privacy"></p></div>
-    <div class="about-card"><h2 data-t="about.enginesH"></h2><p data-t="about.engines"></p><p class="legal-date" data-t="about.credits"></p></div>
+    <div class="about-card"><h2 data-t="about.enginesH"></h2><p data-t="about.engines"></p><p class="legal-date" data-t="about.credits"></p><p class="legal-date"><a href="licenses.html" data-t="about.licenses"></a></p></div>
+    <div class="about-card"><p>🎬 <bdi><a href="https://www.tiktok.com/@fakebreak3" target="_blank" rel="noopener noreferrer">TikTok: @fakebreak3</a></bdi></p></div>
     <div class="about-card"><h2 data-t="about.guideH"></h2><p><a href="zihui-ai.html" lang="he">איך לזהות תמונות, סרטונים וקולות AI</a><br><a href="is-it-ai.html" lang="en">How to tell if something is AI</a></p></div>
     <div class="about-card"><h2 data-t="about.testsH"></h2>
       <ul>
@@ -871,34 +872,34 @@
   const LANGS = ['he', 'en', 'ar', 'ru'];
   const RTL = ['he', 'ar'];
   const S = {
-    'welcome.tagline': ['שוברים כל זיוף', 'Break every fake', 'نكشف كل تزييف', 'Разоблачаем любую подделку'],
-    'welcome.sub': ["בודקים כל סרטון, תמונה או הקלטה, ומגלים אם הם אמיתיים או נוצרו בבינה מלאכותית.", "Check any video, photo or voice recording and find out if it's real or made with AI.", "افحص أي فيديو أو صورة أو تسجيل صوتي واكتشف إن كان حقيقيًا أو مصنوعًا بالذكاء الاصطناعي.", "Проверяйте любое видео, фото или голосовую запись и узнавайте, настоящее ли это или сделано ИИ."],
+    'welcome.tagline': ["בודקים לפני שמאמינים", "Check before you believe", "تحقق قبل أن تصدق", "Проверь, прежде чем верить"],
+    'welcome.sub': ["בודקים סרטון, תמונה או הקלטה, ומקבלים הערכה אם הם נוצרו בבינה מלאכותית.", "Check a video, photo or voice recording and get an estimate of whether it was made with AI.", "افحص فيديو أو صورة أو تسجيلًا صوتيًا واحصل على تقدير إن كان مصنوعًا بالذكاء الاصطناعي.", "Проверьте видео, фото или голосовую запись и получите оценку, сделаны ли они ИИ."],
     'intro.1': ['קיבלת סרטון, תמונה או הודעה קולית שנראים חשודים?', 'Got a video, photo or voice message that looks suspicious?', 'وصلك فيديو أو صورة أو رسالة صوتية تبدو مريبة؟', 'Получили подозрительное видео, фото или голосовое?'],
     'intro.2': ["שלח אותם ל-FakeBreak: מעלים קובץ, מקליטים או מקליטים את המסך", "Send it to FakeBreak: upload a file, record, or record your screen", "أرسلها إلى FakeBreak: ارفع ملفًا أو سجّل أو سجّل الشاشة", "Отправьте в FakeBreak: загрузите файл, запишите голос или экран"],
-    'intro.3': ["מנועי AI בודקים כל פריים וכל אזור בתמונה, ומנוע קול מקשיב לכל מילה", "AI engines check every frame and every area of the image, and a voice engine listens to every word", "محركات ذكاء اصطناعي تفحص كل إطار وكل منطقة في الصورة، ومحرك صوت يستمع لكل كلمة", "Движки ИИ проверяют каждый кадр и каждую область снимка, а голосовой движок слушает каждое слово"],
-    'intro.4': ['תוך שניות: אמיתי או מזויף, עם הסבר ברור', 'In seconds: real or fake, with a clear explanation', 'خلال ثوانٍ: حقيقي أم مزيف، مع شرح واضح', 'За секунды: правда или подделка, с понятным объяснением'],
-    'intro.5': ['ושולחים אזהרה למשפחה בלחיצה אחת. FakeBreak שומרת עליכם.', 'And warn your family in one tap. FakeBreak has your back.', 'وأرسل تحذيرًا لعائلتك بضغطة واحدة. FakeBreak يحميكم.', 'И предупредите семью одним нажатием. FakeBreak защищает вас.'],
+    'intro.3': ["מנוע AI בודק את התמונה או כמה רגעים מאמצע הסרטון, ומנוע קול מקשיב לדיבור", "An AI engine checks the photo or a few moments from the middle of the video, and a voice engine listens to the speech", "محرك ذكاء اصطناعي يفحص الصورة أو بضع لحظات من منتصف الفيديو، ومحرك صوت يستمع إلى الكلام", "ИИ-движок проверяет фото или несколько моментов из середины видео, а голосовой движок слушает речь"],
+    'intro.4': ["ומקבלים הערכה: נראה אמיתי, כנראה מזויף או לא בטוח, עם הסבר ברור", "You get an estimate: looks real, probably fake or not sure, with a clear explanation", "وتحصل على تقدير: يبدو حقيقيًا أو مزيف على الأرجح أو غير متأكد، مع شرح واضح", "Вы получаете оценку: похоже на правду, вероятно подделка или не уверены, с понятным объяснением"],
+    'intro.5': ["ואפשר לשתף את התוצאה עם המשפחה בלחיצה אחת. זו הערכה, לא הוכחה.", "And share the result with your family in one tap. It's an estimate, not proof.", "ويمكنك مشاركة النتيجة مع عائلتك بضغطة واحدة. إنه تقدير وليس دليلًا.", "И поделитесь результатом с семьёй одним нажатием. Это оценка, а не доказательство."],
     'web.title': ['בדיקה ברשת: התמונה כבר פורסמה?', 'Web check: has this image appeared before?', 'فحص عبر الإنترنت: هل نُشرت هذه الصورة من قبل؟', 'Проверка в сети: публиковалось ли это фото раньше?'],
     'web.hint': ['חיפוש תמונה הפוך מראה איפה התמונה כבר הופיעה, למשל באתר חדשות או בבדיקת עובדות. התמונה תעלה לאתר שתבחר.', 'A reverse image search shows where the image already appeared, like a news site or a fact-check. The image is uploaded to the site you pick.', 'البحث العكسي عن الصور يُظهر أين ظهرت الصورة، مثل موقع أخبار أو تدقيق حقائق. تُرفع الصورة إلى الموقع الذي تختاره.', 'Обратный поиск по картинке покажет, где фото уже появлялось, например в новостях или проверке фактов. Фото загрузится на выбранный сайт.'],
     'web.copied': ['התמונה הועתקה. באתר שנפתח לחץ Ctrl+V כדי להדביק אותה.', 'Image copied. On the site that opened, press Ctrl+V to paste it.', 'تم نسخ الصورة. في الموقع الذي فُتح اضغط Ctrl+V للصقها.', 'Фото скопировано. На открывшемся сайте нажмите Ctrl+V, чтобы вставить.'],
     'web.upload': ['באתר שנפתח, העלה את התמונה כדי לחפש אותה.', 'On the site that opened, upload the image to search for it.', 'في الموقع الذي فُتح، ارفع الصورة للبحث عنها.', 'На открывшемся сайте загрузите фото для поиска.'],
     'web.simpleBtn': ['חפש את התמונה באינטרנט', 'Search this image online', 'ابحث عن الصورة على الإنترنت', 'Найти фото в интернете'],
     'call.btn':['📞 מתקשרים ומבקשים כסף? לחץ כאן', '📞 Someone calling and asking for money? Tap here', '📞 شخص يتصل ويطلب المال؟ اضغط هنا', '📞 Звонят и просят денег? Нажмите здесь'],
-    'call.title': ["הקליטו את המסך ושלחו לנו", "Record your screen and send it to us", "سجّل الشاشة وأرسلها إلينا", "Запишите экран и отправьте нам"],
+    'call.title': ["הקליטו את המסך ובדקו כאן", "Record your screen and check it here", "سجّل الشاشة وافحصها هنا", "Запишите экран и проверьте здесь"],
     'call.rule': ['⚠️ מבקשים כסף או קוד? נתק והתקשר בעצמך למספר שאתה מכיר.', '⚠️ Asked for money or a code? Hang up and call back on a number you know.', '⚠️ يطلبون مالًا أو رمزًا؟ أغلق الخط واتصل بنفسك على رقم تعرفه.', '⚠️ Просят деньги или код? Положите трубку и перезвоните на известный номер.'],
     'call.opt1': ["📲 קיבלתם הודעה קולית חשודה?", "📲 Got a suspicious voice message?", "📲 وصلتك رسالة صوتية مريبة؟", "📲 Пришло подозрительное голосовое?"],
     'call.opt1sub': ["בוואטסאפ: לחיצה ארוכה על ההודעה ← שתף ← FakeBreak. או לחצו כאן ובחרו את הקובץ.", "In WhatsApp: long-press the message → Share → FakeBreak. Or tap here and choose the file.", "في واتساب: اضغط مطولًا على الرسالة ← مشاركة ← FakeBreak. أو اضغط هنا واختر الملف.", "В WhatsApp: долгое нажатие на сообщение → Поделиться → FakeBreak. Или нажмите здесь и выберите файл."],
     'call.step1': ["הפעילו הקלטת מסך עם קול. באייפון: מרכז הבקרה ← הקלטת מסך. באנדרואיד: מגירת ההגדרות המהירות ← מקליט מסך.", "Start a screen recording with sound. iPhone: Control Center → Screen Recording. Android: Quick Settings → Screen recorder.", "ابدأ تسجيل الشاشة مع الصوت. آيفون: مركز التحكم ← تسجيل الشاشة. أندرويد: الإعدادات السريعة ← مسجّل الشاشة.", "Включите запись экрана со звуком. iPhone: Пункт управления → Запись экрана. Android: Быстрые настройки → Запись экрана."],
     'call.step2': ["הקליטו לפחות 10 שניות מהשיחה בווידאו או מהסרטון החשוד, כשרואים ושומעים את האדם.", "Record at least 10 seconds of the video call or the suspicious video, with the person seen and heard.", "سجّل 10 ثوانٍ على الأقل من مكالمة الفيديو أو الفيديو المريب، مع رؤية الشخص وسماعه.", "Запишите хотя бы 10 секунд видеозвонка или подозрительного видео, чтобы человека было видно и слышно."],
-    'call.step3': ["עצרו את ההקלטה, לחצו על הכפתור האדום ובחרו אותה. נגיד לכם אם זה AI ומה לעשות.", "Stop the recording, tap the red button and choose it. We'll tell you if it's AI and what to do.", "أوقف التسجيل، اضغط الزر الأحمر واختره. سنخبرك إن كان ذكاءً اصطناعيًا وماذا تفعل.", "Остановите запись, нажмите красную кнопку и выберите её. Мы скажем, ИИ ли это и что делать."],
+    'call.step3': ["עצרו את ההקלטה, לחצו על הכפתור האדום ובחרו אותה. תקבלו הערכה אם זה AI, ומה כדאי לעשות.", "Stop the recording, tap the red button and choose it. You'll get an estimate of whether it's AI and what to do.", "أوقف التسجيل، اضغط الزر الأحمر واختره. ستحصل على تقدير إن كان ذكاءً اصطناعيًا وماذا تفعل.", "Остановите запись, нажмите красную кнопку и выберите её. Вы получите оценку, ИИ ли это, и совет, что делать."],
     'call.pick': ["📹 בחרו את הקלטת המסך", "📹 Choose the screen recording", "📹 اختر تسجيل الشاشة", "📹 Выбрать запись экрана"],
-    'call.note': ["שימו לב: בשיחת טלפון רגילה (לא וידאו) רוב הטלפונים לא מקליטים את הקול של הצד השני. במקרה כזה: נתקו והתקשרו בעצמכם למספר שאתם מכירים.", "Note: in a regular phone call (not video), most phones don't record the other person's voice. In that case: hang up and call back on a number you know.", "تنبيه: في المكالمة الهاتفية العادية (ليست فيديو) لا تسجل معظم الهواتف صوت الطرف الآخر. في هذه الحالة: أغلق الخط واتصل بنفسك على رقم تعرفه.", "Важно: при обычном звонке (не видео) большинство телефонов не записывают голос собеседника. В этом случае положите трубку и перезвоните на известный номер."],
+    'call.note': ["הקליטו רק שיחות שאתם משתתפים בהן; החוקים שונים בין מדינות. שימו לב: בשיחת טלפון רגילה (לא וידאו) רוב הטלפונים לא מקליטים את הקול של הצד השני. במקרה כזה: נתקו והתקשרו בעצמכם למספר שאתם מכירים.", "Only record calls you are part of; laws differ between countries. Note: in a regular phone call (not video), most phones don't record the other person's voice. In that case: hang up and call back on a number you know.", "سجّلوا فقط المكالمات التي تشاركون فيها؛ تختلف القوانين بين الدول. ملاحظة: في المكالمة العادية (غير الفيديو) لا تسجل معظم الهواتف صوت الطرف الآخر. في هذه الحالة: أغلقوا الخط واتصلوا بأنفسكم على رقم تعرفونه.", "Записывайте только звонки, в которых участвуете; законы в разных странах отличаются. Обратите внимание: при обычном звонке (не видео) большинство телефонов не записывает голос собеседника. В этом случае положите трубку и перезвоните на известный вам номер."],
     'call.r.fake.t': ["זה כנראה מזויף!", "This is likely fake!", "هذا مزيف على الأرجح!", "Скорее всего, это подделка!"],
     'call.r.fake.l': ["ההקלטה כנראה נוצרה ב-AI. אל תעבירו כסף ואל תמסרו פרטים. נתקו והתקשרו בעצמכם לאדם במספר שאתם מכירים.", "The recording was likely made with AI. Don't send money or give details. Hang up and call the person yourself on a number you know.", "التسجيل مصنوع بالذكاء الاصطناعي على الأرجح. لا ترسل مالًا ولا تعطِ تفاصيل. أغلق الخط واتصل بالشخص بنفسك على رقم تعرفه.", "Запись, вероятно, создана ИИ. Не переводите деньги и не сообщайте данные. Положите трубку и сами позвоните человеку на известный номер."],
     'call.r.maybe.t': ['היזהר!', 'Be careful!', 'كن حذرًا!', 'Осторожно!'],
     'call.r.maybe.l': ["לא בטוח שזה אמיתי. לפני שאתם עושים משהו, נתקו והתקשרו בעצמכם למספר שאתם מכירים.", "We're not sure it's real. Before doing anything, hang up and call back on a number you know.", "لسنا متأكدين أنه حقيقي. قبل أي شيء، أغلق الخط واتصل بنفسك على رقم تعرفه.", "Мы не уверены, что это настоящее. Прежде чем что-то делать, положите трубку и перезвоните на известный номер."],
     'call.r.real.t': ["נראה אמיתי", "Looks real", "يبدو حقيقيًا", "Похоже на настоящее"],
-    'call.r.real.l': ['אבל זכור: אם מבקשים כסף בטלפון, תמיד נתק והתקשר בעצמך כדי לוודא.', 'But remember: if someone asks for money on the phone, always hang up and call back yourself to check.', 'لكن تذكّر: إذا طلب أحد مالًا عبر الهاتف، أغلق الخط دائمًا واتصل بنفسك للتأكد.', 'Но помните: если по телефону просят деньги, всегда перезванивайте сами, чтобы проверить.'],
+    'call.r.real.l': ["זה לא מבטיח שזה אמיתי. אם מבקשים כסף בטלפון, תמיד נתק והתקשר בעצמך כדי לוודא.", "That doesn't guarantee it's real. If someone asks for money on the phone, always hang up and call back yourself to check.", "هذا لا يضمن أنه حقيقي. إذا طلب أحد مالًا عبر الهاتف، أغلق الخط دائمًا واتصل بنفسك للتأكد.", "Это не гарантирует, что всё по-настоящему. Если по телефону просят деньги, всегда кладите трубку и перезванивайте сами."],
     'install.btn':['📲 התקן את FakeBreak על מסך הבית', '📲 Install FakeBreak on your home screen', '📲 ثبّت FakeBreak على الشاشة الرئيسية', '📲 Установить FakeBreak на главный экран'],
     'inapp.title': ["כדאי לפתוח בדפדפן רגיל 🌐", "Better in your normal browser 🌐", "الأفضل في متصفحك العادي 🌐", "Лучше открыть в обычном браузере 🌐"],
     'inapp.text': ["נפתחתם בתוך אפליקציה אחרת, ושם הבדיקה עלולה לא לעבוד. בכרום או בספארי היא עובדת טוב יותר.", "You're inside another app, where checks may not work. They work better in Chrome or Safari.", "أنت داخل تطبيق آخر، وقد لا يعمل الفحص هناك. يعمل بشكل أفضل في Chrome أو Safari.", "Вы внутри другого приложения, где проверка может не работать. В Chrome или Safari она работает лучше."],
@@ -917,7 +918,7 @@
     'age.detailed': ['מפורט', 'Detailed', 'مفصّل', 'Подробно'],
     'age.u40d': ['אחוזים, גרפים וניתוח מלא', 'Percentages, charts and full analysis', 'نسب ورسوم بيانية وتحليل كامل', 'Проценты, графики и полный анализ'],
     'age.simple': ['פשוט וברור', 'Simple and clear', 'بسيط وواضح', 'Просто и понятно'],
-    'age.o60d': ['רק תשובה: אמיתי או מזויף', 'Just the answer: real or fake', 'الجواب فقط: حقيقي أم مزيف', 'Только ответ: правда или подделка'],
+    'age.o60d': ["רק התשובה, במילים פשוטות", "Just the answer, in simple words", "الجواب فقط، بكلمات بسيطة", "Только ответ, простыми словами"],
     'age.note': ['אפשר להחליף תצוגה בכל רגע', 'You can switch views anytime', 'يمكنك تغيير العرض في أي وقت', 'Вид можно сменить в любой момент'],
 
     'sw.pro': ['תצוגה מפורטת', 'Detailed view', 'عرض مفصّل', 'Подробный вид'],
@@ -925,7 +926,7 @@
     'home.simpleTitle': ['מה תרצה לבדוק?', 'What do you want to check?', 'ماذا تريد أن تفحص؟', 'Что хотите проверить?'],
     'home.drop': ['לחץ כאן כדי לבחור סרטון, תמונה או הודעה קולית', 'Tap here to choose a video, photo or voice message', 'اضغط هنا لاختيار فيديو أو صورة أو رسالة صوتية', 'Нажмите, чтобы выбрать видео, фото или голосовое'],
     'line.voice.fake': ['הקול הזה כנראה נוצר על ידי מחשב (AI). אם מבקשים ממך כסף, נתק והתקשר בעצמך למספר שאתה מכיר.', "This voice was likely made by a computer (AI). If you're asked for money, hang up and call back on a number you know.", 'هذا الصوت على الأرجح من صنع حاسوب (ذكاء اصطناعي). إذا طُلب منك مال، أغلق الخط واتصل بنفسك على رقم تعرفه.', 'Этот голос, вероятно, создан компьютером (ИИ). Если просят денег — положите трубку и перезвоните на известный вам номер.'],
-    'line.voice.real': ['לא מצאנו סימנים לכך שהקול הזה נוצר על ידי מחשב. אם מבקשים כסף, תמיד כדאי לבדוק שוב.', 'We found no signs this voice was made by a computer. If money is involved, always double-check.', 'لم نجد علامات على أن هذا الصوت من صنع حاسوب. إذا كان الأمر يتعلق بالمال، تحقق دائمًا مرة أخرى.', 'Мы не нашли признаков того, что голос создан компьютером. Если речь о деньгах, всегда перепроверяйте.'],
+    'line.voice.real': ["לא מצאנו סימנים לכך שהקול הזה נוצר על ידי מחשב. זה לא מבטיח שהוא אמיתי. אם מבקשים כסף, תמיד בדוק שוב.", "We found no signs this voice was made by a computer. That doesn't guarantee it's real. If money is involved, always double-check.", "لم نجد علامات على أن هذا الصوت من صنع حاسوب. هذا لا يضمن أنه حقيقي. إذا كان الأمر يتعلق بالمال، تحقق دائمًا مرة أخرى.", "Мы не нашли признаков того, что голос создан компьютером. Это не гарантирует, что он настоящий. Если речь о деньгах, всегда перепроверяйте."],
     'sub.voice': ['נבדק במנוע הקול pellav2 שרץ במכשיר שלך. ההקלטה לא נשלחה לשום מקום.', 'Checked by the pellav2 voice engine running on your device. The recording never left it.', 'تم الفحص بمحرك الصوت pellav2 الذي يعمل على جهازك. لم يُرسل التسجيل إلى أي مكان.', 'Проверено голосовым движком pellav2 на вашем устройстве. Запись никуда не отправлялась.'],
     'sub.voiceNoVad': ["הקול נבדק, אבל גלאי הדיבור לא פעל בטלפון הזה. אם יש מוזיקה או רעש ברקע, התוצאה פחות בטוחה, ולכן אנחנו לא קובעים \"מזויף\".", "The voice was checked, but the speech detector didn't run on this phone. With music or noise in the background the result is less certain, so we don't call it \"fake\".", "تم فحص الصوت، لكن كاشف الكلام لم يعمل على هذا الهاتف. مع وجود موسيقى أو ضوضاء تكون النتيجة أقل تأكيدًا، لذلك لا نقول \"مزيف\".", "Голос проверен, но детектор речи на этом телефоне не сработал. При музыке или шуме результат менее надёжен, поэтому мы не говорим «подделка»."],
     'scan.voice': ['מנתח את הקול... קטע {i} מתוך {n}', 'Analyzing the voice... part {i} of {n}', 'جارٍ تحليل الصوت... الجزء {i} من {n}', 'Анализируем голос... часть {i} из {n}'],
@@ -939,7 +940,7 @@
     'sub.videoVoice': ['התמונה בסרטון נראית אמיתית, אבל הקול נשמע כמו קול שנוצר ב-AI. היזהר.', 'The picture looks real, but the voice sounds AI-made. Be careful.', 'تبدو الصورة حقيقية، لكن الصوت يبدو مصنوعًا بالذكاء الاصطناعي. كن حذرًا.', 'Картинка выглядит настоящей, но голос похож на созданный ИИ. Будьте осторожны.'],
     'sub.videoNew': ['המנועים לא מצאו סימנים ברורים, אבל מנוע 2 חושד. סרטונים של מחוללים חדשים (Veo, Sora) קשים מאוד לזיהוי, במיוחד אחרי וואטסאפ. אל תסמוך על הסרטון.', 'No clear signs, but engine 2 is suspicious. Videos from the newest generators (Veo, Sora) are very hard to detect, especially after WhatsApp. Don’t trust this video.', 'لم تجد المحركات علامات واضحة، لكن المحرك 2 يشتبه. فيديوهات المولدات الحديثة (Veo وSora) صعبة الكشف جدًا، خاصة بعد واتساب. لا تثق بهذا الفيديو.', 'Явных признаков нет, но движок 2 подозревает. Видео новейших генераторов (Veo, Sora) очень трудно распознать, особенно после WhatsApp. Не доверяйте этому видео.'],
     'line.videoNew': ['לא הצלחנו לוודא שהסרטון אמיתי. סרטוני AI חדשים קשים מאוד לזיהוי. אל תאמין לו ואל תעביר אותו הלאה עד שתבדוק במקור אמין (אתר חדשות, הדובר הרשמי).', "We couldn't confirm this video is real. New AI videos are very hard to detect. Don't believe it or pass it on until you check a trusted source (a news site, the official spokesperson).", 'لم نتمكن من التأكد من أن الفيديو حقيقي. فيديوهات الذكاء الاصطناعي الجديدة صعبة الكشف جدًا. لا تصدقه ولا تعيد إرساله حتى تتحقق من مصدر موثوق.', 'Не удалось подтвердить, что видео настоящее. Новые ИИ-видео очень трудно распознать. Не верьте и не пересылайте, пока не проверите надёжный источник.'],
-    'sub.videoVoiceFake':['הקול בסרטון כמעט בוודאות נוצר ב-AI (קול משובט), גם אם התמונה נראית אמיתית.', 'The voice in this video is almost certainly AI-made (a cloned voice), even if the picture looks real.', 'الصوت في هذا الفيديو مصنوع بالذكاء الاصطناعي على الأرجح الكبير (صوت مستنسخ)، حتى لو بدت الصورة حقيقية.', 'Голос в этом видео почти наверняка создан ИИ (клонированный), даже если картинка выглядит настоящей.'],
+    'sub.videoVoiceFake': ["הקול בסרטון כנראה נוצר ב-AI (קול משובט), גם אם התמונה נראית אמיתית.", "The voice in this video was probably made with AI (a cloned voice), even if the picture looks real.", "الصوت في هذا الفيديو صُنع على الأرجح بالذكاء الاصطناعي (صوت مستنسخ)، حتى لو بدت الصورة حقيقية.", "Голос в этом видео, вероятно, создан ИИ (клонированный голос), даже если картинка выглядит настоящей."],
     'sub.videoBoth':['גם התמונה וגם הקול בסרטון נראים כמו AI.', 'Both the picture and the voice look AI-made.', 'الصورة والصوت كلاهما يبدوان مصنوعين بالذكاء الاصطناعي.', 'И картинка, и голос похожи на созданные ИИ.'],
     'mark.videoVoice': ['קול חשוד כ-AI ({p}%)', 'Voice suspected AI ({p}%)', 'صوت يُشتبه أنه ذكاء اصطناعي ({p}%)', 'Голос похож на ИИ ({p}%)'],
     'rec.addFile': ['📎 הוסף הודעה קולית מהטלפון (למשל מוואטסאפ)', '📎 Add a voice message from your phone (e.g. WhatsApp)', '📎 أضف رسالة صوتية من الهاتف (مثل واتساب)', '📎 Добавить голосовое с телефона (например, из WhatsApp)'],
@@ -962,7 +963,7 @@
     'home.recordShort': ['הקלטה', 'Record', 'تسجيل', 'Запись'],
     'home.recordSub': ['שיחה · קול', 'Call · Voice', 'مكالمة · صوت', 'Звонок · Голос'],
     'rec.title': ['הקלטת קול', 'Record a voice', 'تسجيل صوت', 'Запись голоса'],
-    'rec.hint': ['אפשר להקליט שיחה: שים אותה על רמקול וקרב את הטלפון.', 'You can record a call: put it on speaker and hold the phone close.', 'يمكنك تسجيل مكالمة: شغّل مكبر الصوت وقرّب الهاتف.', 'Можно записать звонок: включите громкую связь и поднесите телефон ближе.'],
+    'rec.hint': ["אפשר להקליט שיחה שאתה משתתף בה: שים אותה על רמקול וקרב את הטלפון. החוקים על הקלטה שונים בין מדינות.", "You can record a call you are part of: put it on speaker and hold the phone close. Recording laws differ between countries.", "يمكنك تسجيل مكالمة تشارك فيها: شغّل مكبر الصوت وقرّب الهاتف. تختلف قوانين التسجيل بين الدول.", "Можно записать звонок, в котором вы участвуете: включите громкую связь и поднесите телефон. Законы о записи в разных странах отличаются."],
     'rec.beta': ["🛠️ ההקלטה עדיין לא מפותחת ב-100%, אבל אפשר לנסות", "🛠️ Recording isn't 100% developed yet, but you can try it", "🛠️ التسجيل لم يكتمل تطويره 100% بعد، لكن يمكنك تجربته", "🛠️ Запись ещё не доработана на 100%, но её можно попробовать"],
     'rec.start': ['לחץ כדי להתחיל להקליט', 'Tap to start recording', 'اضغط لبدء التسجيل', 'Нажмите, чтобы начать запись'],
     'rec.stop': ['לחץ כדי לעצור ולבדוק', 'Tap to stop and check', 'اضغط للإيقاف والفحص', 'Нажмите, чтобы остановить и проверить'],
@@ -993,25 +994,25 @@
     'about.link':['ℹ️ איך FakeBreak עובדת ופרטיות', 'ℹ️ How FakeBreak works and privacy', 'ℹ️ كيف يعمل FakeBreak والخصوصية', 'ℹ️ Как работает FakeBreak и конфиденциальность'],
     'about.title': ['איך FakeBreak עובדת', 'How FakeBreak works', 'كيف يعمل FakeBreak', 'Как работает FakeBreak'],
     'about.privacyH': ['🔒 הפרטיות שלך', '🔒 Your privacy', '🔒 خصوصيتك', '🔒 Ваша конфиденциальность'],
-    'about.privacy': ["תמונות, סרטונים והקלטות נבדקים בתוך הטלפון שלך ולא נשלחים לשום מקום. רשימת הבדיקות נשמרת רק אצלך. אנחנו סופרים באופן אנונימי כמה אנשים נכנסים וכמה בדיקות נעשות, בלי לדעת מי ומה נבדק. רק אם תבחר \"חפש באינטרנט\", התמונה נשלחת לאתר החיפוש שבחרת.", "Photos, videos and recordings are checked on your phone and never sent anywhere. Your list of checks stays with you. We anonymously count how many people visit and how many checks are made, without knowing who or what was checked. Only if you choose \"Search online\" is the image sent to the search site you pick.", "تُفحص الصور والفيديوهات والتسجيلات على هاتفك ولا تُرسل إلى أي مكان. قائمة فحوصاتك تبقى عندك. نحصي بشكل مجهول عدد الزوار وعدد الفحوصات، دون أن نعرف من فحص أو ماذا فُحص. فقط إذا اخترت \"البحث على الإنترنت\" تُرسل الصورة إلى موقع البحث الذي تختاره.", "Фото, видео и записи проверяются на вашем телефоне и никуда не отправляются. Список проверок остаётся у вас. Мы анонимно считаем посещения и число проверок, не зная, кто и что проверял. Только если вы выберете «Искать в интернете», фото уйдёт на выбранный сайт поиска."],
+    'about.privacy': ["תמונות, סרטונים והקלטות נבדקים בתוך הטלפון שלך, ואנחנו לא מקבלים אותם. רשימת הבדיקות, כולל שמות הקבצים, נשמרת רק בטלפון שלך. אנחנו סופרים כניסות ובדיקות בלי עוגיות ובלי שמות. רק אם תבחר לחפש את התמונה באינטרנט, היא תישלח לשירות שבחרת.", "Photos, videos and recordings are checked on your phone, and we never receive them. Your list of checks, including file names, stays only on your phone. We count visits and checks without cookies or names. Only if you choose to search the image online is it sent to the service you pick.", "تُفحص الصور والفيديوهات والتسجيلات داخل هاتفك ولا نتلقاها أبدًا. قائمة فحوصاتك، بما فيها أسماء الملفات، تبقى على هاتفك فقط. نحصي الزيارات والفحوصات بدون ملفات تعريف ارتباط أو أسماء. تُرسل الصورة إلى الخدمة التي تختارها فقط إذا اخترت البحث عنها في الإنترنت.", "Фото, видео и записи проверяются в вашем телефоне, мы их не получаем. Список проверок, включая имена файлов, хранится только в вашем телефоне. Мы считаем посещения и проверки без cookie и имён. Только если вы решите искать изображение в интернете, оно отправится в выбранный сервис."],
     'about.enginesH': ['🧠 המנועים', '🧠 The engines', '🧠 المحركات', '🧠 Движки'],
-    'about.engines': ['תמונות נבדקות במנוע GPTTrace לתמונות, וסרטונים במנוע GPTTrace לווידאו, שבודק 16 פריימים. מנוע קול (pellav2) בודק קולות, וגלאי דיבור מוודא שבודקים רק דיבור. בנוסף מחפשים חותמת AI בתוך הקובץ ופרטי מצלמה, ומסמנים על התמונה את האזורים הכי חשודים.', 'Photos are checked by the GPTTrace image engine, and videos by the GPTTrace video engine, which looks at 16 frames. A voice engine (pellav2) checks voices, and a speech detector makes sure only speech is checked. We also look for AI labels and camera details inside the file, and mark the most suspicious areas of the image.', 'تُفحص الصور بمحرك GPTTrace للصور، والفيديوهات بمحرك GPTTrace للفيديو الذي يفحص 16 إطارًا. محرك صوت (pellav2) يفحص الأصوات، وكاشف كلام يتأكد من فحص الكلام فقط. نبحث أيضًا عن علامات الذكاء الاصطناعي وبيانات الكاميرا داخل الملف، ونحدد أكثر المناطق اشتباهًا في الصورة.', 'Фото проверяет движок GPTTrace для изображений, видео — видеодвижок GPTTrace, который смотрит 16 кадров. Голосовой движок (pellav2) проверяет голоса, а детектор речи следит, чтобы проверялась только речь. Мы также ищем метки ИИ и данные камеры в файле и отмечаем самые подозрительные области снимка.'],
+    'about.engines': ["תמונות נבדקות במנוע GPTTrace לתמונות. בסרטון בודקים בערך 2 שניות מהאמצע: במחשב עם כרטיס מסך מתאים, 16 פריימים עם מנוע GPTTrace לווידאו; בטלפון ובמחשבים אחרים, עד 8 פריימים עם מנוע התמונות. מנוע קול (pellav2) בודק עד 3 קטעי דיבור. מחפשים גם סימון AI בתוך הקובץ. את המנועים בנו אחרים; FakeBreak משלבת אותם.", "Photos are checked by the GPTTrace image engine. In a video we check about 2 seconds from the middle: on a computer with a suitable graphics card, 16 frames with the GPTTrace video engine; on phones and other computers, up to 8 frames with the image engine. A voice engine (pellav2) checks up to 3 parts of the speech. We also look for AI labels inside the file. The engines were built by others; FakeBreak combines them.", "تُفحص الصور بمحرك GPTTrace للصور. في الفيديو نفحص نحو ثانيتين من المنتصف: على حاسوب ببطاقة رسومات مناسبة، 16 إطارًا بمحرك GPTTrace للفيديو؛ وعلى الهواتف والحواسيب الأخرى، حتى 8 إطارات بمحرك الصور. محرك صوت (pellav2) يفحص حتى 3 مقاطع من الكلام. نبحث أيضًا عن علامات الذكاء الاصطناعي داخل الملف. المحركات بناها آخرون، وFakeBreak يجمع بينها.", "Фото проверяет движок GPTTrace для изображений. В видео мы проверяем около 2 секунд из середины: на компьютере с подходящей видеокартой — 16 кадров движком GPTTrace для видео; на телефонах и других компьютерах — до 8 кадров движком для фото. Голосовой движок (pellav2) проверяет до 3 фрагментов речи. Мы также ищем метки ИИ внутри файла. Движки созданы другими; FakeBreak объединяет их."],
     'about.credits': ['מנועי התמונות והווידאו: GPTTrace AI-image detector v7 ו-GPTTrace AI-video detector v8 מאת nakas, ברישיון CC BY-SA 4.0. מנוע הקול: pellav2.', 'Image and video engines: GPTTrace AI-image detector v7 and GPTTrace AI-video detector v8 by nakas, licensed CC BY-SA 4.0. Voice engine: pellav2.', 'محركا الصور والفيديو: GPTTrace AI-image detector v7 وGPTTrace AI-video detector v8 من nakas، بترخيص CC BY-SA 4.0. محرك الصوت: pellav2.', 'Движки для фото и видео: GPTTrace AI-image detector v7 и GPTTrace AI-video detector v8 от nakas, лицензия CC BY-SA 4.0. Голосовой движок: pellav2.'],
     'about.guideH': ["📖 מדריך: איך לזהות AI לבד", "📖 Guide: how to spot AI yourself", "📖 دليل: كيف تكتشف الذكاء الاصطناعي بنفسك", "📖 Как распознать ИИ самому"],
     'about.testsH': ['📊 מה בדקנו', '📊 What we tested', '📊 ما اختبرناه', '📊 Что мы проверили'],
     'about.testImg': ['תמונות (דצמבר 2026, העתקי וואטסאפ): מתוך 100 תמונות AI מהמחוללים הכי חדשים, 93 זוהו כמזויפות, 7 כ"לא בטוח" ואף אחת לא כאמיתית. מתוך 100 תמונות אמיתיות, 97 זוהו כאמיתיות ו-2 סומנו בטעות כמזויפות.', 'Photos (Dec 2026, WhatsApp copies): of 100 AI images from the newest generators, 93 were flagged fake, 7 "not sure" and none real. Of 100 real photos, 97 were called real and 2 were wrongly flagged fake.', 'الصور (ديسمبر 2026، نسخ واتساب): من 100 صورة ذكاء اصطناعي من أحدث المولدات، كُشفت 93 كمزيفة و7 "غير متأكد" ولا واحدة كحقيقية. من 100 صورة حقيقية، اعتُبرت 97 حقيقية ووُسمت 2 خطأً كمزيفة.', 'Фото (декабрь 2026, копии из WhatsApp): из 100 ИИ-изображений новейших генераторов 93 помечены подделкой, 7 — «не уверены», ни одно — настоящим. Из 100 настоящих фото 97 признаны настоящими, 2 ошибочно помечены подделкой.'],
-    'about.testVoice': ['קול: 41 מתוך 41 הקלטות באנגלית ו-26 מתוך 26 בעברית זוהו נכון.', 'Voice: 41 of 41 English and 26 of 26 Hebrew recordings were identified correctly.', 'الصوت: 41 من 41 تسجيلًا بالإنجليزية و26 من 26 بالعبرية حُددت بشكل صحيح.', 'Голос: 41 из 41 английских и 26 из 26 записей на иврите определены верно.'],
-    'about.testVideo': ['סרטונים (דצמבר 2026, העתקי וואטסאפ): מתוך 30 סרטוני Veo 3, 29 זוהו כמזויפים, 1 כ"לא בטוח" ואף אחד לא כאמיתי. מתוך 30 סרטונים אמיתיים, 22 זוהו כאמיתיים, 8 כ"לא בטוח" ואף אחד לא סומן כמזויף.', 'Videos (Dec 2026, WhatsApp copies): of 30 Veo 3 videos, 29 were flagged fake, 1 "not sure" and none real. Of 30 real videos, 22 were called real, 8 "not sure" and none fake.', 'الفيديو (ديسمبر 2026، نسخ واتساب): من 30 فيديو Veo 3، كُشف 29 كمزيف و1 "غير متأكد" ولا واحد كحقيقي. من 30 فيديو حقيقيًا، اعتُبر 22 حقيقيًا و8 "غير متأكد" ولم يُوسم أي منها كمزيف.', 'Видео (декабрь 2026, копии из WhatsApp): из 30 роликов Veo 3 29 помечены подделкой, 1 — «не уверены», ни один — настоящим. Из 30 настоящих видео 22 признаны настоящими, 8 — «не уверены», ни одно не помечено подделкой.'],
+    'about.testVoice': ["קול: בבדיקה קטנה שלנו, 41 הקלטות באנגלית ו-26 בעברית זוהו נכון. זו בדיקה קטנה, ובהקלטות אחרות יהיו טעויות. לא בדקנו ערבית ורוסית.", "Voice: in a small test of ours, 41 English and 26 Hebrew recordings were identified correctly. It was a small test, and other recordings will bring mistakes. We have not tested Arabic or Russian.", "الصوت: في اختبار صغير أجريناه، تم التعرف بشكل صحيح على 41 تسجيلًا بالإنجليزية و26 بالعبرية. كان اختبارًا صغيرًا وستحدث أخطاء في تسجيلات أخرى. لم نختبر العربية والروسية.", "Голос: в нашем небольшом тесте 41 запись на английском и 26 на иврите определены верно. Тест был небольшим, на других записях будут ошибки. Арабский и русский мы не проверяли."],
+    'about.testVideo': ["סרטונים (דצמבר 2026, העתקי וואטסאפ, 30 סרטוני Veo 3 ו-30 אמיתיים). במחשב: 29 מסרטוני ה-AI זוהו כמזויפים ו-1 כ\"לא בטוח\"; 25 מהאמיתיים זוהו כאמיתיים ו-5 כ\"לא בטוח\". בשיטה של הטלפון: 26 זוהו כמזויפים ו-4 כ\"לא בטוח\"; 9 מהאמיתיים זוהו כאמיתיים ו-21 כ\"לא בטוח\".", "Videos (Dec 2026, WhatsApp copies, 30 Veo 3 videos and 30 real ones). On a computer: 29 AI videos were flagged fake and 1 \"not sure\"; 25 real ones were called real and 5 \"not sure\". With the phone method: 26 were flagged fake and 4 \"not sure\"; 9 real ones were called real and 21 \"not sure\".", "الفيديوهات (ديسمبر 2026، نسخ واتساب، 30 فيديو Veo 3 و30 حقيقيًا). على الحاسوب: 29 من فيديوهات الذكاء الاصطناعي صُنفت مزيفة و1 \"غير متأكد\"؛ 25 من الحقيقية صُنفت حقيقية و5 \"غير متأكد\". بطريقة الهاتف: 26 صُنفت مزيفة و4 \"غير متأكد\"؛ 9 من الحقيقية صُنفت حقيقية و21 \"غير متأكد\".", "Видео (декабрь 2026, копии WhatsApp, 30 видео Veo 3 и 30 настоящих). На компьютере: 29 ИИ-видео отмечены как подделка, 1 — «не уверены»; 25 настоящих признаны настоящими, 5 — «не уверены». Методом для телефона: 26 отмечены как подделка, 4 — «не уверены»; 9 настоящих признаны настоящими, 21 — «не уверены»."],
     'about.limitsH': ['⚠️ המגבלות', '⚠️ Limitations', '⚠️ القيود', '⚠️ Ограничения'],
-    'about.limits': ["אף מערכת לא מושלמת. כשיש ספק נגיד \"לא בטוח\" ולא \"אמיתי\", גם אם זה אומר שחלק מהסרטונים האמיתיים יקבלו \"לא בטוח\".", "No system is perfect. When in doubt we say \"not sure\", never \"real\", even if that means some real videos get \"not sure\".", "لا يوجد نظام مثالي. عند الشك نقول \"غير متأكد\" وليس \"حقيقي\"، حتى لو حصلت بعض الفيديوهات الحقيقية على \"غير متأكد\".", "Ни одна система не идеальна. При сомнении мы говорим «не уверены», а не «настоящее», даже если некоторые настоящие видео получат «не уверены»."],
+    'about.limits': ["אף מערכת לא מושלמת, ויהיו טעויות לשני הכיוונים. כשהמנוע לא בטוח, נגיד \"לא בטוח\", גם אם זה אומר שהרבה סרטונים אמיתיים יקבלו \"לא בטוח\".", "No system is perfect, and there will be mistakes in both directions. When the engine isn't sure we say \"not sure\", even if that means many real videos get \"not sure\".", "لا يوجد نظام مثالي، وستحدث أخطاء في الاتجاهين. عندما لا يكون المحرك متأكدًا نقول \"غير متأكد\"، حتى لو حصلت فيديوهات حقيقية كثيرة على \"غير متأكد\".", "Ни одна система не идеальна, ошибки будут в обе стороны. Когда движок не уверен, мы говорим «не уверены», даже если многие настоящие видео получат «не уверены»."],
     'legal.privacyH': ['📄 מדיניות פרטיות', '📄 Privacy policy', '📄 سياسة الخصوصية', '📄 Политика конфиденциальности'],
     'legal.draft': ['טיוטה לגרסת ההדגמה. לפני השקה רשמית היא תיבדק עם עורך דין.', 'Draft for the demo version. It will be reviewed by a lawyer before an official launch.', 'مسودة لنسخة العرض. ستتم مراجعتها مع محامٍ قبل الإطلاق الرسمي.', 'Черновик для демо-версии. Перед официальным запуском его проверит юрист.'],
     'legal.p1': ["הבדיקה עצמה רצה בתוך הטלפון שלך. התמונות, הסרטונים וההקלטות שאתה בודק לא נשלחים לשום שרת שלנו.", "The check itself runs inside your phone. The photos, videos and recordings you check are not sent to any server of ours.", "يتم الفحص داخل هاتفك. الصور والفيديوهات والتسجيلات التي تفحصها لا تُرسل إلى أي خادم لنا.", "Проверка выполняется внутри вашего телефона. Фото, видео и записи, которые вы проверяете, не отправляются ни на какой наш сервер."],
-    'legal.p2': ['מה נשמר בטלפון בלבד: היסטוריית הבדיקות (בלי הקבצים עצמם), השפה, גודל הטקסט ופרטי בן המשפחה אם הזנת. אפשר למחוק הכול דרך ניקוי נתוני האתר בדפדפן.', 'Stored on your phone only: the check history (without the files themselves), language, text size and the family helper details if you entered them. You can erase all of it by clearing the site data in your browser.', 'ما يُحفظ على هاتفك فقط: سجل الفحوصات (بدون الملفات نفسها)، اللغة، حجم النص وبيانات فرد العائلة إن أدخلتها. يمكنك حذف كل ذلك بمسح بيانات الموقع في المتصفح.', 'Хранится только на вашем телефоне: история проверок (без самих файлов), язык, размер текста и данные родственника, если вы их ввели. Всё это можно стереть, очистив данные сайта в браузере.'],
-    'legal.p3': ["מנועי הזיהוי מורדים פעם אחת מאתרים חיצוניים (Hugging Face, jsDelivr ו-Google). כמו בכל אתר, הם רואים את כתובת ה-IP של המכשיר, אבל לא את מה שאתה בודק.", "The detection engines are downloaded once from outside sites (Hugging Face, jsDelivr and Google). Like any website, they see your device's IP address, but not what you check.", "تُنزَّل محركات الكشف مرة واحدة من مواقع خارجية (Hugging Face وjsDelivr وGoogle). مثل أي موقع، ترى عنوان IP لجهازك، لكن ليس ما تفحصه.", "Движки распознавания загружаются один раз с внешних сайтов (Hugging Face, jsDelivr и Google). Как любой сайт, они видят IP-адрес устройства, но не то, что вы проверяете."],
-    'legal.p4': ['רק אם תלחץ בעצמך על "חיפוש ברשת" או "שתף", התמונה נשלחת לשירות שבחרת (למשל Google או WhatsApp), לפי מדיניות הפרטיות שלו.', 'Only if you tap "search the web" or "share" yourself is the image sent to the service you chose (e.g. Google or WhatsApp), under that service\'s privacy policy.', 'فقط إذا ضغطت بنفسك على "البحث في الويب" أو "مشاركة"، تُرسل الصورة إلى الخدمة التي اخترتها (مثل Google أو WhatsApp)، وفق سياسة الخصوصية الخاصة بها.', 'Только если вы сами нажмёте «поиск в интернете» или «поделиться», изображение отправится в выбранный вами сервис (например Google или WhatsApp) по его политике конфиденциальности.'],
+    'legal.p2': ["מה נשמר בטלפון בלבד: היסטוריית הבדיקות (שם הקובץ, התוצאה, פרטי מצלמה אם יש והמשוב שלך, בלי הקבצים עצמם), השפה, התצוגה, האישור לתנאים ופרטי בן המשפחה אם הזנת. אפשר למחוק הכול דרך ניקוי נתוני האתר בדפדפן.", "Stored on your phone only: the check history (file name, result, camera details if any and your feedback, without the files themselves), language, display settings, your acceptance of the terms and the family helper details if you entered them. You can erase all of it by clearing the site data in your browser.", "ما يُحفظ على هاتفك فقط: سجل الفحوصات (اسم الملف، النتيجة، بيانات الكاميرا إن وجدت وملاحظاتك، بدون الملفات نفسها)، اللغة، إعدادات العرض، موافقتك على الشروط وبيانات فرد العائلة إن أدخلتها. يمكنك حذف كل ذلك بمسح بيانات الموقع في المتصفح.", "Хранится только на вашем телефоне: история проверок (имя файла, результат, данные камеры, если есть, и ваш отзыв, без самих файлов), язык, настройки вида, ваше согласие с условиями и данные родственника, если вы их ввели. Всё это можно стереть, очистив данные сайта в браузере."],
+    'legal.p3': ["האתר נמצא ב-GitHub Pages, ומנועי הזיהוי והגופן יורדים מאתרים חיצוניים (Hugging Face, jsDelivr ו-Google). הגופן נטען כבר כשהאתר נפתח. כמו בכל אתר, הם רואים את כתובת ה-IP של המכשיר, אבל לא את מה שאתה בודק.", "The site is hosted on GitHub Pages, and the detection engines and the font are downloaded from outside sites (Hugging Face, jsDelivr and Google). The font loads as soon as the site opens. Like any website, they see your device's IP address, but not what you check.", "الموقع مستضاف على GitHub Pages، وتُنزَّل محركات الكشف والخط من مواقع خارجية (Hugging Face وjsDelivr وGoogle). يُحمَّل الخط فور فتح الموقع. مثل أي موقع، ترى عنوان IP لجهازك، لكن ليس ما تفحصه.", "Сайт размещён на GitHub Pages, а движки распознавания и шрифт загружаются с внешних сайтов (Hugging Face, jsDelivr и Google). Шрифт загружается сразу при открытии сайта. Как любой сайт, они видят IP-адрес устройства, но не то, что вы проверяете."],
+    'legal.p4': ["רק אם תבחר בעצמך לחפש את התמונה ברשת, היא נשלחת לשירות שבחרת (למשל Google, Bing או TinEye), לפי מדיניות הפרטיות שלו. בכפתור השיתוף נשלח רק כרטיס עם התוצאה, לא הקובץ שלך.", "Only if you choose to search the image online is it sent to the service you picked (e.g. Google, Bing or TinEye), under that service's privacy policy. The share button sends only a card with the result, not your file.", "تُرسل الصورة إلى الخدمة التي اخترتها (مثل Google أو Bing أو TinEye) فقط إذا اخترت البحث عنها في الإنترنت، وفق سياسة الخصوصية الخاصة بها. زر المشاركة يرسل بطاقة النتيجة فقط وليس ملفك.", "Только если вы сами решите искать изображение в интернете, оно отправится в выбранный сервис (например Google, Bing или TinEye) по его политике конфиденциальности. Кнопка «поделиться» отправляет только карточку с результатом, а не ваш файл."],
     'legal.p5': ["אין פרסומות ואין מכירת מידע. לא צריך להירשם או להכניס מספר טלפון כדי להשתמש באפליקציה.", "No ads and no selling of data. You don't need to sign up or give a phone number to use the app.", "لا إعلانات ولا بيع للبيانات. لا تحتاج إلى التسجيل أو إدخال رقم هاتف لاستخدام التطبيق.", "Никакой рекламы и продажи данных. Для работы приложения не нужно регистрироваться или вводить номер телефона."],
-    'legal.p6': ["ספירת כניסות אנונימית: אנחנו משתמשים ב-GoatCounter, בלי עוגיות, כדי לדעת כמה כניסות יש, מאיזה אתר, מדינה וסוג מכשיר הגיעו, וכמה בדיקות של תמונה, סרטון או קול נעשו. לא נשלחים הקבצים, השמות שלהם או התוצאות. כמו כל אתר, GoatCounter מקבל את כתובת ה-IP בזמן הכניסה.", "Anonymous visit count: we use GoatCounter, without cookies, to know how many visits there are, which site, country and type of device they came from, and how many photo, video or voice checks were made. The files, their names and the results are not sent. Like any website, GoatCounter receives the IP address during the visit.", "إحصاء مجهول للزيارات: نستخدم GoatCounter، بدون ملفات تعريف الارتباط، لمعرفة عدد الزيارات والموقع والبلد ونوع الجهاز التي جاءت منها، وعدد فحوصات الصور والفيديو والصوت. لا تُرسل الملفات ولا أسماؤها ولا النتائج. مثل أي موقع، يتلقى GoatCounter عنوان IP أثناء الزيارة.", "Анонимный подсчёт посещений: мы используем GoatCounter без cookie, чтобы знать число посещений, с какого сайта, из какой страны и с какого типа устройства они пришли, и сколько сделано проверок фото, видео или голоса. Файлы, их имена и результаты не отправляются. Как любой сайт, GoatCounter получает IP-адрес во время посещения."],
+    'legal.p6': ["ספירת כניסות: אנחנו משתמשים ב-GoatCounter, בלי עוגיות ובלי שמות, מרגע שהאתר נפתח, כדי לדעת כמה כניסות יש, מאיזה אתר, מדינה, סוג מכשיר וגודל מסך הגיעו, וכמה בדיקות של תמונה, סרטון או קול נעשו. לא נשלחים הקבצים, השמות שלהם או התוצאות. כמו כל אתר, GoatCounter מקבל את כתובת ה-IP בזמן הכניסה.", "Visit count: we use GoatCounter, without cookies or names, from the moment the site opens, to know how many visits there are, which site, country, type of device and screen size they came from, and how many photo, video or voice checks were made. The files, their names and the results are not sent. Like any website, GoatCounter receives the IP address during the visit.", "إحصاء الزيارات: نستخدم GoatCounter، بدون ملفات تعريف ارتباط أو أسماء، منذ لحظة فتح الموقع، لمعرفة عدد الزيارات والموقع والبلد ونوع الجهاز وحجم الشاشة التي جاءت منها، وعدد فحوصات الصور والفيديو والصوت. لا تُرسل الملفات ولا أسماؤها ولا النتائج. مثل أي موقع، يتلقى GoatCounter عنوان IP أثناء الزيارة.", "Подсчёт посещений: мы используем GoatCounter без cookie и имён с момента открытия сайта, чтобы знать число посещений, с какого сайта, из какой страны, с какого типа устройства и размера экрана они пришли, и сколько сделано проверок фото, видео или голоса. Файлы, их имена и результаты не отправляются. Как любой сайт, GoatCounter получает IP-адрес во время посещения."],
     'legal.termsH': ['📜 תנאי שימוש', '📜 Terms of use', '📜 شروط الاستخدام', '📜 Условия использования'],
     'legal.t1': ['FakeBreak היא כלי עזר שנותן הערכה, לא הוכחה. היא יכולה לטעות לשני הכיוונים.', 'FakeBreak is a helper tool that gives an estimate, not proof. It can be wrong in either direction.', 'FakeBreak أداة مساعدة تعطي تقديرًا وليس دليلًا. يمكن أن تخطئ في الاتجاهين.', 'FakeBreak — вспомогательный инструмент, который даёт оценку, а не доказательство. Он может ошибаться в обе стороны.'],
     'legal.t2': ['אל תקבל החלטות כספיות, משפטיות או רפואיות רק לפי התוצאה. כשיש ספק, בדוק מול אדם שאתה מכיר או מול הגורם הרשמי.', 'Don\'t make money, legal or medical decisions based on the result alone. When in doubt, check with someone you know or with the official source.', 'لا تتخذ قرارات مالية أو قانونية أو طبية بناءً على النتيجة وحدها. عند الشك، تحقق مع شخص تعرفه أو مع الجهة الرسمية.', 'Не принимайте финансовых, юридических или медицинских решений только по результату. Если сомневаетесь, проверьте у знакомого человека или в официальном источнике.'],
@@ -1022,7 +1023,7 @@
     'consent.title': ["לפני שמתחילים", "Before you start", "قبل أن تبدأ", "Прежде чем начать"],
     'consent.sub': ["כדי להשתמש ב-FakeBreak צריך לקרוא ולאשר את תנאי השימוש.", "To use FakeBreak you need to read and accept the terms of use.", "لاستخدام FakeBreak يجب قراءة شروط الاستخدام والموافقة عليها.", "Чтобы пользоваться FakeBreak, нужно прочитать и принять условия использования."],
     'consent.full': ["לקריאת מדיניות הפרטיות המלאה", "Read the full privacy policy", "قراءة سياسة الخصوصية الكاملة", "Читать политику конфиденциальности"],
-    'consent.check': ["קראתי ואני מסכים/ה לתנאי השימוש ולמדיניות הפרטיות", "I have read and agree to the terms of use and the privacy policy", "قرأت شروط الاستخدام وسياسة الخصوصية وأوافق عليها", "Я прочитал(а) и принимаю условия использования и политику конфиденциальности"],
+    'consent.check': ["קראתי את מדיניות הפרטיות ואני מסכים/ה לתנאי השימוש. אני בן/בת 18 ומעלה, או שהורה שלי אישר לי.", "I have read the privacy policy and agree to the terms of use. I am 18 or older, or my parent gave me permission.", "قرأت سياسة الخصوصية وأوافق على شروط الاستخدام. عمري 18 عامًا أو أكثر، أو وافق أحد والديّ.", "Я прочитал(а) политику конфиденциальности и принимаю условия использования. Мне есть 18 лет, или мне разрешил родитель."],
     'consent.accept': ["אישור והמשך", "Accept and continue", "موافقة ومتابعة", "Принять и продолжить"],
     'legal.date': ["עודכן: דצמבר 2026", "Updated: December 2026", "آخر تحديث: ديسمبر 2026", "Обновлено: декабрь 2026"],
     'about.tipH':['💡 הכלל הכי חשוב', '💡 The most important rule', '💡 القاعدة الأهم', '💡 Главное правило'],
@@ -1038,7 +1039,7 @@
     'scan.download': ["מוריד את מנוע הזיהוי, רק בפעם הראשונה: {mb} מתוך {total} MB ({p}%). מומלץ להיות מחוברים ל-Wi-Fi.", "Downloading the detection engine, first time only: {mb} of {total} MB ({p}%). Wi-Fi recommended.", "جارٍ تنزيل محرك الكشف، للمرة الأولى فقط: {mb} من {total} MB ({p}%). يُنصح بالاتصال بشبكة Wi-Fi.", "Загружаем движок проверки, только в первый раз: {mb} из {total} МБ ({p}%). Лучше через Wi-Fi."],
     'img.fail.t': ["לא הצלחנו לבדוק את התמונה", "We couldn't check the photo", "لم نتمكن من فحص الصورة", "Не удалось проверить фото"],
     'img.fail.l': ["מנוע הבדיקה לא הצליח לעלות בטלפון הזה (אולי אין מספיק זיכרון או שהחיבור נקטע). נסו לסגור אפליקציות אחרות, להתחבר ל-Wi-Fi ולנסות שוב, או לבדוק ממחשב.", "The checking engine couldn't start on this phone (maybe not enough memory, or the connection dropped). Try closing other apps, connecting to Wi-Fi and trying again, or check from a computer.", "تعذّر تشغيل محرك الفحص على هذا الهاتف (ربما لا توجد ذاكرة كافية أو انقطع الاتصال). جرّب إغلاق التطبيقات الأخرى والاتصال بشبكة Wi-Fi والمحاولة مجددًا، أو افحص من حاسوب.", "Движок проверки не запустился на этом телефоне (возможно, не хватает памяти или прервалась связь). Закройте другие приложения, подключитесь к Wi-Fi и попробуйте снова или проверьте с компьютера."],
-    'img.open.l': ["לא הצלחנו לפתוח את הקובץ. אולי הוא פגום, או שזה לא קובץ של תמונה, סרטון או קול. נסו לשלוח צילום מסך של התמונה.", "We couldn't open this file. It may be damaged, or it isn't a photo, video or voice file. Try a screenshot of the photo instead.", "لم نتمكن من فتح الملف. قد يكون تالفًا أو ليس ملف صورة أو فيديو أو صوت. جرّب لقطة شاشة للصورة.", "Не удалось открыть файл. Возможно, он повреждён или это не фото, видео или голос. Попробуйте отправить скриншот фото."],
+    'img.open.l': ["לא הצלחנו לפתוח את הקובץ. אולי הוא פגום או גדול מדי, או שזה לא קובץ של תמונה, סרטון או קול. נסו לבדוק צילום מסך של התמונה.", "We couldn't open this file. It may be damaged or too big, or it isn't a photo, video or voice file. Try a screenshot of the photo instead.", "لم نتمكن من فتح الملف. قد يكون تالفًا أو كبيرًا جدًا، أو ليس ملف صورة أو فيديو أو صوت. جرّب لقطة شاشة للصورة.", "Не удалось открыть файл. Возможно, он повреждён или слишком большой, или это не фото, видео или голос. Попробуйте проверить скриншот фото."],
     'scan.preparing': ['מכין את המנוע...', 'Preparing the engine...', 'جارٍ تجهيز المحرك...', 'Готовим движок...'],
     'scan.cpu': ["בודק... עברו {s} שניות. בטלפון הזה זה יכול לקחת דקה או שתיים, אל תסגרו את המסך.", "Checking... {s} seconds so far. On this phone it can take a minute or two, keep the screen open.", "جارٍ الفحص... مرت {s} ثانية. على هذا الهاتف قد يستغرق دقيقة أو دقيقتين، لا تغلق الشاشة.", "Проверяем... прошло {s} с. На этом телефоне это может занять минуту-две, не закрывайте экран."],
     'scan.connecting': ['מתחבר למנוע הזיהוי...', 'Connecting to the detection engine...', 'جارٍ الاتصال بمحرك الكشف...', 'Подключаемся к движку...'],
@@ -1046,21 +1047,21 @@
     'scan.frame': ['בודק פריים {i} מתוך {n}', 'Checking frame {i} of {n}', 'فحص الإطار {i} من {n}', 'Кадр {i} из {n}'],
     'scan.text': ['מנתח את סגנון הכתיבה...', 'Analyzing the writing style...', 'جارٍ تحليل أسلوب الكتابة...', 'Анализируем стиль письма...'],
 
-    'v.simple.fake': ['זהירות! מזויף', 'Warning! Fake', 'تحذير! مزيف', 'Осторожно! Подделка'],
-    'v.simple.real': ['נראה אמיתי', 'Looks real', 'يبدو حقيقيًا', 'Похоже на правду'],
+    'v.simple.fake': ["זהירות! כנראה מזויף", "Warning! Probably fake", "تحذير! مزيف على الأرجح", "Осторожно! Вероятно, подделка"],
+    'v.simple.real': ["נראה אמיתי", "Looks real", "يبدو حقيقيًا", "Похоже на настоящее"],
     'v.simple.maybe': ['לא בטוח', 'Not sure', 'غير متأكد', 'Не уверены'],
     'v.pro.fake': ['כנראה נוצר ב-AI', 'Likely made with AI', 'على الأرجح مصنوع بالذكاء الاصطناعي', 'Вероятно, создано ИИ'],
-    'v.pro.real': ['נראה אמיתי', 'Looks real', 'يبدو حقيقيًا', 'Похоже на правду'],
+    'v.pro.real': ["נראה אמיתי", "Looks real", "يبدو حقيقيًا", "Похоже на настоящее"],
     'v.pro.maybe': ['לא חד משמעי', 'Inconclusive', 'غير حاسم', 'Неоднозначно'],
     'line.image.fake': ['התמונה הזאת כנראה נוצרה על ידי מחשב (AI). אל תאמין לה ואל תעביר אותה הלאה.', "This photo was likely made by a computer (AI). Don't trust it or pass it on.", 'هذه الصورة على الأرجح من صنع حاسوب (ذكاء اصطناعي). لا تصدقها ولا تعيد إرسالها.', 'Это фото, вероятно, создано компьютером (ИИ). Не верьте ему и не пересылайте.'],
-    'line.image.real': ['לא מצאנו סימנים לכך שהתמונה הזאת נוצרה על ידי מחשב.', 'We found no signs this photo was made by a computer.', 'لم نجد علامات على أن هذه الصورة من صنع حاسوب.', 'Мы не нашли признаков того, что фото создано компьютером.'],
+    'line.image.real': ["לא מצאנו סימנים לכך שהתמונה הזאת נוצרה על ידי מחשב. זה לא מבטיח שהיא אמיתית. אם מבקשים כסף, תמיד בדוק שוב.", "We found no signs this photo was made by a computer. That doesn't guarantee it's real. If money is involved, always double-check.", "لم نجد علامات على أن هذه الصورة صُنعت بواسطة حاسوب. هذا لا يضمن أنها حقيقية. إذا كان الأمر يتعلق بالمال، تحقق دائمًا مرة أخرى.", "Мы не нашли признаков того, что это фото создал компьютер. Это не гарантирует, что оно настоящее. Если речь о деньгах, всегда перепроверяйте."],
     'line.video.fake': ['הסרטון הזה כנראה נוצר על ידי מחשב (AI). אל תאמין לו ואל תעביר אותו הלאה.', "This video was likely made by a computer (AI). Don't trust it or pass it on.", 'هذا الفيديو على الأرجح من صنع حاسوب (ذكاء اصطناعي). لا تصدقه ولا تعيد إرساله.', 'Это видео, вероятно, создано компьютером (ИИ). Не верьте ему и не пересылайте.'],
-    'line.video.real': ['לא מצאנו סימנים לכך שהסרטון הזה נוצר על ידי מחשב.', 'We found no signs this video was made by a computer.', 'لم نجد علامات على أن هذا الفيديو من صنع حاسوب.', 'Мы не нашли признаков того, что видео создано компьютером.'],
+    'line.video.real': ["לא מצאנו סימנים ל-AI בחלק שבדקנו (בערך 2 שניות מאמצע הסרטון). זה לא מבטיח שהוא אמיתי. אם מבקשים כסף, תמיד בדוק שוב.", "We found no signs of AI in the part we checked (about 2 seconds from the middle of the video). That doesn't guarantee it's real. If money is involved, always double-check.", "لم نجد علامات ذكاء اصطناعي في الجزء الذي فحصناه (نحو ثانيتين من منتصف الفيديو). هذا لا يضمن أنه حقيقي. إذا كان الأمر يتعلق بالمال، تحقق دائمًا مرة أخرى.", "Мы не нашли признаков ИИ в проверенной части (около 2 секунд из середины видео). Это не гарантирует, что оно настоящее. Если речь о деньгах, всегда перепроверяйте."],
     'line.maybe': ['יש סימנים חשודים. אל תסמוך על זה עד שתבדוק במקור נוסף.', "There are suspicious signs. Don't rely on it until you check another source.", 'هناك علامات مريبة. لا تعتمد عليه حتى تتحقق من مصدر آخر.', 'Есть подозрительные признаки. Не доверяйте, пока не проверите в другом источнике.'],
     'sub.live': ['נבדק במנוע זיהוי שרץ במכשיר שלך. הקובץ לא נשלח לשום מקום.', 'Checked by a detection engine running on your device. The file never leaves it.', 'تم الفحص بمحرك يعمل على جهازك. الملف لا يُرسل إلى أي مكان.', 'Проверено движком на вашем устройстве. Файл никуда не отправляется.'],
 
     'bar.engine1': ['המנוע הראשי (GPTTrace): סימני AI', 'Main engine (GPTTrace): AI signs', 'المحرك الرئيسي (GPTTrace): علامات الذكاء الاصطناعي', 'Основной движок (GPTTrace): признаки ИИ'],
-    'bar.videoEngine': ['מנוע הווידאו (GPTTrace): כל הסרטון', 'Video engine (GPTTrace): whole video', 'محرك الفيديو (GPTTrace): الفيديو كله', 'Видеодвижок (GPTTrace): всё видео'],
+    'bar.videoEngine': ["ציון הסרטון (החלק שנבדק)", "Video score (the part we checked)", "نتيجة الفيديو (الجزء المفحوص)", "Оценка видео (проверенная часть)"],
     'sub.gtMaybe': ['המנוע באמצע: יש כמה סימנים, אבל לא מספיק כדי לקבוע. אל תסמוך על התמונה עד שתבדוק את המקור.', 'The engine is in between: some signs, but not enough to decide. Don’t trust the image until you check the source.', 'المحرك في المنتصف: بعض العلامات، لكنها لا تكفي للحكم. لا تثق بالصورة حتى تتحقق من المصدر.', 'Движок колеблется: есть признаки, но их мало для вывода. Не доверяйте снимку, пока не проверите источник.'],
     'sub.videoSafety': ['מנוע הווידאו לא מצא סימנים, אבל מנוע התמונות מצא סימנים בחלק מהפריימים. סרטוני AI חדשים, במיוחד אחרי וואטסאפ, קשים מאוד לזיהוי, אז לא נגיד שהוא אמיתי.', 'The video engine found no signs, but the image engine found some in the frames. New AI videos, especially after WhatsApp, are very hard to detect, so we won’t call it real.', 'لم يجد محرك الفيديو علامات، لكن محرك الصور وجد بعضها في الإطارات. فيديوهات الذكاء الاصطناعي الحديثة، خاصة بعد واتساب، صعبة الكشف جدًا، لذا لن نقول إنه حقيقي.', 'Видеодвижок признаков не нашёл, но движок для фото нашёл их в кадрах. Новые ИИ-видео, особенно после WhatsApp, очень трудно распознать, поэтому мы не назовём его настоящим.'],
     'sub.videoFallback': ["בטלפון בודקים תמונות מתוך הסרטון עם מנוע התמונות, כי מנוע הווידאו כבד מדי. אם זה לא ברור, אנחנו אומרים \"לא בטוח\".", "On phones we check frames from the video with the photo engine, because the video engine is too heavy. When it isn't clear, we say \"not sure\".", "على الهاتف نفحص لقطات من الفيديو بمحرك الصور، لأن محرك الفيديو ثقيل جدًا. إذا لم يكن الأمر واضحًا نقول \"غير متأكد\".", "На телефоне мы проверяем кадры видео движком для фото, потому что видеодвижок слишком тяжёлый. Если неясно, мы говорим «не уверены»."],
@@ -1078,10 +1079,8 @@
     'rs.shareReal': ['שתף עם המשפחה', 'Share with family', 'شارك مع العائلة', 'Поделиться с семьёй'],
     'rs.shareWarn': ['שלח אזהרה למשפחה', 'Warn your family', 'أرسل تحذيرًا للعائلة', 'Предупредить семью'],
     'rs.again': ['לבדוק משהו אחר', 'Check something else', 'افحص شيئًا آخر', 'Проверить другое'],
-    'rp.where': ['איפה זוהה הזיוף', 'Where the fake was found', 'أين تم كشف التزييف', 'Где найдена подделка'],
-    'sub.camera': ['בקובץ נמצאו פרטי מצלמה ({cam}), סימן שהתמונה צולמה במצלמה אמיתית.', 'The file has camera details ({cam}), a sign it was taken with a real camera.', 'يحتوي الملف على بيانات كاميرا ({cam})، وهذه علامة على أنها التُقطت بكاميرا حقيقية.', 'В файле есть данные камеры ({cam}) — признак того, что снимок сделан настоящей камерой.'],
-    'sub.capture': ['בקובץ נמצא אישור דיגיטלי שהתמונה צולמה במצלמה (Content Credentials).', 'The file has a digital certificate that it was captured by a camera (Content Credentials).', 'يحتوي الملف على شهادة رقمية بأنها التُقطت بكاميرا (Content Credentials).', 'В файле есть цифровое подтверждение, что снимок сделан камерой (Content Credentials).'],
-    'bar.camera': ['פרטי מצלמה בקובץ', 'Camera details in the file', 'بيانات الكاميرا في الملف', 'Данные камеры в файле'],
+    'rp.where': ["קטעים חשודים", "Suspicious parts", "أجزاء مريبة", "Подозрительные фрагменты"],
+    'sub.camera': ["בקובץ רשומים פרטי מצלמה ({cam}). קל לזייף אותם, ולכן הם לא משפיעים על התשובה.", "The file lists camera details ({cam}). They are easy to fake, so they don't affect the answer.", "يذكر الملف بيانات كاميرا ({cam}). من السهل تزويرها، لذلك لا تؤثر على الإجابة.", "В файле указаны данные камеры ({cam}). Их легко подделать, поэтому они не влияют на ответ."],
     'sub.frames': ['נמצאו סימני AI ב-{n} מתוך {total} פריימים שנבדקו בסרטון.', 'AI traces found in {n} of {total} frames checked in the video.', 'وُجدت آثار ذكاء اصطناعي في {n} من {total} إطارات تم فحصها في الفيديو.', 'Следы ИИ найдены в {n} из {total} проверенных кадров видео.'],
     'bar.patch':['האזור הכי חשוד בתמונה', 'Most suspicious area', 'المنطقة الأكثر اشتباهًا', 'Самая подозрительная область'],
     'sub.patch':['התמונה כולה נראית אמיתית, אבל באזור קטן בה נמצאו סימני AI חזקים. היזהר.', 'The image looks real overall, but strong AI traces were found in a small area. Be careful.', 'تبدو الصورة حقيقية إجمالًا، لكن وُجدت آثار قوية للذكاء الاصطناعي في منطقة صغيرة. كن حذرًا.', 'В целом снимок выглядит настоящим, но в небольшой области найдены явные следы ИИ. Будьте осторожны.'],
@@ -1101,8 +1100,14 @@
     'rp.disclaimer': ["⚠️ האפליקציה לא צודקת ב-100%. התוצאה היא הערכה של מערכת AI, לא הוכחה, ולפעמים היא טועה.", "⚠️ This app is not 100% accurate. The result is an AI estimate, not proof, and it is sometimes wrong.", "⚠️ التطبيق ليس دقيقًا بنسبة 100%. النتيجة تقدير من نظام ذكاء اصطناعي وليست دليلًا، وقد تكون خاطئة أحيانًا.", "⚠️ Приложение не точно на 100%. Результат — оценка ИИ, а не доказательство, и иногда он ошибочен."],
     'notice.accuracy': ["⚠️ האפליקציה לא צודקת ב-100%. היא נותנת הערכה, לא הוכחה, ולפעמים טועה. כשיש ספק, בדקו מול מקור אמין או אדם שאתם מכירים.", "⚠️ This app is not 100% accurate. It gives an estimate, not proof, and it sometimes makes mistakes. When in doubt, check with a trusted source or someone you know.", "⚠️ التطبيق ليس دقيقًا بنسبة 100%. إنه يعطي تقديرًا وليس دليلًا، وأحيانًا يخطئ. عند الشك، تحقق من مصدر موثوق أو من شخص تعرفه.", "⚠️ Приложение не точно на 100%. Оно даёт оценку, а не доказательство, и иногда ошибается. Если сомневаетесь, проверьте у надёжного источника или знакомого человека."],
     'badge.live': ['בדיקה אמיתית', 'Live check', 'فحص حقيقي', 'Реальная проверка'],
-    'share.text': ['בדקתי את זה ב-FakeBreak: {verdict}. בדקו גם אתם:', 'I checked this with FakeBreak: {verdict}. Check yours too:', 'فحصت هذا في FakeBreak: {verdict}. افحصوا أنتم أيضًا:', 'Я проверил это в FakeBreak: {verdict}. Проверьте и вы:'],
+    'share.text': ["בדקתי את זה ב-FakeBreak: {verdict}. זו הערכה של AI שיכולה לטעות, לא הוכחה נגד אף אחד. בדקו גם אתם:", "I checked this with FakeBreak: {verdict}. It's an AI estimate that can be wrong, not proof against anyone. Check yours too:", "فحصت هذا في FakeBreak: {verdict}. هذا تقدير من الذكاء الاصطناعي وقد يخطئ، وليس دليلًا ضد أحد. افحصوا أنتم أيضًا:", "Я проверил это в FakeBreak: {verdict}. Это оценка ИИ, она может быть ошибочной и ничего не доказывает. Проверьте и вы:"],
     'share.footer': ['נבדק באפליקציית FakeBreak', 'Checked with FakeBreak', 'تم الفحص في FakeBreak', 'Проверено в FakeBreak'],
+    'sub.labelEdited': ["לפי סימון בתוך הקובץ, השתמשו ב-AI כדי לערוך חלק ממנו.", "A label inside the file says AI was used to edit part of it.", "تقول علامة داخل الملف إن الذكاء الاصطناعي استُخدم لتعديل جزء منه.", "Метка внутри файла говорит, что часть его отредактирована с помощью ИИ."],
+    'sub.labelName': ["בתוך הקובץ מופיע השם {src}, שקשור לכלי AI. זו לא הוכחה, אבל כדאי לבדוק את המקור.", "The name {src}, linked to an AI tool, appears inside the file. That isn't proof, but check the source.", "يظهر داخل الملف الاسم {src} المرتبط بأداة ذكاء اصطناعي. هذا ليس دليلًا، لكن تحقق من المصدر.", "Внутри файла есть название {src}, связанное с ИИ-инструментом. Это не доказательство, но проверьте источник."],
+    'sub.videoNoVoice': ["הקול בסרטון לא נבדק.", "The voice in the video was not checked.", "لم يتم فحص الصوت في الفيديو.", "Голос в видео не проверялся."],
+    'share.confirm': ["לבדוק את הקובץ \"{name}\" ב-FakeBreak?", "Check the file \"{name}\" with FakeBreak?", "هل تريد فحص الملف \"{name}\" في FakeBreak؟", "Проверить файл «{name}» в FakeBreak?"],
+    'share.warn': ["הערכה בלבד, יכולה לטעות. לא להאשים אף אחד לפיה.", "An estimate only, it can be wrong. Don't accuse anyone.", "تقدير فقط وقد يخطئ. لا تتهموا أحدًا بناءً عليه.", "Только оценка, возможна ошибка. Никого не обвиняйте."],
+    'about.licenses': ["רישיונות וקרדיטים של כל המנועים", "Licences and credits for all the engines", "تراخيص جميع المحركات وحقوقها", "Лицензии и авторы всех движков"],
     'toast.errFile': ['משהו השתבש בבדיקה. נסה שוב או נסה קובץ אחר.', 'Something went wrong. Try again or try another file.', 'حدث خطأ ما. حاول مرة أخرى أو جرّب ملفًا آخر.', 'Что-то пошло не так. Попробуйте ещё раз или другой файл.'],
     'toast.errText': ['משהו השתבש בבדיקה. נסה שוב.', 'Something went wrong. Try again.', 'حدث خطأ ما. حاول مرة أخرى.', 'Что-то пошло не так. Попробуйте ещё раз.'],
 
@@ -1136,7 +1141,7 @@
   // ---------- Terms of use: nothing works before they are accepted ----------
   // Change TERMS_VERSION when the terms change in a way people must agree to again.
 
-  const TERMS_VERSION = '2026-12-31';
+  const TERMS_VERSION = '2026-12-31b';
   let termsAccepted = false, afterTerms = null;
   try { termsAccepted = localStorage.getItem('fakebreak-terms') === TERMS_VERSION; } catch (e) { /* storage blocked */ }
 
@@ -1482,8 +1487,9 @@
       if (fileRes) {
         const name = decodeURIComponent(fileRes.headers.get('X-File-Name') || 'shared');
         const blob = await fileRes.blob();
-        const file = new File([blob], name, { type: blob.type || fileRes.headers.get('Content-Type') || '' });
-        return withTerms(() => analyzeFile(file));
+        const file = new File([blob], name, { type: fileRes.headers.get('X-File-Type') || '' });
+        // Ask first: any website can send a file here, not only the person's own Share menu.
+        return withTerms(() => { if (confirm(t('share.confirm', { name: name.slice(0, 60) }))) analyzeFile(file); else goHome(); });
       }
     } catch (e) {
       console.error(e);
@@ -1495,23 +1501,25 @@
 
   // The WebGPU build also contains the regular (wasm) engine, so it's the only copy we load.
   const ORT_URL = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.webgpu.bundle.min.mjs';
+  const ORT_HASH = 'sha256-htGanp6ey1GquhpPMzeMFzi2sMLVgvi6JZyqgAQ0840=';
+  // Code from another site must be exactly the file we tested: the browser refuses it if the fingerprint differs.
+  const checkCode = async (url, hash) => { await (await fetch(url, { integrity: hash })).arrayBuffer(); };
   // Perception Encoder classifier (Deckard618/imdet pe_small). Output 0 = fake, 1 = real. Input: shorter
   // side 256, center crop, RGB in [0, 1]. Small and fast, so it draws the heatmap of where to look; the
   // verdicts come from the GPTTrace engines (the SwinV2 and Community Forensics engines we used before
   // called 44% of WhatsApp copies of new AI photos real, so they were removed in Dec 2026).
   const PE_MODEL_URL = 'https://huggingface.co/Deckard618/imdet/resolve/main/pe_small/model.onnx';
 
-  // Text found inside files made by AI tools (IPTC/C2PA "digital source type", generator names, SD parameters).
-  const AI_MARKERS = [
-    ['compositeWithTrainedAlgorithmicMedia', 'Content Credentials'], ['trainedAlgorithmicMedia', 'Content Credentials'],
-    ['Made with Google AI', 'Google'], ['SynthID', 'Google'],
-    ['OpenAI', 'OpenAI'], ['DALL-E', 'OpenAI'], ['DALL·E', 'OpenAI'], ['ChatGPT', 'OpenAI'],
-    ['Midjourney', 'Midjourney'], ['Adobe Firefly', 'Adobe Firefly'], ['Stable Diffusion', 'Stable Diffusion'],
-    ['ComfyUI', 'Stable Diffusion'], ['Negative prompt:', 'Stable Diffusion'], ['NovelAI', 'NovelAI'],
-    ['Leonardo.Ai', 'Leonardo'], ['Ideogram', 'Ideogram'], ['Microsoft Designer', 'Microsoft'], ['Bing Image Creator', 'Microsoft'],
-    ['ElevenLabs', 'ElevenLabs']
+  // Text found inside files made by AI tools. 'made': a label saying the whole thing is AI (IPTC/C2PA "digital source
+  // type", SD parameters). 'edited': AI was used on part of it. 'name': only a tool's name, which can also be in the
+  // caption of a real photo, so it can turn "real" into "not sure" but never decides "fake".
+  const AI_LABELS = [
+    ['made', 'trainedAlgorithmicMedia', 'Content Credentials'], ['made', 'Made with Google AI', 'Google'],
+    ['made', 'Negative prompt:', 'Stable Diffusion'], ['edited', 'compositeWithTrainedAlgorithmicMedia', 'Content Credentials'],
+    ...['SynthID', 'OpenAI', 'DALL-E', 'DALL·E', 'ChatGPT', 'Midjourney', 'Adobe Firefly', 'Stable Diffusion', 'ComfyUI', 'NovelAI',
+      'Leonardo.Ai', 'Ideogram', 'Microsoft Designer', 'Bing Image Creator', 'ElevenLabs'].map(name => ['name', name, name])
   ];
-  // Voice engine: pellav2 (MIT, 95.8% on the Podonos benchmark), converted to ONNX and split into
+  // Voice engine: pellav2 (Pella Community License: free under $5M revenue a year; 95.8% on the Podonos benchmark), converted to ONNX and split into
   // 20 MB parts next to the app. The published checkpoint had 6 damaged tensors; we replaced them with
   // w2v-bert-2.0 base weights (fine-tuning moves weights ~1.5%) and it scored 20/20 on our voice test set.
   // For phones it's 4-bit (MatMulNBits, 369 MB instead of 813 MB int8; still 20/20). That's ~8.5 s per
@@ -1556,11 +1564,34 @@
     }
   }
 
+  // The exact version of each engine we tested, and its SHA-256: a replaced or damaged file is refused. The address
+  // without the version stays the name in the phone's storage, so nobody has to download an engine again.
+  const modelPin = url => ({
+    [PE_MODEL_URL]: ['17e493fd263f9195999d01dde1eee78ea8956638', '7c65b8ec821821c298e995db8e2efffe31b4b2293fc72f7be2c7af2432ce9d91'],
+    [GT_IMG_URL]: ['a77e13dfb7486a11303844cc570337dc0771e8fa', '852c3f2ef01676399e785d0113418c2aa8ba596586399b08b8db6532e5dfdf88'],
+    [GT_VID_URL]: ['871aa986c6df888d35b6e7747d3d6b5eeac65226', 'ef347d40d026370900653ab707e1dd66087af5686593eecb0b19a6b1c5d90819']
+  })[url] || [];
+
   async function fetchModel(url) {
     const cache = await openModelCache();
+    const [version, sha] = modelPin(url);
+    const isRight = async data => {
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+      return [...digest].map(b => b.toString(16).padStart(2, '0')).join('') === sha;
+    };
     const hit = await cachedBytes(cache, url);
-    if (hit) return hit;
-    const res = await fetch(url);
+    if (hit) {
+      // Copies saved before the fingerprint check existed are checked once.
+      const mark = 'fb-checked-' + String(sha).slice(0, 16);
+      let known = !sha;
+      try { known = known || !!localStorage.getItem(mark); } catch (e) { /* storage blocked */ }
+      if (known || await isRight(hit)) {
+        try { if (!known) localStorage.setItem(mark, '1'); } catch (e) { /* storage blocked */ }
+        return hit;
+      }
+      await cache.delete(url);
+    }
+    const res = await fetch(version ? url.replace('/main/', '/' + version + '/') : url);
     if (!res.ok) throw new Error('model download failed');
     const total = +res.headers.get('content-length') || 0;
     const reader = res.body.getReader();
@@ -1574,12 +1605,16 @@
       if (total) downloadProgress(loaded, total);
     }
     const blob = new Blob(chunks);
+    chunks.length = 0; // a phone can't hold this copy too
+    const bytes = await blob.arrayBuffer();
+    if (sha && !await isRight(bytes)) throw new Error('model file is not the one we tested');
     if (cache) try { await cache.put(url, new Response(blob)); } catch (e) { /* storage full: just skip caching */ }
-    return blob.arrayBuffer();
+    return bytes;
   }
 
   async function getOrt() {
     if (!ort) {
+      await checkCode(ORT_URL, ORT_HASH);
       ort = await import(ORT_URL);
       ort.env.wasm.numThreads = 1; // several cores are used only inside engine-worker.js
     }
@@ -1618,7 +1653,7 @@
     });
     let info;
     try {
-      info = await ask({ init: { bytes, single, gpu: gpu && ORT_URL } }, [bytes]);
+      info = await ask({ init: { bytes, single, gpu: gpu && ORT_URL, gpuHash: ORT_HASH } }, [bytes]);
     } catch (e) {
       worker.terminate();
       throw e;
@@ -1685,8 +1720,9 @@
   const markVideo = on => { try { if (on) localStorage.setItem(VIDEO_MARK, '1'); else localStorage.removeItem(VIDEO_MARK); } catch (e) { /* private mode */ } };
   let lightVideo = false;
   try {
-    if (localStorage.getItem(VIDEO_MARK)) localStorage.setItem(LIGHT_VIDEO, '1');
-    lightVideo = !!localStorage.getItem(LIGHT_VIDEO);
+    // Only for a day: the light check skips the voice, so one bad video must not weaken every later check.
+    if (localStorage.getItem(VIDEO_MARK)) localStorage.setItem(LIGHT_VIDEO, Date.now());
+    lightVideo = Date.now() - (+localStorage.getItem(LIGHT_VIDEO) || 0) < 24 * 3600 * 1000;
   } catch (e) { /* private mode */ }
   markVideo(false);
   addEventListener('pagehide', () => markVideo(false));
@@ -1779,9 +1815,11 @@
   // WAV files are read directly at their own rate; other formats (recordings, voice notes, video sound)
   // are decoded by the browser at the device's rate (some phones, e.g. iPhones, refuse a 16 kHz context).
   async function decodeVoice(file) {
+    if (file.size > (IS_PHONE ? 200 : 600) * 1024 * 1024) throw new Error('file too big for the voice check');
     const buf = await file.arrayBuffer();
     const wav = pellaParseWav(buf);
-    if (wav) return pellaResample(wav.mono, wav.rate, PELLA_SR);
+    // Odd sample rates (a crafted file) would need gigabytes of filter tables; the browser handles those.
+    if (wav && [8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 88200, 96000].includes(wav.rate)) return pellaResample(wav.mono, wav.rate, PELLA_SR);
     const Ctx = window.AudioContext || window.webkitAudioContext;
     const ctx = new Ctx();
     let audio;
@@ -1944,12 +1982,13 @@
         const u16 = p => v.getUint16(p, le), u32 = p => v.getUint32(p, le);
         const ifd = tiff + u32(tiff + 4);
         const found = {};
-        for (let i = 0; i < u16(ifd); i++) {
+        const entries = Math.min(200, u16(ifd)); // a crafted file can claim 65,535 huge entries and freeze the phone
+        for (let i = 0; i < entries; i++) {
           const e = ifd + 2 + i * 12;
           const tag = u16(e);
           if (tag !== 0x010F && tag !== 0x0110) continue; // Make, Model
-          const count = u32(e + 4);
-          const at = count > 4 ? tiff + u32(e + 8) : e + 8;
+          const size = u32(e + 4), count = Math.min(100, size);
+          const at = size > 4 ? tiff + u32(e + 8) : e + 8;
           let s = '';
           for (let k = 0; k < count - 1 && at + k < v.byteLength; k++) s += String.fromCharCode(v.getUint8(at + k));
           found[tag] = s.trim();
@@ -1962,19 +2001,26 @@
     return null;
   }
 
-  // Content Credentials saying the photo was captured by a camera (newer Pixel/Samsung phones add these).
-  function hasCaptureCredential(buf) {
-    const text = new TextDecoder('latin1').decode(new Uint8Array(buf).subarray(0, 2 * 1024 * 1024));
-    return text.includes('digitalCapture');
+  // The start and end of a file, where labels and camera details are. Reading a whole long video used up a phone's memory.
+  async function fileEnds(file) {
+    const head = await file.slice(0, 2 * 1024 * 1024).arrayBuffer();
+    const latin1 = new TextDecoder('latin1');
+    return { head, text: latin1.decode(head) + latin1.decode(await file.slice(Math.max(0, file.size - 256 * 1024)).arrayBuffer()) };
   }
 
-  // Name of the AI tool if the file carries an AI label in its metadata, else null.
-  function findAiMarker(buf) {
-    const bytes = new Uint8Array(buf);
-    const latin1 = new TextDecoder('latin1');
-    const text = latin1.decode(bytes.subarray(0, 2 * 1024 * 1024)) + latin1.decode(bytes.subarray(Math.max(0, bytes.length - 256 * 1024)));
-    const hit = AI_MARKERS.find(([marker]) => text.includes(marker));
-    return hit ? hit[1] : null;
+  // The AI label a file carries: { kind, src }, or null.
+  function findAiLabel(text) {
+    const hit = AI_LABELS.find(([, marker]) => text.includes(marker));
+    return hit ? { kind: hit[0], src: hit[2] } : null;
+  }
+
+  // Combine a result with the file's label. A label can only make the answer more careful.
+  function withLabel(label, r) {
+    if (!label) return r;
+    if (label.kind === 'made') return { ...r, verdict: 'fake', pct: 98, simpleLine: t('line.label'), proSub: t('sub.label', { src: label.src }) };
+    const note = t(label.kind === 'edited' ? 'sub.labelEdited' : 'sub.labelName', { src: label.src });
+    if (r.verdict !== 'real') return { ...r, proSub: r.proSub ? r.proSub + ' ' + note : note };
+    return { ...r, verdict: 'maybe', pct: 50, simpleLine: note, proSub: note };
   }
 
   // Draw a region of an image ([sx, sy, sw, sh], default: all of it) into an N×N canvas and return
@@ -2032,13 +2078,14 @@
       data = await new Promise((resolve, reject) => {
         const timer = setTimeout(() => reject(new Error('timeout')), 60000);
         const done = f => { clearTimeout(timer); worker.removeEventListener('message', onMessage); worker.removeEventListener('error', onError); f(); };
-        const onMessage = ({ data: m }) => { if (m.id === id) done(() => (m.ok ? resolve(m.data) : reject(new Error(m.error)))); };
+        const onMessage = ({ data: m }) => { if (m.id === id) done(() => (m.ok ? resolve(m.data) : reject(Object.assign(new Error(m.error), { stage: m.tooBig ? 'open' : undefined })))); };
         const onError = e => done(() => reject(new Error(e.message || 'failed to load')));
         worker.addEventListener('message', onMessage);
         worker.addEventListener('error', onError);
         worker.postMessage({ id, source, isJpeg });
       });
     } catch (e) {
+      if (e.stage) throw e; // too big: the page would crash on it too
       console.warn('photo not prepared in the background, using the page:', e);
       if (pixelWorker) { pixelWorker.terminate(); pixelWorker = null; }
       data = await Pixels.prepare(source, isJpeg);
@@ -2124,6 +2171,10 @@
   async function getMpTasks() {
     if (!mpTasks) {
       mpTasks = (async () => {
+        await Promise.all([
+          checkCode(MP_URL + '/vision_bundle.mjs', 'sha256-538oH5YZFQ2TcCPDVbrhcOkSDjueQ/HiOip77gcZdmk='),
+          checkCode(MP_URL + '/wasm/vision_wasm_internal.js', 'sha256-lEDPDMDOohgA4xWB7DKu7cxfv530UJeWu8fT+Z5Sq5w=')
+        ]);
         const vision = await import(MP_URL + '/vision_bundle.mjs');
         const files = await vision.FilesetResolver.forVisionTasks(MP_URL + '/wasm');
         const opts = path => ({ baseOptions: { modelAssetPath: path, delegate: 'CPU' }, runningMode: 'IMAGE' });
@@ -2331,13 +2382,9 @@
       await makeRoomFor(kind);
       if (kind === 'video') markVideo(true);
       // 1. AI label inside the file: when present, it's the most reliable signal there is.
-      const buf = await file.arrayBuffer();
-      const label = findAiMarker(buf);
-      const labelled = label ? {
-        verdict: 'fake',
-        simpleLine: t('line.label'),
-        proSub: t('sub.label', { src: label })
-      } : {};
+      const { head, text } = await fileEnds(file);
+      const label = findAiLabel(text);
+      const made = label && label.kind === 'made';
 
       // Voice: pellav2 runs on the device. If the engine can't load (e.g. not enough memory on an older
       // phone), fall back to the AI label check and say honestly that we couldn't check the voice.
@@ -2355,7 +2402,7 @@
           // view) so a user can tell us what happened on their phone.
           const why = t('voice.fail.' + failure);
           const code = t('voice.code', { code: failure.toUpperCase() });
-          showResult(callAdvice(buildResult('voice', file.name, label ? 98 : null, label ? { verdict: 'fake', ...labelled } : {
+          showResult(callAdvice(buildResult('voice', file.name, made ? 98 : null, made ? withLabel(label, {}) : {
             verdict: 'maybe', simpleTitle: t('voice.st'), simpleLine: why + ' ' + code, proTitle: t('voice.pt'),
             proSub: why + ' ' + code + ' — ' + detail
           })));
@@ -2366,15 +2413,15 @@
         const verdict = v.noVad && anyFake ? 'maybe' : mean >= 0.5 ? 'fake' : anyFake ? 'maybe' : 'real';
         const pct = Math.min(98, Math.max(2, Math.round(mean * 100)));
         const flagged = v.windows.filter(w => w.p >= 0.5);
-        showResult(callAdvice(buildResult('voice', file.name, label ? 98 : pct, {
-          verdict,
+        const r = withLabel(label, {
+          verdict, pct,
           proSub: t(v.noVad ? 'sub.voiceNoVad' : 'sub.voice'),
           total: Math.max(v.duration, 4),
           segments: flagged.map(w => [w.start, Math.min(v.duration, w.start + 4)]),
           marks: flagged.map(w => [w.start, t('mark.window', { p: Math.round(w.p * 100) })]),
-          bars: v.windows.map(w => [t('bar.window', { t: fmtTime(w.start) }), Math.round(w.p * 100)]),
-          ...labelled
-        })));
+          bars: v.windows.map(w => [t('bar.window', { t: fmtTime(w.start) }), Math.round(w.p * 100)])
+        });
+        showResult(callAdvice(buildResult('voice', file.name, r.pct, r)));
         return;
       }
 
@@ -2389,31 +2436,23 @@
         } catch (e) {
           console.error(e);
           const why = t(e.stage === 'open' ? 'img.open.l' : 'img.fail.l');
-          showResult(callAdvice(buildResult('image', file.name, label ? 98 : null, label ? { verdict: 'fake', ...labelled } : {
+          showResult(callAdvice(buildResult('image', file.name, made ? 98 : null, made ? withLabel(label, {}) : {
             verdict: 'maybe', simpleTitle: t('img.fail.t'), simpleLine: why, proTitle: t('img.fail.t'), proSub: why
           })));
           return;
         }
-        let c = gtVerdict(z);
+        const c = gtVerdict(z);
         let proSub = c.verdict === 'maybe' ? t('sub.gtMaybe') : null;
         const bars = [[t('bar.engine1'), c.pct]];
 
-        // 2. Proof of a real camera: camera credentials settle it; plain EXIF camera details move the verdict one step toward "real".
-        const camera = label ? null : cameraModel(buf);
-        const captured = !label && hasCaptureCredential(buf);
-        if (captured) {
-          c = { pct: Math.min(c.pct, 10), verdict: 'real' };
-          proSub = t('sub.capture');
-        } else if (camera) {
-          c = c.verdict === 'fake' ? { pct: 50, verdict: 'maybe' } : { pct: Math.min(c.pct, 15), verdict: 'real' };
-          proSub = t('sub.camera', { cam: camera });
-          bars.unshift([t('bar.camera'), 100]);
-        }
+        // 2. Camera details are shown but never change the answer: anyone can write them into a file.
+        let camera = null;
+        try { camera = made ? null : cameraModel(head); } catch (e) { /* damaged camera details */ }
+        if (camera) proSub = [proSub || t('sub.live'), t('sub.camera', { cam: camera })].join(' ');
         if (label) bars.unshift([t('bar.label'), 100]);
         if (current && current.preview) URL.revokeObjectURL(current.preview);
-        showResult(callAdvice(buildResult('image', file.name, label ? 98 : c.pct, {
-          verdict: c.verdict, bars, preview: url, ...(proSub ? { proSub } : {}), ...labelled
-        })));
+        const r = withLabel(label, { ...c, bars, preview: url, ...(proSub ? { proSub } : {}) });
+        showResult(callAdvice(buildResult('image', file.name, r.pct, r)));
         addSigns(current, url);
         return;
       }
@@ -2421,8 +2460,9 @@
       const photoEngineOnly = IS_PHONE || lightVideo;
       const { duration, frames } = await gtVideoFrames(file, photoEngineOnly);
       // The video engine scores each frame; the clip is judged by the median. On phones, or if it can't load, the
-      // photo engine scores the frames instead. On the Dec 2026 test videos (60 AI, 60 real, half of them WhatsApp
-      // copies) a median above 0.5 over 8 frames caught 58 AI videos and no real one, so only then it says "fake".
+      // photo engine scores the frames instead: "fake" above 0.5, "real" at -1.5 or below. On the Dec 2026 test videos
+      // (video_early_stop.py) that called 56 of 60 AI videos fake and none real, and 17 of 60 real videos real and none
+      // fake. Stopping after 3 frames when all are above 0.6 or below -1.7 gave the same 120 answers.
       let logits = [], fallback = false, shown = frames.slice(-8);
       try {
         if (photoEngineOnly) throw new Error('phone: the video engine needs too much memory');
@@ -2437,19 +2477,21 @@
         console.info('video engine not used, checking with the photo engine:', e.message || e);
         fallback = true;
         logits = [];
-        // The 8 frames spread at 4 per second, or 3 of them without a graphics card (each takes long).
-        const eight = frames.slice(-8);
-        const picks = await gpuReady() ? eight : [eight[0], eight[3], eight[7]];
-        shown = picks;
-        for (let i = 0; i < picks.length; i++) {
-          setProgress(t('scan.frame', { i: i + 1, n: picks.length }));
-          logits.push(await gtScore(picks[i].canvas));
+        const eight = frames.slice(-8), scores = [], gpu = await gpuReady();
+        for (const i of [0, 3, 7, 1, 2, 4, 5, 6]) {
+          setProgress(t('scan.frame', { i: logits.length + 1, n: gpu ? 8 : 3 }));
+          scores[i] = await gtScore(eight[i].canvas);
+          logits.push(scores[i]);
+          // Without a graphics card each frame takes long, so 3 is all.
+          if (logits.length === 3 && (!gpu || Math.min(...logits) > 0.6 || Math.max(...logits) <= -1.7)) break;
         }
+        shown = eight.filter((_, i) => i in scores);
+        logits = scores.filter(() => true); // back in time order
       }
       const zv = median(logits);
       let verdict, pct;
       if (fallback) {
-        verdict = zv <= -1.5 ? 'real' : zv > 0.5 && logits.length === 8 ? 'fake' : 'maybe';
+        verdict = zv <= -1.5 ? 'real' : zv > 0.5 && (logits.length === 8 || Math.min(...logits) > 0.6) ? 'fake' : 'maybe';
         pct = verdict === 'real' ? Math.max(2, Math.round(30 + (zv + 1.5) * 10)) : verdict === 'fake' ? Math.min(95, Math.round(72 + (zv - 0.5) * 20)) : 50;
       } else {
         verdict = zv > GT_VID_FAKE ? 'fake' : zv > GT_VID_REAL ? 'maybe' : 'real';
@@ -2490,10 +2532,10 @@
 
       // The voice in the video: many deepfakes pair a real-looking picture with a cloned voice.
       // No audio track or no speech → we simply skip this part.
-      let voice = null;
+      let voice = null, voiceSkipped = lightVideo;
       if (!lightVideo) {
         await makeRoomFor('voice');
-        try { voice = await scoreVoice(file); } catch (e) { console.info('video voice skipped:', e.stage || e); }
+        try { voice = await scoreVoice(file); } catch (e) { voiceSkipped = e.stage !== 'nospeech'; console.info('video voice skipped:', e.stage || e); }
       }
       markVideo(false);
       if (voice) {
@@ -2506,7 +2548,7 @@
         // pellav2 separates sharply (0.1% real vs 99.9% fake in our tests), so a confident fake voice
         // (90%+) makes the whole video fake: a cloned voice on real footage is still a deepfake.
         if (vMean >= 0.5 && !voice.noVad) {
-          const pictureFake = verdict !== 'real';
+          const pictureFake = verdict === 'fake'; // "not sure" isn't fake: most real videos get it on phones
           verdict = pictureFake || vMean >= 0.9 ? 'fake' : 'maybe';
           pct = verdict === 'fake' ? Math.max(pct, 70, Math.round(vMean * 100)) : Math.max(pct, 50);
           proSub = t(pictureFake ? 'sub.videoBoth' : verdict === 'fake' ? 'sub.videoVoiceFake' : 'sub.videoVoice');
@@ -2514,11 +2556,13 @@
       }
       marks.sort((a, b) => a[0] - b[0]);
 
-      showResult(callAdvice(buildResult('video', file.name, label ? 98 : Math.min(98, pct), {
-        verdict, proSub, total: duration, segments, marks, bars,
+      if (voiceSkipped) proSub += ' ' + t('sub.videoNoVoice');
+      const r = withLabel(label, {
+        verdict, pct: Math.min(98, pct), proSub, total: duration, segments, marks, bars,
         ...(verdict === 'maybe' ? { simpleLine: t('line.videoNew') } : {}),
-        ...labelled
-      })));
+        ...(verdict === 'real' && voiceSkipped ? { simpleLine: t('line.video.real') + ' ' + t('sub.videoNoVoice') } : {})
+      });
+      showResult(callAdvice(buildResult('video', file.name, r.pct, r)));
     } catch (e) {
       markVideo(false);
       console.error(e);
@@ -2764,7 +2808,7 @@
     tlCard.style.display = d.total ? '' : 'none';
     if (d.total) {
       document.getElementById('rp-timeline').innerHTML = d.segments
-        .map(([a, b]) => `<div class="seg" style="left:${a / d.total * 100}%;width:${(b - a) / d.total * 100}%"></div>`).join('');
+        .map(ab => ab.map(Number)).map(([a, b]) => `<div class="seg" style="left:${a / d.total * 100}%;width:${(b - a) / d.total * 100}%"></div>`).join('');
       document.getElementById('rp-duration').textContent = fmtTime(d.total);
       const marks = document.getElementById('rp-marks');
       marks.innerHTML = '';
@@ -2780,7 +2824,8 @@
 
     document.getElementById('rp-bars').parentElement.style.display = d.bars.length ? '' : 'none';
     document.getElementById('rp-bars-title').textContent =t(d.kind === 'video' && d.live ? 'rp.frames' : 'rp.details');
-    document.getElementById('rp-bars').innerHTML = d.bars.map(([name, p]) => {
+    document.getElementById('rp-bars').innerHTML = d.bars.map(([label, score]) => {
+      const p = Number(score) || 0, name = String(label).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
       const c = p >= 70 ? COLORS.fake : p >= 40 ? COLORS.maybe : COLORS.real;
       return `<div class="bar-row"><div class="bar-head"><span>${name}</span><span class="p">${p}%</span></div>` +
              `<div class="bar"><i style="width:${p}%;background:${c}"></i></div></div>`;
@@ -2829,7 +2874,7 @@
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
       copied = true;
     } catch (e) { /* clipboard not allowed: the user uploads on the site instead */ }
-    window.open(WEB_SEARCH[engine], '_blank');
+    window.open(WEB_SEARCH[engine], '_blank', 'noopener');
     toast(t(copied ? 'web.copied' : 'web.upload'));
   }
 
@@ -2882,19 +2927,13 @@
     }
     ctx.stroke();
 
-    // Title, percentage, explanation (wrapped)
+    // Title, explanation (wrapped)
     ctx.textAlign = 'center';
     ctx.direction = RTL.includes(lang) ? 'rtl' : 'ltr';
     ctx.fillStyle = color;
     ctx.font = font(76, 700);
     ctx.fillText(d.simpleTitle, S / 2, 640);
     let y = 720;
-    if (d.pct != null && !d.unsure) {
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = font(48);
-      ctx.fillText(`AI ${d.pct}%`, S / 2, y);
-      y += 80;
-    }
     ctx.fillStyle = '#EEEDFE';
     ctx.font = font(38, 400);
     const words = d.simpleLine.split(' ');
@@ -2914,6 +2953,7 @@
     // Footer
     ctx.fillStyle = '#AFA9EC';
     ctx.font = font(32, 400);
+    ctx.fillText(t('share.warn'), S / 2, S - 135);
     ctx.fillText(t('share.footer'), S / 2, S - 90);
     ctx.direction = 'ltr';
     ctx.fillText(APP_URL.replace('https://', '').replace(/\/$/, ''), S / 2, S - 45);
@@ -2924,7 +2964,7 @@
   async function share() {
     const d = current;
     if (!d) return;
-    const text = t('share.text', { verdict: d.simpleTitle + (d.pct != null && !d.unsure ? ` (AI ${d.pct}%)` : '') }) + ' ' + APP_URL;
+    const text = t('share.text', { verdict: d.simpleTitle }) + ' ' + APP_URL;
     try {
       const blob = await new Promise(res => shareImage(d).toBlob(res, 'image/png'));
       const file = new File([blob], 'fakebreak-result.png', { type: 'image/png' });
@@ -2935,7 +2975,7 @@
     } catch (e) {
       if (e.name === 'AbortError') return; // user closed the share sheet
     }
-    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
   }
 
   function toast(msg) {
