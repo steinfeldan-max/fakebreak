@@ -53,6 +53,8 @@ async function speechProbs({ bytes, audio }) {
 
 self.onmessage = async ({ data: m }) => {
   try {
+    // The runtime from another site must be exactly the file we tested.
+    if (!ort && m.init && m.init.gpu) await (await fetch(m.init.gpu, { integrity: m.init.gpuHash })).arrayBuffer();
     if (!ort) ort = await import(m.init && m.init.gpu || './ort/ort.wasm.min.mjs');
     if (m.vad) {
       ort.env.wasm.numThreads = 1; // tiny model: more cores only cost memory
