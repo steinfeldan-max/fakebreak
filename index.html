@@ -975,6 +975,7 @@
     'img.fail.t': ["לא הצלחנו לבדוק את התמונה", "We couldn't check the photo", "لم نتمكن من فحص الصورة", "Не удалось проверить фото"],
     'img.fail.l': ["מנוע הבדיקה לא הצליח לעלות בטלפון הזה (אולי אין מספיק זיכרון או שהחיבור נקטע). נסו לסגור אפליקציות אחרות, להתחבר ל-Wi-Fi ולנסות שוב, או לבדוק ממחשב.", "The checking engine couldn't start on this phone (maybe not enough memory, or the connection dropped). Try closing other apps, connecting to Wi-Fi and trying again, or check from a computer.", "تعذّر تشغيل محرك الفحص على هذا الهاتف (ربما لا توجد ذاكرة كافية أو انقطع الاتصال). جرّب إغلاق التطبيقات الأخرى والاتصال بشبكة Wi-Fi والمحاولة مجددًا، أو افحص من حاسوب.", "Движок проверки не запустился на этом телефоне (возможно, не хватает памяти или прервалась связь). Закройте другие приложения, подключитесь к Wi-Fi и попробуйте снова или проверьте с компьютера."],
     'scan.preparing': ['מכין את המנוע...', 'Preparing the engine...', 'جارٍ تجهيز المحرك...', 'Готовим движок...'],
+    'scan.cpu': ["בודק... עברו {s} שניות. בטלפון הזה זה יכול לקחת דקה או שתיים, אל תסגרו את המסך.", "Checking... {s} seconds so far. On this phone it can take a minute or two, keep the screen open.", "جارٍ الفحص... مرت {s} ثانية. على هذا الهاتف قد يستغرق دقيقة أو دقيقتين، لا تغلق الشاشة.", "Проверяем... прошло {s} с. На этом телефоне это может занять минуту-две, не закрывайте экран."],
     'scan.connecting': ['מתחבר למנוע הזיהוי...', 'Connecting to the detection engine...', 'جارٍ الاتصال بمحرك الكشف...', 'Подключаемся к движку...'],
     'scan.video': ['מכין את הסרטון...', 'Preparing the video...', 'جارٍ تجهيز الفيديو...', 'Готовим видео...'],
     'scan.frame': ['בודק פריים {i} מתוך {n}', 'Checking frame {i} of {n}', 'فحص الإطار {i} من {n}', 'Кадр {i} из {n}'],
@@ -1101,6 +1102,14 @@
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => { /* the app still works without it */ });
+    // sw.js adds the headers that let the engines use several processor cores, but only from the next load. So on
+    // the very first visit, reload once as soon as it takes over, if the person is still on an opening screen.
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      const screen = document.querySelector('.screen.active').id;
+      let done = false;
+      try { done = sessionStorage.getItem('fakebreak-reloaded') === '1'; sessionStorage.setItem('fakebreak-reloaded', '1'); } catch (e) { done = true; }
+      if (!done && !window.crossOriginIsolated && ['lang', 'intro', 'welcome'].includes(screen)) location.reload();
+    });
   }
 
   // ---------- Intro guide: 5 animated scenes, like stories ----------
@@ -1296,7 +1305,7 @@
     if (!d.live || d.saved) return;
     d.saved = Date.now();
     countCheck(d.kind);
-    const { preview, heat, signs, ...rest } = d; // the photo itself stays out of storage
+    const { preview, signs, ...rest } = d; // the photo itself stays out of storage
     const list = [{ ...rest, when: d.saved }, ...loadHistory()].slice(0, HISTORY_MAX);
     try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch (e) { /* storage full or blocked */ }
   }
@@ -1446,19 +1455,83 @@
     return blob.arrayBuffer();
   }
 
-  // gpu: run on the graphics card when the browser supports it (WebGPU), else on the processor.
-  // Only for the full-precision engines: tested to give the same numbers, 9x (PE) and 40x (CF) faster.
-  // The compressed main engine gains nothing on the GPU, so it stays on the processor.
-  async function loadSession(url, gpu) {
-    if (!ort) ort = await import(ORT_URL);
+  async function getOrt() {
+    if (!ort) {
+      ort = await import(ORT_URL);
+      ort.env.wasm.numThreads = 1; // several cores are used only inside engine-worker.js
+    }
+    return ort;
+  }
+
+  // Is there a graphics card the browser can really use? Many phones (and in-app browsers) have none.
+  let gpuCheck = null;
+  let gpuBroken = false;
+  async function gpuReady() {
+    if (gpuBroken || !navigator.gpu) return false;
+    if (!gpuCheck) gpuCheck = navigator.gpu.requestAdapter().then(a => !!a && !a.isFallbackAdapter).catch(() => false);
+    return gpuCheck;
+  }
+
+  // An engine on the processor, in a background worker: same interface as an ONNX Runtime session.
+  // On the page itself it ran on one core and froze the screen: 47 s per photo on a strong laptop, minutes on a phone.
+  async function workerSession(bytes, single) {
+    const worker = new Worker('engine-worker.js', { type: 'module' });
+    const waiting = new Map();
+    let next = 0;
+    worker.onmessage = ({ data }) => {
+      const w = waiting.get(data.id);
+      waiting.delete(data.id);
+      if (data.ok) w.resolve(data); else w.reject(new Error(data.error));
+    };
+    worker.onerror = e => {
+      for (const w of waiting.values()) w.reject(new Error('worker: ' + (e.message || 'failed to load')));
+      waiting.clear();
+    };
+    const ask = (message, transfer = []) => new Promise((resolve, reject) => {
+      message.id = ++next;
+      waiting.set(message.id, { resolve, reject });
+      worker.postMessage(message, transfer);
+    });
+    let info;
+    try {
+      info = await ask({ init: { bytes, single } }, [bytes]);
+    } catch (e) {
+      worker.terminate();
+      throw e;
+    }
+    return {
+      onCpu: true, inputNames: info.inputNames, outputNames: info.outputNames,
+      async run(tensors) {
+        const feeds = {};
+        for (const [name, x] of Object.entries(tensors)) feeds[name] = { type: x.type, data: x.data, dims: x.dims };
+        const { data } = await ask({ run: { feeds } });
+        return { [info.outputNames[0]]: { data } };
+      }
+    };
+  }
+
+  // gpu: run on the graphics card when there is a usable one (9x to 40x faster), else on the processor.
+  // single: on the processor, load the photo engine so that it takes one view at a time.
+  async function loadSession(url, gpu, single) {
+    await getOrt();
+    const onGpu = gpu && await gpuReady();
     const bytes = await fetchModel(url);
     setProgress(t('scan.preparing'));
-    if (gpu && navigator.gpu) {
+    if (onGpu) {
       try {
         return await ort.InferenceSession.create(new Uint8Array(bytes), { executionProviders: ['webgpu'] });
-      } catch (e) { /* no usable GPU: fall back to the processor */ }
+      } catch (e) {
+        console.warn('GPU not usable, using the processor:', e);
+        gpuBroken = true;
+      }
     }
-    return ort.InferenceSession.create(bytes, { executionProviders: ['wasm'] });
+    try {
+      return await workerSession(bytes, single);
+    } catch (e) {
+      // Workers blocked or broken in this browser: the page itself, on one core. Slow, but it works.
+      console.warn('background worker not usable:', e);
+      return ort.InferenceSession.create(await fetchModel(url), { executionProviders: ['wasm'] });
+    }
   }
 
   async function getPeSession() {
@@ -1472,7 +1545,7 @@
     if (!voiceSession) {
       voiceSession = (async () => {
         try {
-          if (!ort) ort = await import(ORT_URL);
+          await getOrt();
         } catch (e) {
           throw stageError('download', e);
         }
@@ -1510,7 +1583,7 @@
         }
         setProgress(t('scan.preparing'));
         try {
-          return await ort.InferenceSession.create(bytes, { executionProviders: ['wasm'] });
+          return await workerSession(bytes.buffer);
         } catch (e) {
           throw stageError('memory', e);
         }
@@ -1555,7 +1628,7 @@
   async function getVadSession() {
     if (!vadSession) {
       vadSession = (async () => {
-        if (!ort) ort = await import(ORT_URL);
+        await getOrt();
         return ort.InferenceSession.create(await fetchModel(VAD_MODEL_URL), { executionProviders: ['wasm'] });
       })().catch(e => { vadSession = null; throw e; });
     }
@@ -1737,7 +1810,7 @@
   let gtSession = null;
 
   async function getGtSession() {
-    if (!gtSession) gtSession = loadSession(GT_IMG_URL, true).catch(e => { gtSession = null; throw e; });
+    if (!gtSession) gtSession = loadSession(GT_IMG_URL, true, true).catch(e => { gtSession = null; throw e; });
     return gtSession;
   }
 
@@ -1882,13 +1955,60 @@
 
   // Calibrated logit for one image (higher = more likely AI). `source` is a Blob (an uploaded file) or a
   // canvas (a video frame); `isJpeg` says the file is already a JPEG.
+  // On the processor each view takes long, so the whole-image view goes first and the centre view is added only
+  // when the first isn't clear. On our 200 WhatsApp photos that gave exactly the same answers as both views, and
+  // needed the second one for 24% of them.
+  const GT_CLEAR_REAL = -2, GT_CLEAR_FAKE = 0.5;
+
   async function gtScore(source, isJpeg = false) {
-    const session = await getGtSession();
     const pixels = source instanceof Blob ? await blobPixels(source) : canvasPixels(source);
     const img = await whatsappCopy(pixels, isJpeg);
-    const out = await session.run({ [session.inputNames[0]]: gtViews(img) });
-    const logits = out[session.outputNames[0]].data;
-    return (logits[0] + logits[1]) / 2 - GT_OFFSET;
+    let session = await getGtSession();
+    const views = gtViews(img);
+    const input = session.inputNames[0], output = session.outputNames[0];
+    if (!session.onCpu) {
+      const onGpu = await gpuReady();
+      try {
+        // Some phones report a graphics card that then hangs or returns nonsense.
+        const out = await Promise.race([
+          session.run({ [input]: views }),
+          new Promise((_, reject) => { if (onGpu) setTimeout(() => reject(new Error('GPU timeout')), 60000); })
+        ]);
+        const z = (out[output].data[0] + out[output].data[1]) / 2 - GT_OFFSET;
+        if (Number.isFinite(z)) return z;
+        throw new Error('GPU gave no number');
+      } catch (e) {
+        if (!onGpu) throw e;
+        console.warn('GPU check failed, using the processor:', e);
+        gpuBroken = true;
+        gtSession = null;
+        session = await getGtSession();
+        if (!session.onCpu) throw e;
+      }
+    }
+    const size = views.data.length / 2;
+    const view = async k => {
+      const data = views.data.slice(k * size, (k + 1) * size);
+      const out = await session.run({ [input]: new ort.Tensor('float32', data, [1, 3, GT_RES, GT_RES]) });
+      return out[output].data[0] - GT_OFFSET;
+    };
+    const stop = showElapsed();
+    try {
+      const whole = await view(1);
+      if (whole <= GT_CLEAR_REAL || whole >= GT_CLEAR_FAKE) return whole;
+      return (whole + await view(0)) / 2;
+    } finally {
+      stop();
+    }
+  }
+
+  // Seconds counter while the processor works, so a long check doesn't look stuck. Returns a function that stops it.
+  function showElapsed() {
+    const start = Date.now();
+    const tick = () => setProgress(t('scan.cpu', { s: Math.round((Date.now() - start) / 1000) }));
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
   }
 
   // Verdict and displayed percentage from a GPTTrace logit, kept consistent with verdictFor() (70+ fake, 30- real).
@@ -1946,6 +2066,21 @@
     }));
     const hands = (hand.detect(img).landmarks || []).map(lm => ({ box: landmarkBox(lm, 0.2) }));
     return { faces, hands };
+  }
+
+  // Find the signs after the answer is already on screen, then add them to it.
+  async function addSigns(d, url) {
+    let signs = { faces: [], hands: [] };
+    try { signs = await findSigns(url); } catch (e) { console.info('signs skipped:', e); }
+    // The most suspicious area comes from 12 more engine runs: only on phones fast enough for it.
+    if (d.verdict !== 'real' && await gpuReady()) {
+      try {
+        const top = (await heatScan(url)).reduce((a, b) => (b.p > a.p ? b : a));
+        if (top.p >= 0.5) signs.suspect = top.box;
+      } catch (e) { console.info('suspicious area skipped:', e); }
+    }
+    d.signs = signs;
+    if (current === d) { renderSigns('rs', d); renderSigns('rp', d); }
   }
 
   // Fill the "signs to check" card (prefix 'rs' simple / 'rp' detailed) for an image result.
@@ -2150,17 +2285,9 @@
           })));
           return;
         }
-        setProgress(t('scan.heat'));
-        const heat = await heatScan(url);
-        // Signs to check: faces, eyes, hands, plus the most suspicious area when the patch scan found one.
-        setProgress(t('scan.signs'));
-        let signs = null;
-        try { signs = await findSigns(url); } catch (e) { console.info('signs skipped:', e); signs = { faces: [], hands: [] }; }
-        const top = heat.reduce((a, b) => (b.p > a.p ? b : a));
-        signs.suspect = top.p >= 0.5 ? top.box : null;
         let c = gtVerdict(z);
         let proSub = c.verdict === 'maybe' ? t('sub.gtMaybe') : null;
-        const bars = [[t('bar.engine1'), c.pct], [t('bar.patch'), Math.round(Math.max(...heat.map(h => h.p)) * 100)]];
+        const bars = [[t('bar.engine1'), c.pct]];
 
         // 2. Proof of a real camera: camera credentials settle it; plain EXIF camera details move the verdict one step toward "real".
         const camera = label ? null : cameraModel(buf);
@@ -2176,8 +2303,9 @@
         if (label) bars.unshift([t('bar.label'), 100]);
         if (current && current.preview) URL.revokeObjectURL(current.preview);
         showResult(callAdvice(buildResult('image', file.name, label ? 98 : c.pct, {
-          verdict: c.verdict, bars, preview: url, heat, signs, ...(proSub ? { proSub } : {}), ...labelled
+          verdict: c.verdict, bars, preview: url, ...(proSub ? { proSub } : {}), ...labelled
         })));
+        addSigns(current, url);
         return;
       }
 
@@ -2185,8 +2313,9 @@
       // The video engine scores each frame; the clip is judged by the median. If it can't load on this
       // phone, the image engine scores the frames instead, and since it calls some real videos fake, it may
       // only say "real" (clearly real) or "not sure", never "fake".
-      let logits = [], fallback = false;
+      let logits = [], fallback = false, shown = frames.slice(8);
       try {
+        if (!await gpuReady()) throw new Error('no GPU: the video engine would take many minutes');
         const session = await getGtVidSession();
         for (let i = 0; i < frames.length; i++) {
           setProgress(t('scan.frame', { i: i + 1, n: frames.length }));
@@ -2197,7 +2326,9 @@
         console.error('video engine unavailable, using the image engine:', e);
         fallback = true;
         logits = [];
-        const picks = frames.slice(8);  // the 8 frames spread at 4 per second
+        // 3 of the 8 frames spread at 4 per second (all 8 when only the video engine failed and the GPU works).
+        const picks = await gpuReady() ? frames.slice(8) : [frames[8], frames[11], frames[15]];
+        shown = picks;
         for (let i = 0; i < picks.length; i++) {
           setProgress(t('scan.frame', { i: i + 1, n: picks.length }));
           logits.push(await gtScore(picks[i].canvas));
@@ -2235,7 +2366,6 @@
         }
       }
       const fakeTh = fallback ? 0 : GT_VID_FAKE;
-      const shown = frames.slice(8);
       const shownLogits = fallback ? logits : logits.slice(8);
       const framePct = z => Math.min(98, Math.max(2, Math.round(100 / (1 + Math.exp(-z)))));
       let proSub = fallback ? t('sub.videoFallback') : safety ? t('sub.videoSafety')
