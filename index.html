@@ -272,6 +272,11 @@
   .about-card.tip { background: var(--amber-soft); }
   .about-card.legal li { font-size: 14px; }
   .legal-draft { font-size: 13px !important; color: #8a6200 !important; margin-bottom: 6px; }
+  #consent { gap: 14px; }
+  #consent h1 { font-size: 26px; }
+  .consent-check { display: flex; gap: 12px; align-items: center; background: #fff; border: 2px solid var(--violet); border-radius: 16px; padding: 14px; font-size: 16px; line-height: 1.4; cursor: pointer; }
+  .consent-check input { width: 28px; height: 28px; flex: none; accent-color: var(--violet); }
+  #consent .btn-primary:disabled { opacity: .4; cursor: default; }
   .legal-date { font-size: 12px !important; color: #8b88a8 !important; margin-top: 8px; }
   .about-link { font-family: inherit; background: none; border: none; text-decoration: underline; font-size: 15px; cursor: pointer; align-self: center; padding: 4px; }
   #home-simple .about-link { color: var(--muted); }
@@ -506,6 +511,26 @@
     <p class="note">More languages coming soon</p>
   </section>
 
+  <!-- Screen 0a: the terms, which must be accepted before anything else -->
+  <section class="screen" id="consent">
+    <h1 data-t="consent.title"></h1>
+    <p class="hint" data-t="consent.sub"></p>
+    <div class="about-card legal"><h2 data-t="legal.termsH"></h2>
+      <ul>
+        <li data-t="legal.t1"></li>
+        <li data-t="legal.t2"></li>
+        <li data-t="legal.t3"></li>
+        <li data-t="legal.t4"></li>
+        <li data-t="legal.t5"></li>
+        <li data-t="legal.t6"></li>
+      </ul>
+      <p class="legal-date" data-t="legal.date"></p>
+    </div>
+    <button class="about-link" onclick="openAbout(); document.getElementById('privacy').scrollIntoView()" data-t="consent.full"></button>
+    <label class="consent-check"><input type="checkbox" id="consent-box" onchange="document.getElementById('consent-ok').disabled = !this.checked"><span data-t="consent.check"></span></label>
+    <button class="btn btn-primary" id="consent-ok" onclick="acceptTerms()" disabled data-t="consent.accept"></button>
+  </section>
+
   <!-- Screen 0b: intro guide (animated, story-style; tap to skip ahead) -->
   <section class="screen" id="intro" dir="ltr" lang="en" onclick="nextScene()">
     <div class="story-bar" id="story-bar"></div>
@@ -701,6 +726,8 @@
         <li data-t="legal.t2"></li>
         <li data-t="legal.t3"></li>
         <li data-t="legal.t4"></li>
+        <li data-t="legal.t5"></li>
+        <li data-t="legal.t6"></li>
       </ul>
       <p class="legal-date" data-t="legal.date"></p>
     </div>
@@ -990,6 +1017,13 @@
     'legal.t2': ['אל תקבל החלטות כספיות, משפטיות או רפואיות רק לפי התוצאה. כשיש ספק, בדוק מול אדם שאתה מכיר או מול הגורם הרשמי.', 'Don\'t make money, legal or medical decisions based on the result alone. When in doubt, check with someone you know or with the official source.', 'لا تتخذ قرارات مالية أو قانونية أو طبية بناءً على النتيجة وحدها. عند الشك، تحقق مع شخص تعرفه أو مع الجهة الرسمية.', 'Не принимайте финансовых, юридических или медицинских решений только по результату. Если сомневаетесь, проверьте у знакомого человека или в официальном источнике.'],
     'legal.t3': ['בדוק רק קבצים שמותר לך להשתמש בהם, ואל תשתמש בתוצאה כדי לפגוע באדם או להאשים אותו.', 'Only check files you\'re allowed to use, and don\'t use a result to hurt or accuse anyone.', 'افحص فقط الملفات المسموح لك باستخدامها، ولا تستخدم النتيجة لإيذاء أحد أو اتهامه.', 'Проверяйте только файлы, которые вам разрешено использовать, и не используйте результат, чтобы навредить кому-то или обвинить его.'],
     'legal.t4': ['האפליקציה ניתנת כמו שהיא, בחינם, בגרסת הדגמה. התנאים עשויים להשתנות לפני ההשקה הרשמית.', 'The app is provided as is, free, as a demo version. These terms may change before the official launch.', 'يُقدَّم التطبيق كما هو، مجانًا، كنسخة تجريبية. قد تتغير هذه الشروط قبل الإطلاق الرسمي.', 'Приложение предоставляется «как есть», бесплатно, в демо-версии. Условия могут измениться до официального запуска.'],
+    'legal.t5': ["השימוש באפליקציה ובתוצאות הוא באחריותך. עד כמה שהחוק מאפשר, FakeBreak ומי שיצרו אותה לא אחראים לנזק שנגרם מטעות של האפליקציה או מהסתמכות על תוצאה.", "You use the app and its results at your own responsibility. As far as the law allows, FakeBreak and its creators are not liable for harm caused by a mistake of the app or by relying on a result.", "استخدامك للتطبيق ولنتائجه على مسؤوليتك. بقدر ما يسمح به القانون، لا يتحمل FakeBreak ومن أنشأوه المسؤولية عن ضرر ناتج عن خطأ في التطبيق أو عن الاعتماد على نتيجة.", "Вы используете приложение и его результаты под свою ответственность. Насколько это допускает закон, FakeBreak и его создатели не отвечают за вред из-за ошибки приложения или из-за того, что кто-то положился на результат."],
+    'legal.t6': ["מתחת לגיל 18? צריך אישור של הורה כדי להשתמש באפליקציה.", "Under 18? You need a parent's permission to use the app.", "عمرك أقل من 18؟ تحتاج إلى موافقة أحد والديك لاستخدام التطبيق.", "Вам меньше 18? Для использования приложения нужно разрешение родителей."],
+    'consent.title': ["לפני שמתחילים", "Before you start", "قبل أن تبدأ", "Прежде чем начать"],
+    'consent.sub': ["כדי להשתמש ב-FakeBreak צריך לקרוא ולאשר את תנאי השימוש.", "To use FakeBreak you need to read and accept the terms of use.", "لاستخدام FakeBreak يجب قراءة شروط الاستخدام والموافقة عليها.", "Чтобы пользоваться FakeBreak, нужно прочитать и принять условия использования."],
+    'consent.full': ["לקריאת מדיניות הפרטיות המלאה", "Read the full privacy policy", "قراءة سياسة الخصوصية الكاملة", "Читать политику конфиденциальности"],
+    'consent.check': ["קראתי ואני מסכים/ה לתנאי השימוש ולמדיניות הפרטיות", "I have read and agree to the terms of use and the privacy policy", "قرأت شروط الاستخدام وسياسة الخصوصية وأوافق عليها", "Я прочитал(а) и принимаю условия использования и политику конфиденциальности"],
+    'consent.accept': ["אישור והמשך", "Accept and continue", "موافقة ومتابعة", "Принять и продолжить"],
     'legal.date': ["עודכן: דצמבר 2026", "Updated: December 2026", "آخر تحديث: ديسمبر 2026", "Обновлено: декабрь 2026"],
     'about.tipH':['💡 הכלל הכי חשוב', '💡 The most important rule', '💡 القاعدة الأهم', '💡 Главное правило'],
     'about.tip': ['אם מבקשים ממך כסף או קוד, גם אם הקול נשמע אמיתי, נתק והתקשר בעצמך למספר שאתה מכיר.', 'If someone asks you for money or a code, even if the voice sounds real, hang up and call back on a number you know.', 'إذا طلب منك أحد مالًا أو رمزًا، حتى لو بدا الصوت حقيقيًا، أغلق الخط واتصل بنفسك على رقم تعرفه.', 'Если у вас просят деньги или код, даже если голос звучит по-настоящему, положите трубку и перезвоните на известный вам номер.'],
@@ -1096,8 +1130,31 @@
     if (quiet) return;
     let seen = false;
     try { seen = localStorage.getItem('fakebreak-intro-seen') === '1'; } catch (e) { /* storage blocked */ }
-    if (seen) go('welcome');
-    else playIntro();
+    withTerms(() => { if (seen) go('welcome'); else playIntro(); });
+  }
+
+  // ---------- Terms of use: nothing works before they are accepted ----------
+  // Change TERMS_VERSION when the terms change in a way people must agree to again.
+
+  const TERMS_VERSION = '2026-12-31';
+  let termsAccepted = false, afterTerms = null;
+  try { termsAccepted = localStorage.getItem('fakebreak-terms') === TERMS_VERSION; } catch (e) { /* storage blocked */ }
+
+  function withTerms(next) {
+    if (termsAccepted) return next();
+    afterTerms = next;
+    document.getElementById('consent-box').checked = false;
+    document.getElementById('consent-ok').disabled = true;
+    go('consent');
+  }
+
+  function acceptTerms() {
+    if (!document.getElementById('consent-box').checked) return;
+    termsAccepted = true;
+    try { localStorage.setItem('fakebreak-terms', TERMS_VERSION); } catch (e) { /* storage blocked: asked again next time */ }
+    const next = afterTerms;
+    afterTerms = null;
+    if (next) next();
   }
 
   // ---------- Opened inside another app (the link in a TikTok bio opens in TikTok's own browser) ----------
@@ -1170,7 +1227,7 @@
       const screen = document.querySelector('.screen.active').id;
       let done = false;
       try { done = sessionStorage.getItem('fakebreak-reloaded') === '1'; sessionStorage.setItem('fakebreak-reloaded', '1'); } catch (e) { done = true; }
-      if (!done && !window.crossOriginIsolated && ['lang', 'intro', 'welcome'].includes(screen)) location.reload();
+      if (!done && !window.crossOriginIsolated && ['lang', 'consent', 'intro', 'welcome'].includes(screen)) location.reload();
     });
   }
 
@@ -1425,12 +1482,13 @@
       if (fileRes) {
         const name = decodeURIComponent(fileRes.headers.get('X-File-Name') || 'shared');
         const blob = await fileRes.blob();
-        return analyzeFile(new File([blob], name, { type: blob.type || fileRes.headers.get('Content-Type') || '' }));
+        const file = new File([blob], name, { type: blob.type || fileRes.headers.get('Content-Type') || '' });
+        return withTerms(() => analyzeFile(file));
       }
     } catch (e) {
       console.error(e);
     }
-    goHome();
+    withTerms(goHome);
   }
 
   // ---------- Detection engine (runs fully in the browser, files never leave the device) ----------
