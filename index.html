@@ -427,7 +427,10 @@
   .btn-pro { font-size: 15px; padding: 14px; }
   .btn-share-pro { background: var(--coral); color: var(--ink); }
   .btn-again-pro { background: transparent; color: #fff; border: 1px solid var(--violet); }
-  .disclaimer { font-size: 11px; color: #8A85C9; text-align: center; line-height: 1.5; }
+  .disclaimer { font-size: 14px; color: #C9C4F2; text-align: center; line-height: 1.5; }
+  /* "Not 100% accurate" notice: on the welcome screen, both homes and the simple result */
+  .accuracy-note { background: var(--amber-soft); color: var(--amber-dark); border-radius: 12px; padding: 10px 12px; font-size: 15px; line-height: 1.45; text-align: center; }
+  .accuracy-note.dark { background: rgba(239, 159, 39, .16); color: #FAC775; }
   .badge-live { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green-dark); margin-top: 6px; }
   .badge-demo { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: var(--amber-soft); color: var(--amber-dark); margin-top: 6px; }
 
@@ -495,6 +498,7 @@
     <button class="watch-intro" onclick="playIntro()" data-t="intro.watch"></button>
     <button class="watch-intro" onclick="openAbout()" data-t="about.link"></button>
     <button class="btn btn-primary" onclick="go('age')" data-t="welcome.start"></button>
+    <p class="accuracy-note dark" data-t="notice.accuracy"></p>
   </section>
 
   <!-- Screen 2: age / level choice -->
@@ -531,6 +535,7 @@
       <span data-t="home.drop"></span>
     </div>
     <button class="btn btn-text-simple" onclick="openRecord()" data-t="home.record"></button>
+    <p class="accuracy-note" data-t="notice.accuracy"></p>
     <button class="about-link" onclick="openAbout()" data-t="about.link"></button>
   </section>
 
@@ -557,6 +562,7 @@
       </button>
     </div>
     <button class="btn btn-call btn-call-pro" onclick="openCall()" data-t="call.btn"></button>
+    <p class="accuracy-note dark" data-t="notice.accuracy"></p>
     <div class="stats">
       <div class="stat"><div class="n" id="stat-total">0</div><div class="l" data-t="stat.scans"></div></div>
       <div class="stat"><div class="n" id="stat-fakes">0</div><div class="l" data-t="stat.busted"></div></div>
@@ -673,6 +679,7 @@
     <button class="btn btn-big btn-share-simple" onclick="share()" id="rs-share"></button>
     <button class="btn btn-big btn-again-simple" onclick="webSearch('lens')" id="rs-web" data-t="web.simpleBtn"></button>
     <button class="btn btn-big btn-again-simple" onclick="goHome()" data-t="rs.again"></button>
+    <p class="accuracy-note" data-t="notice.accuracy"></p>
     <div class="feedback" data-fb>
       <button class="fb-open" onclick="openFeedback(this)" data-t="fb.open"></button>
       <div class="fb-choices">
@@ -978,7 +985,8 @@
     'rp.frames': ['ציון AI לכל פריים', 'AI score per frame', 'نسبة الذكاء الاصطناعي لكل إطار', 'Оценка ИИ по кадрам'],
     'rp.share': ['שתף תוצאה', 'Share result', 'شارك النتيجة', 'Поделиться'],
     'rp.again': ['סריקה חדשה', 'New scan', 'فحص جديد', 'Новая проверка'],
-    'rp.disclaimer': ['התוצאה היא הערכה של מערכת AI ואינה ודאית ב-100%.', "This result is an AI estimate and isn't 100% certain.", 'هذه النتيجة تقدير من نظام ذكاء اصطناعي وليست مؤكدة 100%.', 'Результат — оценка ИИ и не гарантирован на 100%.'],
+    'rp.disclaimer': ["⚠️ האפליקציה לא צודקת ב-100%. התוצאה היא הערכה של מערכת AI, לא הוכחה, ולפעמים היא טועה.", "⚠️ This app is not 100% accurate. The result is an AI estimate, not proof, and it is sometimes wrong.", "⚠️ التطبيق ليس دقيقًا بنسبة 100%. النتيجة تقدير من نظام ذكاء اصطناعي وليست دليلًا، وقد تكون خاطئة أحيانًا.", "⚠️ Приложение не точно на 100%. Результат — оценка ИИ, а не доказательство, и иногда он ошибочен."],
+    'notice.accuracy': ["⚠️ האפליקציה לא צודקת ב-100%. היא נותנת הערכה, לא הוכחה, ולפעמים טועה. כשיש ספק, בדקו מול מקור אמין או אדם שאתם מכירים.", "⚠️ This app is not 100% accurate. It gives an estimate, not proof, and it sometimes makes mistakes. When in doubt, check with a trusted source or someone you know.", "⚠️ التطبيق ليس دقيقًا بنسبة 100%. إنه يعطي تقديرًا وليس دليلًا، وأحيانًا يخطئ. عند الشك، تحقق من مصدر موثوق أو من شخص تعرفه.", "⚠️ Приложение не точно на 100%. Оно даёт оценку, а не доказательство, и иногда ошибается. Если сомневаетесь, проверьте у надёжного источника или знакомого человека."],
     'badge.live': ['בדיקה אמיתית', 'Live check', 'فحص حقيقي', 'Реальная проверка'],
     'badge.demo': ['דוגמה מוכנה', 'Demo example', 'مثال جاهز', 'Демо-пример'],
     'share.text': ['בדקתי את זה ב-FakeBreak: {verdict}. בדקו גם אתם:', 'I checked this with FakeBreak: {verdict}. Check yours too:', 'فحصت هذا في FakeBreak: {verdict}. افحصوا أنتم أيضًا:', 'Я проверил это в FakeBreak: {verdict}. Проверьте и вы:'],
