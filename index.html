@@ -897,6 +897,7 @@
     'line.voice.fake': ['הקול הזה כנראה נוצר על ידי מחשב (AI). אם מבקשים ממך כסף, נתק והתקשר בעצמך למספר שאתה מכיר.', "This voice was likely made by a computer (AI). If you're asked for money, hang up and call back on a number you know.", 'هذا الصوت على الأرجح من صنع حاسوب (ذكاء اصطناعي). إذا طُلب منك مال، أغلق الخط واتصل بنفسك على رقم تعرفه.', 'Этот голос, вероятно, создан компьютером (ИИ). Если просят денег — положите трубку и перезвоните на известный вам номер.'],
     'line.voice.real': ['לא מצאנו סימנים לכך שהקול הזה נוצר על ידי מחשב. אם מבקשים כסף, תמיד כדאי לבדוק שוב.', 'We found no signs this voice was made by a computer. If money is involved, always double-check.', 'لم نجد علامات على أن هذا الصوت من صنع حاسوب. إذا كان الأمر يتعلق بالمال، تحقق دائمًا مرة أخرى.', 'Мы не нашли признаков того, что голос создан компьютером. Если речь о деньгах, всегда перепроверяйте.'],
     'sub.voice': ['נבדק במנוע הקול pellav2 שרץ במכשיר שלך. ההקלטה לא נשלחה לשום מקום.', 'Checked by the pellav2 voice engine running on your device. The recording never left it.', 'تم الفحص بمحرك الصوت pellav2 الذي يعمل على جهازك. لم يُرسل التسجيل إلى أي مكان.', 'Проверено голосовым движком pellav2 на вашем устройстве. Запись никуда не отправлялась.'],
+    'sub.voiceNoVad': ["הקול נבדק, אבל גלאי הדיבור לא פעל בטלפון הזה. אם יש מוזיקה או רעש ברקע, התוצאה פחות בטוחה, ולכן אנחנו לא קובעים \"מזויף\".", "The voice was checked, but the speech detector didn't run on this phone. With music or noise in the background the result is less certain, so we don't call it \"fake\".", "تم فحص الصوت، لكن كاشف الكلام لم يعمل على هذا الهاتف. مع وجود موسيقى أو ضوضاء تكون النتيجة أقل تأكيدًا، لذلك لا نقول \"مزيف\".", "Голос проверен, но детектор речи на этом телефоне не сработал. При музыке или шуме результат менее надёжен, поэтому мы не говорим «подделка»."],
     'scan.voice': ['מנתח את הקול... קטע {i} מתוך {n}', 'Analyzing the voice... part {i} of {n}', 'جارٍ تحليل الصوت... الجزء {i} من {n}', 'Анализируем голос... часть {i} из {n}'],
     'bar.window': ['קטע מ-{t}', 'Part from {t}', 'الجزء من {t}', 'Часть с {t}'],
     'mark.window': ['קול חשוד כ-AI ({p}%)', 'Voice suspected AI ({p}%)', 'صوت يُشتبه أنه ذكاء اصطناعي ({p}%)', 'Голос похож на ИИ ({p}%)'],
@@ -1710,8 +1711,30 @@
     return vadSession;
   }
 
-  // Speech probability for every 32 ms of 16 kHz audio (Silero v5: 512 samples + 64 samples of context).
+  // Find speech in a throwaway background worker (small runtime from our own site, memory freed right after).
+  // On a real Android phone the detector failed to start on the page itself, so that is only the second try.
   async function speechProbs(x) {
+    try {
+      const bytes = await fetchModel(VAD_MODEL_URL);
+      const worker = new Worker('engine-worker.js', { type: 'module' });
+      try {
+        return await new Promise((resolve, reject) => {
+          const timer = setTimeout(() => reject(new Error('speech worker timeout')), 60000);
+          worker.onmessage = ({ data }) => { clearTimeout(timer); if (data.ok) resolve(data.probs); else reject(new Error(data.error)); };
+          worker.onerror = e => { clearTimeout(timer); reject(new Error('speech worker: ' + (e.message || 'failed to load'))); };
+          worker.postMessage({ id: 1, vad: { bytes, audio: x } });
+        });
+      } finally {
+        worker.terminate();
+      }
+    } catch (e) {
+      console.warn('speech worker not usable, trying on the page:', e);
+      return speechProbsOnPage(x);
+    }
+  }
+
+  // Speech probability for every 32 ms of 16 kHz audio (Silero v5: 512 samples + 64 samples of context).
+  async function speechProbsOnPage(x) {
     const vad = await getVadSession();
     let state = new ort.Tensor('float32', new Float32Array(2 * 128), [2, 1, 128]);
     const sr = new ort.Tensor('int64', BigInt64Array.from([BigInt(PELLA_SR)]), []);
@@ -1762,11 +1785,20 @@
 
     // Only speech goes to the voice engine.
     setProgress(t('scan.vad'));
-    let probs;
+    let probs, noVad = false;
     try {
       probs = await speechProbs(mono);
     } catch (e) {
-      throw stageError('vad', e);
+      // Without the speech detector we can still check: treat everything that isn't near-silence as speech.
+      // Music may then pass as a voice, and the voice engine calls music fake, so the caller won't say "fake".
+      console.error('speech detector unavailable:', e);
+      noVad = true;
+      probs = [];
+      for (let s = 0; s + VAD_CHUNK <= mono.length; s += VAD_CHUNK) {
+        let sum = 0;
+        for (let i = s; i < s + VAD_CHUNK; i++) sum += mono[i] * mono[i];
+        probs.push(Math.sqrt(sum / VAD_CHUNK) > 0.01 ? 1 : 0);
+      }
     }
     const speechSeconds = probs.filter(p => p > 0.5).length * VAD_CHUNK / PELLA_SR;
     if (speechSeconds < MIN_SPEECH_SECONDS) throw stageError('nospeech', speechSeconds.toFixed(1) + ' s of speech');
@@ -1789,7 +1821,7 @@
       const z = out[session.outputNames[0]].data[0];
       windows.push({ start: starts[i] / PELLA_SR, p: 1 / (1 + Math.exp(-z)) });
     }
-    return { duration: mono.length / PELLA_SR, windows };
+    return { duration: mono.length / PELLA_SR, windows, noVad };
   }
 
   function softmaxFirst(logits) {
@@ -2330,12 +2362,12 @@
         }
         const mean = v.windows.reduce((a, w) => a + w.p, 0) / v.windows.length;
         const anyFake = v.windows.some(w => w.p >= 0.5);
-        const verdict = mean >= 0.5 ? 'fake' : anyFake ? 'maybe' : 'real';
+        const verdict = v.noVad && anyFake ? 'maybe' : mean >= 0.5 ? 'fake' : anyFake ? 'maybe' : 'real';
         const pct = Math.min(98, Math.max(2, Math.round(mean * 100)));
         const flagged = v.windows.filter(w => w.p >= 0.5);
         showResult(callAdvice(buildResult('voice', file.name, label ? 98 : pct, {
           verdict,
-          proSub: t('sub.voice'),
+          proSub: t(v.noVad ? 'sub.voiceNoVad' : 'sub.voice'),
           total: Math.max(v.duration, 4),
           segments: flagged.map(w => [w.start, Math.min(v.duration, w.start + 4)]),
           marks: flagged.map(w => [w.start, t('mark.window', { p: Math.round(w.p * 100) })]),
@@ -2464,7 +2496,7 @@
         }
         // pellav2 separates sharply (0.1% real vs 99.9% fake in our tests), so a confident fake voice
         // (90%+) makes the whole video fake: a cloned voice on real footage is still a deepfake.
-        if (vMean >= 0.5) {
+        if (vMean >= 0.5 && !voice.noVad) {
           const pictureFake = verdict !== 'real';
           verdict = pictureFake || vMean >= 0.9 ? 'fake' : 'maybe';
           pct = verdict === 'fake' ? Math.max(pct, 70, Math.round(vMean * 100)) : Math.max(pct, 50);
