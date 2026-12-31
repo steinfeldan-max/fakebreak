@@ -149,10 +149,7 @@
   #welcome .tagline { font-size: 22px; color: var(--violet-soft); }
   #welcome .sub { font-size: 16px; color: #AFA9EC; line-height: 1.6; max-width: 280px; }
 
-  /* Phone login and one-time code */
-  #login, #code { background: var(--violet-soft); color: var(--ink); gap: 16px; }
-  #login h1, #code h1 { font-size: 28px; }
-  #login .hint, #code .hint { font-size: 16px; color: var(--muted); line-height: 1.5; }
+  /* Form fields */
   .field {
     font-family: inherit;
     width: 100%;
@@ -166,16 +163,8 @@
     text-align: center;
   }
   .field:focus { outline: none; border-color: var(--coral); }
-  .phone-row { display: flex; gap: 8px; direction: ltr; }
-  .phone-row .field { min-width: 0; }
-  .field.country { flex: 0 0 118px; font-size: 20px; padding: 16px 6px; cursor: pointer; }
-  #code-input { font-size: 32px; letter-spacing: 12px; font-weight: 500; }
-  .demo-code { background: var(--amber-soft); color: var(--amber-dark); border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.5; }
-  .demo-code b { direction: ltr; unicode-bidi: isolate; font-size: 18px; letter-spacing: 2px; }
   .form-err { color: var(--red); font-size: 15px; min-height: 1.2em; }
-  .links { display: flex; justify-content: space-between; gap: 12px; }
   .link-btn { font-family: inherit; background: none; border: none; color: var(--ink-2); font-size: 15px; text-decoration: underline; cursor: pointer; padding: 4px 0; }
-  #login .btn-primary, #code .btn-primary { margin-top: auto; }
 
   /* Age choice */
   #age { background: var(--violet-soft); color: var(--ink); gap: 16px; }
@@ -245,25 +234,6 @@
   #family .hint { font-size: 17px; color: var(--muted); line-height: 1.5; }
   .f-label { font-size: 18px; font-weight: 500; }
   .f-field { direction: auto; text-align: start; font-size: 22px; }
-  .plus-link { font-family: inherit; align-self: center; background: var(--amber-soft); color: var(--amber-dark); border: none; border-radius: 999px; padding: 8px 18px; font-size: 16px; font-weight: 500; cursor: pointer; }
-  .plus-link.pro { background: rgba(239, 159, 39, .18); color: #FAC775; }
-  #plans { background: #fff; color: var(--ink); gap: 14px; }
-  #plans .top { display: flex; justify-content: space-between; align-items: center; }
-  #plans .switch { border: 2px solid var(--violet); color: var(--ink); font-size: 16px; }
-  #plans h1 { font-size: 28px; }
-  .plan { border: 2px solid var(--violet-soft); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-  .plan.plus { border-color: var(--amber); background: #FFFBF3; }
-  .plan-head { display: flex; justify-content: space-between; align-items: baseline; }
-  .plan-head h2 { font-size: 22px; }
-  .plan .price { font-size: 20px; font-weight: 700; color: var(--coral-dark); }
-  .plan ul { padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 1.45; color: #3a3760; }
-  .plan-note { font-size: 13px; color: var(--muted); text-align: center; }
-  .plus-on { display: none; background: var(--green-soft); color: var(--green-dark); border-radius: 12px; padding: 10px; text-align: center; font-weight: 500; }
-  #plans.is-plus .plus-on { display: block; }
-  #plans.is-plus #plus-buy, #plans.is-plus #plus-code-box { display: none; }
-  .plan-code { display: flex; flex-direction: column; gap: 8px; }
-  #plus-code { direction: ltr; font-size: 16px; }
-  #plus-activate { background: var(--violet-soft); color: var(--ink); font-size: 18px; padding: 14px; width: 100%; }
   .feedback { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .fb-open { font-family: inherit; background: none; border: none; text-decoration: underline; font-size: 15px; cursor: pointer; color: var(--muted); }
   .feedback.pro .fb-open { color: #AFA9EC; }
@@ -290,18 +260,6 @@
   #home-simple .about-link { color: var(--muted); }
   #home-pro .about-link { color: #AFA9EC; }
 
-  /* Investor demo bar (floats over every screen while the demo runs) */
-  .demo-bar {
-    position: absolute; top: 8px; left: 8px; right: 8px; z-index: 6; display: none; align-items: center; gap: 8px;
-    background: rgba(17, 17, 17, .88); color: #fff; border-radius: 14px; padding: 8px 10px; font-size: 13px;
-  }
-  .demo-bar.show { display: flex; }
-  .demo-step { background: var(--coral); color: var(--ink); border-radius: 999px; padding: 2px 8px; font-weight: 700; direction: ltr; }
-  .demo-label { flex: 1; line-height: 1.3; }
-  .demo-next { font-family: inherit; background: var(--coral); color: var(--ink); border: none; border-radius: 999px; padding: 6px 12px; font-weight: 500; cursor: pointer; }
-  .demo-next:disabled { opacity: .4; cursor: default; }
-  .demo-close { background: none; border: none; color: #fff; font-size: 16px; cursor: pointer; }
-
   /* Suspicious call */
   .btn-call { background: var(--red); color: #fff; font-size: 22px; padding: 18px; width: 100%; }
   .btn-call-pro { font-size: 16px; padding: 12px; }
@@ -318,15 +276,10 @@
   .call-opt:hover { border-color: var(--violet); }
   .call-opt b { font-size: 20px; font-weight: 500; }
   .call-opt span { font-size: 15px; color: var(--muted); line-height: 1.45; }
-  .call-live { display: none; flex-direction: column; align-items: center; gap: 12px; align-self: stretch; }
-  .call-live.show { display: flex; }
   .call-steps { text-align: start; font-size: 19px; line-height: 1.5; padding-inline-start: 26px; align-self: stretch; }
-  .call-steps li { margin-bottom: 6px; }
-  #call .call-mic { width: 170px; height: 170px; flex-shrink: 0; background: var(--red); margin-top: 6px; }
-  #call .call-mic svg { stroke: #fff; }
-  .call-count { font-size: 44px; font-weight: 700; min-height: 1.2em; direction: ltr; }
-  .call-label { font-size: 22px; font-weight: 500; }
-  .call-err { color: var(--red); font-size: 17px; min-height: 1.2em; }
+  .call-steps li { margin-bottom: 8px; }
+  .btn-call-pick { align-self: stretch; background: var(--red); color: #fff; }
+  .call-note { font-size: 15px; color: var(--muted); line-height: 1.5; text-align: start; }
 
   /* Recording */
   #record { align-items: center; text-align: center; gap: 20px; }
@@ -397,31 +350,6 @@
   }
   #home-simple .switch, #result-simple .switch, #text.simple .switch { border: 2px solid var(--violet); color: var(--ink); font-size: 16px; }
   #home-pro .switch, #result-pro .switch, #text.pro .switch { border: 1px solid var(--violet); color: #fff; }
-
-  /* Text check */
-  #text { gap: 16px; }
-  #text .top { display: flex; justify-content: space-between; align-items: center; }
-  #text.simple { background: #fff; color: var(--ink); }
-  #text.pro { background: var(--ink); color: #fff; }
-  #text h1 { font-size: 28px; }
-  #text.pro h1 { font-size: 22px; font-weight: 500; }
-  #text textarea {
-    flex: 1;
-    min-height: 200px;
-    font-family: inherit;
-    border-radius: 20px;
-    padding: 16px;
-    resize: none;
-    line-height: 1.5;
-  }
-  #text.simple textarea { font-size: 22px; border: 3px solid var(--violet); background: var(--violet-soft); color: var(--ink); }
-  #text.pro textarea { font-size: 15px; border: 1px solid var(--violet); background: var(--ink-2); color: #fff; }
-  #text textarea::placeholder { color: #8A85C9; }
-  #text .hint { font-size: 14px; line-height: 1.5; }
-  #text.simple .hint { color: var(--muted); font-size: 16px; }
-  #text.pro .hint { color: #AFA9EC; }
-  #text .err { color: var(--red); font-size: 15px; min-height: 1em; }
-  #text.simple .btn-primary { font-size: 22px; padding: 20px; }
 
   /* Scanning */
   #scan { align-items: center; justify-content: center; gap: 24px; text-align: center; }
@@ -565,38 +493,8 @@
     </div>
     <button class="install-btn" id="install-btn" onclick="installApp()" data-t="install.btn"></button>
     <button class="watch-intro" onclick="playIntro()" data-t="intro.watch"></button>
-    <button class="watch-intro" onclick="startInvestorDemo()" data-t="demo.start"></button>
     <button class="watch-intro" onclick="openAbout()" data-t="about.link"></button>
     <button class="btn btn-primary" onclick="go('age')" data-t="welcome.start"></button>
-  </section>
-
-  <!-- Screen 1b: phone number -->
-  <section class="screen" id="login">
-    <h1 data-t="login.title"></h1>
-    <p class="hint" data-t="login.hint"></p>
-    <div class="phone-row">
-      <select class="field country" id="country" onchange="updatePhonePlaceholder()">
-        <option value="IL">IL +972</option>
-        <option value="US">US +1</option>
-      </select>
-      <input class="field" id="phone-input" type="tel" inputmode="tel" autocomplete="tel-national">
-    </div>
-    <p class="form-err" id="phone-err"></p>
-    <button class="btn btn-primary" onclick="sendCode()" data-t="login.send"></button>
-  </section>
-
-  <!-- Screen 1c: one-time code -->
-  <section class="screen" id="code">
-    <h1 data-t="code.title"></h1>
-    <p class="hint" id="code-hint"></p>
-    <input class="field" id="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
-    <p class="form-err" id="code-err"></p>
-    <p class="demo-code" id="code-demo"></p>
-    <div class="links">
-      <button class="link-btn" onclick="sendCode()" data-t="code.resend"></button>
-      <button class="link-btn" onclick="go('login')" data-t="code.change"></button>
-    </div>
-    <button class="btn btn-primary" onclick="verifyCode()" data-t="code.verify"></button>
   </section>
 
   <!-- Screen 2: age / level choice -->
@@ -607,10 +505,6 @@
     <button class="choice" onclick="setMode('pro')">
       <span class="age-num" data-t="age.u40"></span>
       <span class="what"><b data-t="age.detailed"></b><span data-t="age.u40d"></span></span>
-    </button>
-    <button class="choice" onclick="setMode('pro')">
-      <span class="age-num" dir="ltr">40–60</span>
-      <span class="what"><b data-t="age.detailed"></b><span data-t="age.midd"></span></span>
     </button>
     <button class="choice" onclick="setMode('simple')">
       <span class="age-num" dir="ltr">60+</span>
@@ -630,14 +524,12 @@
       <button class="tool-btn" onclick="toggleBigText()" id="big-btn" data-t="big.on"></button>
       <button class="tool-btn" onclick="openFamily()" data-t="family.btn"></button>
     </div>
-    <button class="plus-link" onclick="openPlans()" data-plus-link></button>
     <h1 data-t="home.simpleTitle"></h1>
     <button class="btn btn-call" onclick="openCall()" data-t="call.btn"></button>
     <div class="drop-simple" onclick="pickFile()">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
       <span data-t="home.drop"></span>
     </div>
-    <button class="btn btn-text-simple" onclick="openText()" data-t="home.textBtn"></button>
     <button class="btn btn-text-simple" onclick="openRecord()" data-t="home.record"></button>
     <button class="about-link" onclick="openAbout()" data-t="about.link"></button>
   </section>
@@ -652,17 +544,11 @@
       <button class="switch" onclick="setMode('simple')" data-t="sw.simple"></button>
     </div>
     <h1 data-t="home.proTitle"></h1>
-    <button class="plus-link pro" onclick="openPlans()" data-plus-link></button>
     <div class="scan-options">
       <button class="drop-pro" onclick="pickFile()">
         <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><circle cx="12" cy="12" r="3"/></svg>
         <div class="big" data-t="home.upload"></div>
         <div class="small" data-t="home.uploadSub"></div>
-      </button>
-      <button class="drop-pro" onclick="openText()">
-        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-        <div class="big" data-t="home.text"></div>
-        <div class="small" data-t="home.textSub"></div>
       </button>
       <button class="drop-pro" onclick="openRecord()">
         <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
@@ -681,26 +567,6 @@
       <div id="history-list"></div>
     </div>
     <button class="about-link" onclick="openAbout()" data-t="about.link"></button>
-    <div class="recent">
-      <h2 data-t="home.demos"></h2>
-      <div class="row" onclick="startDemo('video')"><span data-t="d.video.file"></span><span class="pill bad">AI 88%</span></div>
-      <div class="row" onclick="startDemo('voice')"><span data-t="d.voice.file"></span><span class="pill bad">AI 94%</span></div>
-      <div class="row" onclick="startDemo('image')"><span data-t="d.image.file"></span><span class="pill ok">Real 91%</span></div>
-      <div class="row" onclick="startDemo('unsure')"><span data-t="d.unsure.file"></span><span class="pill maybe">AI 55%</span></div>
-    </div>
-  </section>
-
-  <!-- Screen: text check -->
-  <section class="screen" id="text">
-    <div class="top">
-      <div class="logo"><span><span class="fake">Fake</span><span class="break">Break</span></span></div>
-      <button class="switch" onclick="goHome()" data-t="text.back"></button>
-    </div>
-    <h1 id="text-title"></h1>
-    <p class="hint" id="text-hint"></p>
-    <textarea id="text-input" dir="auto" data-t-ph="text.placeholder"></textarea>
-    <p class="err" id="text-err"></p>
-    <button class="btn btn-primary" onclick="checkText()" data-t="text.check"></button>
   </section>
 
   <!-- Screen: voice recording -->
@@ -731,30 +597,16 @@
     </div>
     <p class="call-rule" data-t="call.rule"></p>
     <h1 data-t="call.title"></h1>
-    <!-- During a phone call most phones don't let another app use the microphone, so recording the
-         call on the same phone usually fails. The two options that work come first. -->
+    <ol class="call-steps">
+      <li data-t="call.step1"></li>
+      <li data-t="call.step2"></li>
+      <li data-t="call.step3"></li>
+    </ol>
+    <button class="btn btn-big btn-call-pick" onclick="pickCallFile()" data-t="call.pick"></button>
     <button class="call-opt" onclick="pickCallFile()">
       <b data-t="call.opt1"></b><span data-t="call.opt1sub"></span>
     </button>
-    <button class="call-opt" onclick="pickCallFile()">
-      <b data-t="call.opt2"></b><span data-t="call.opt2sub"></span>
-    </button>
-    <button class="call-opt" onclick="showCallLive()">
-      <b data-t="call.opt3"></b><span data-t="call.opt3sub"></span>
-    </button>
-    <div class="call-live" id="call-live">
-      <ol class="call-steps">
-        <li data-t="call.step1"></li>
-        <li data-t="call.step2"></li>
-        <li data-t="call.step3"></li>
-      </ol>
-      <button class="mic call-mic" id="call-btn" onclick="toggleCallRecording()" aria-label="Record call">
-        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-      </button>
-      <div class="call-count" id="call-count"></div>
-      <div class="call-label" id="call-label"></div>
-    </div>
-    <p id="call-err" class="call-err"></p>
+    <p class="call-note" data-t="call.note"></p>
   </section>
 
   <!-- Screen: how it works + privacy -->
@@ -847,32 +699,6 @@
     <button class="link-btn" onclick="clearFamily()" data-t="family.clear"></button>
   </section>
 
-  <!-- Screen: plans (Free / Plus). Paying gives a license code by email; entering it turns Plus on. -->
-  <section class="screen" id="plans">
-    <div class="top">
-      <div class="logo"><span><span class="fake">Fake</span><span class="break">Break</span></span></div>
-      <button class="switch" onclick="goHome()" data-t="text.back"></button>
-    </div>
-    <h1 data-t="plans.title"></h1>
-    <div class="plan">
-      <div class="plan-head"><h2 data-t="plans.free"></h2><span class="price" data-t="plans.freePrice"></span></div>
-      <ul><li data-t="plans.f1"></li><li data-t="plans.f2"></li><li data-t="plans.f3"></li></ul>
-    </div>
-    <div class="plan plus">
-      <div class="plan-head"><h2>Plus ⭐</h2><span class="price" data-t="plans.plusPrice"></span></div>
-      <ul><li data-t="plans.p1"></li><li data-t="plans.p2"></li><li data-t="plans.p3"></li></ul>
-      <p class="plus-on" id="plus-on" data-t="plans.active"></p>
-      <button class="btn btn-primary" id="plus-buy" onclick="buyPlus()" data-t="plans.buy"></button>
-      <p class="plan-note" data-t="plans.cancel"></p>
-    </div>
-    <div class="plan-code" id="plus-code-box">
-      <label class="f-label" for="plus-code" data-t="plans.haveCode"></label>
-      <input class="field f-field" id="plus-code" type="text" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX">
-      <p class="form-err" id="plus-err"></p>
-      <button class="btn btn-secondary" id="plus-activate" onclick="activatePlus()" data-t="plans.activate"></button>
-    </div>
-  </section>
-
   <!-- Screen 5b: result, detailed mode -->
   <section class="screen" id="result-pro">
     <div class="top">
@@ -941,12 +767,6 @@
   </section>
 
   <input type="file" id="file-input" accept="image/*,video/*,audio/*,.opus,.ogg,.m4a" hidden>
-  <div class="demo-bar" id="demo-bar">
-    <span class="demo-step" id="demo-step"></span>
-    <span class="demo-label" id="demo-label"></span>
-    <button class="demo-next" id="demo-next" onclick="demoNext()" data-t="demo.next"></button>
-    <button class="demo-close" onclick="demoEnd()" aria-label="Close">✕</button>
-  </div>
   <div class="toast" id="toast"></div>
 </div>
 
@@ -958,10 +778,10 @@
   const RTL = ['he', 'ar'];
   const S = {
     'welcome.tagline': ['שוברים כל זיוף', 'Break every fake', 'نكشف كل تزييف', 'Разоблачаем любую подделку'],
-    'welcome.sub': ['בודקים כל סרטון, תמונה או טקסט, ומגלים אם הם אמיתיים או נוצרו בבינה מלאכותית.', "Check any video, photo or text and find out if it's real or made with AI.", 'افحص أي فيديو أو صورة أو نص واكتشف إن كان حقيقيًا أو مصنوعًا بالذكاء الاصطناعي.', 'Проверяйте любое видео, фото или текст и узнавайте, настоящее ли это или сделано ИИ.'],
+    'welcome.sub': ["בודקים כל סרטון, תמונה או הקלטה, ומגלים אם הם אמיתיים או נוצרו בבינה מלאכותית.", "Check any video, photo or voice recording and find out if it's real or made with AI.", "افحص أي فيديو أو صورة أو تسجيل صوتي واكتشف إن كان حقيقيًا أو مصنوعًا بالذكاء الاصطناعي.", "Проверяйте любое видео, фото или голосовую запись и узнавайте, настоящее ли это или сделано ИИ."],
     'intro.1': ['קיבלת סרטון, תמונה או הודעה קולית שנראים חשודים?', 'Got a video, photo or voice message that looks suspicious?', 'وصلك فيديو أو صورة أو رسالة صوتية تبدو مريبة؟', 'Получили подозрительное видео, фото или голосовое?'],
-    'intro.2': ['שלח אותם ל-FakeBreak: מעלים קובץ, מקליטים או כותבים', 'Send it to FakeBreak: upload a file, record or type', 'أرسلها إلى FakeBreak: ارفع ملفًا أو سجّل أو اكتب', 'Отправьте в FakeBreak: загрузите файл, запишите или напишите'],
-    'intro.3': ['שלושה מנועי AI סורקים כל אזור בתמונה, ומנוע קול מקשיב לכל מילה', 'Three AI engines scan every area of the image, and a voice engine listens to every word', 'ثلاثة محركات ذكاء اصطناعي تفحص كل منطقة في الصورة، ومحرك صوت يستمع لكل كلمة', 'Три движка ИИ сканируют каждую область снимка, а голосовой движок слушает каждое слово'],
+    'intro.2': ["שלח אותם ל-FakeBreak: מעלים קובץ, מקליטים או מקליטים את המסך", "Send it to FakeBreak: upload a file, record, or record your screen", "أرسلها إلى FakeBreak: ارفع ملفًا أو سجّل أو سجّل الشاشة", "Отправьте в FakeBreak: загрузите файл, запишите голос или экран"],
+    'intro.3': ["מנועי AI בודקים כל פריים וכל אזור בתמונה, ומנוע קול מקשיב לכל מילה", "AI engines check every frame and every area of the image, and a voice engine listens to every word", "محركات ذكاء اصطناعي تفحص كل إطار وكل منطقة في الصورة، ومحرك صوت يستمع لكل كلمة", "Движки ИИ проверяют каждый кадр и каждую область снимка, а голосовой движок слушает каждое слово"],
     'intro.4': ['תוך שניות: אמיתי או מזויף, עם הסבר ברור', 'In seconds: real or fake, with a clear explanation', 'خلال ثوانٍ: حقيقي أم مزيف، مع شرح واضح', 'За секунды: правда или подделка, с понятным объяснением'],
     'intro.5': ['ושולחים אזהרה למשפחה בלחיצה אחת. FakeBreak שומרת עליכם.', 'And warn your family in one tap. FakeBreak has your back.', 'وأرسل تحذيرًا لعائلتك بضغطة واحدة. FakeBreak يحميكم.', 'И предупредите семью одним нажатием. FakeBreak защищает вас.'],
     'web.title': ['בדיקה ברשת: התמונה כבר פורסמה?', 'Web check: has this image appeared before?', 'فحص عبر الإنترنت: هل نُشرت هذه الصورة من قبل؟', 'Проверка в сети: публиковалось ли это фото раньше?'],
@@ -969,58 +789,33 @@
     'web.copied': ['התמונה הועתקה. באתר שנפתח לחץ Ctrl+V כדי להדביק אותה.', 'Image copied. On the site that opened, press Ctrl+V to paste it.', 'تم نسخ الصورة. في الموقع الذي فُتح اضغط Ctrl+V للصقها.', 'Фото скопировано. На открывшемся сайте нажмите Ctrl+V, чтобы вставить.'],
     'web.upload': ['באתר שנפתח, העלה את התמונה כדי לחפש אותה.', 'On the site that opened, upload the image to search for it.', 'في الموقع الذي فُتح، ارفع الصورة للبحث عنها.', 'На открывшемся сайте загрузите фото для поиска.'],
     'web.simpleBtn': ['חפש את התמונה באינטרנט', 'Search this image online', 'ابحث عن الصورة على الإنترنت', 'Найти фото в интернете'],
-    'demo.start': ['🎬 מצב הדגמה למשקיעים', '🎬 Investor demo mode', '🎬 وضع العرض للمستثمرين', '🎬 Демо для инвесторов'],
-    'demo.loading': ['מכין את ההדגמה: טוען את כל המנועים...', 'Preparing the demo: loading all engines...', 'جارٍ تجهيز العرض: تحميل كل المحركات...', 'Готовим демо: загружаем все движки...'],
-    'demo.next': ['הבא ›', 'Next ›', 'التالي ›', 'Далее ›'],
-    'demo.finish': ['סיום ✓', 'Finish ✓', 'إنهاء ✓', 'Готово ✓'],
-    'demo.s1': ['תמונה שנוצרה ב-AI (Stable Diffusion)', 'AI-generated image (Stable Diffusion)', 'صورة مولّدة بالذكاء الاصطناعي (Stable Diffusion)', 'Изображение, созданное ИИ (Stable Diffusion)'],
-    'demo.s2': ['צילום אמיתי', 'A real photo', 'صورة حقيقية', 'Настоящее фото'],
-    'demo.s3': ['קול משובט ב-AI', 'An AI-cloned voice', 'صوت مستنسخ بالذكاء الاصطناعي', 'Голос, клонированный ИИ'],
-    'demo.s4': ['קול של אדם אמיתי', "A real person's voice", 'صوت شخص حقيقي', 'Голос настоящего человека'],
-    'demo.s5': ['דיפ-פייק בסרטון (דוגמה מוכנה)', 'Deepfake video (prepared example)', 'فيديو مزيف عميق (مثال جاهز)', 'Дипфейк-видео (готовый пример)'],
     'call.btn':['📞 מתקשרים ומבקשים כסף? לחץ כאן', '📞 Someone calling and asking for money? Tap here', '📞 شخص يتصل ويطلب المال؟ اضغط هنا', '📞 Звонят и просят денег? Нажмите здесь'],
-    'call.title': ['בודקים יחד אם הקול אמיתי', "Let's check if the voice is real", 'لنتحقق معًا إن كان الصوت حقيقيًا', 'Проверим, настоящий ли голос'],
+    'call.title': ["הקליטו את המסך ושלחו לנו", "Record your screen and send it to us", "سجّل الشاشة وأرسلها إلينا", "Запишите экран и отправьте нам"],
     'call.rule': ['⚠️ מבקשים כסף או קוד? נתק והתקשר בעצמך למספר שאתה מכיר.', '⚠️ Asked for money or a code? Hang up and call back on a number you know.', '⚠️ يطلبون مالًا أو رمزًا؟ أغلق الخط واتصل بنفسك على رقم تعرفه.', '⚠️ Просят деньги или код? Положите трубку и перезвоните на известный номер.'],
-    'call.opt1': ['📲 קיבלת הודעה קולית חשודה?', '📲 Got a suspicious voice message?', '📲 وصلتك رسالة صوتية مريبة؟', '📲 Пришло подозрительное голосовое?'],
-    'call.opt1sub': ['בוואטסאפ: לחיצה ארוכה על ההודעה ← שתף ← FakeBreak. או לחץ כאן ובחר את הקובץ.', 'In WhatsApp: long-press the message → Share → FakeBreak. Or tap here and choose the file.', 'في واتساب: اضغط مطولًا على الرسالة ← مشاركة ← FakeBreak. أو اضغط هنا واختر الملف.', 'В WhatsApp: долгое нажатие на сообщение → Поделиться → FakeBreak. Или нажмите здесь и выберите файл.'],
-    'call.opt2': ['🎙️ הקלטת את השיחה?', '🎙️ Recorded the call?', '🎙️ سجّلت المكالمة؟', '🎙️ Записали звонок?'],
-    'call.opt2sub': ['ברוב הטלפונים יש כפתור "הקלט" במסך השיחה. אחרי השיחה, לחץ כאן ובחר את ההקלטה.', 'Most phones have a "Record" button on the call screen. After the call, tap here and choose the recording.', 'معظم الهواتف فيها زر "تسجيل" في شاشة المكالمة. بعد المكالمة، اضغط هنا واختر التسجيل.', 'На большинстве телефонов есть кнопка «Запись» на экране звонка. После звонка нажмите здесь и выберите запись.'],
-    'call.opt3': ['📱 יש לידך טלפון או מחשב נוסף?', '📱 Another phone or computer nearby?', '📱 هل لديك هاتف أو حاسوب آخر بجانبك؟', '📱 Рядом есть другой телефон или компьютер?'],
-    'call.opt3sub': ['שים את השיחה על רמקול, ובמכשיר השני הקלט כאן 12 שניות.', 'Put the call on speaker and record 12 seconds here on the other device.', 'شغّل المكالمة على مكبر الصوت وسجّل 12 ثانية هنا على الجهاز الآخر.', 'Включите громкую связь и запишите 12 секунд здесь на другом устройстве.'],
-    'call.step1': ['שים את השיחה על רמקול.', 'Put the call on speaker.', 'شغّل المكالمة على مكبر الصوت.', 'Включите громкую связь.'],
-    'call.step2': ['לחץ על הכפתור האדום וקרב את הטלפון.', 'Tap the red button and hold the phone close.', 'اضغط الزر الأحمر وقرّب الهاتف.', 'Нажмите красную кнопку и поднесите телефон ближе.'],
-    'call.step3': ['נקשיב 12 שניות ונגיד לך מה לעשות.', "We'll listen for 12 seconds and tell you what to do.", 'سنستمع 12 ثانية ونخبرك بما تفعل.', 'Мы послушаем 12 секунд и скажем, что делать.'],
-    'call.tap': ['לחץ כדי להתחיל להקשיב', 'Tap to start listening', 'اضغط لبدء الاستماع', 'Нажмите, чтобы начать слушать'],
-    'call.listening': ['מקשיב... (לחץ שוב כדי לסיים מוקדם)', 'Listening... (tap again to finish early)', 'جارٍ الاستماع... (اضغط مرة أخرى للإنهاء مبكرًا)', 'Слушаем... (нажмите ещё раз, чтобы закончить раньше)'],
-    'call.r.fake.t': ['נתק את השיחה!', 'Hang up now!', 'أغلق الخط الآن!', 'Положите трубку!'],
-    'call.r.fake.l': ['הקול כנראה מזויף (AI). אל תעביר כסף ואל תמסור פרטים. התקשר בעצמך לבן המשפחה במספר שאתה מכיר.', "The voice is likely fake (AI). Don't send money or give details. Call your family member yourself on a number you know.", 'الصوت مزيف على الأرجح (ذكاء اصطناعي). لا ترسل مالًا ولا تعطِ تفاصيل. اتصل بنفسك بفرد العائلة على رقم تعرفه.', 'Голос, вероятно, поддельный (ИИ). Не переводите деньги и не сообщайте данные. Сами позвоните родственнику на известный номер.'],
+    'call.opt1': ["📲 קיבלתם הודעה קולית חשודה?", "📲 Got a suspicious voice message?", "📲 وصلتك رسالة صوتية مريبة؟", "📲 Пришло подозрительное голосовое?"],
+    'call.opt1sub': ["בוואטסאפ: לחיצה ארוכה על ההודעה ← שתף ← FakeBreak. או לחצו כאן ובחרו את הקובץ.", "In WhatsApp: long-press the message → Share → FakeBreak. Or tap here and choose the file.", "في واتساب: اضغط مطولًا على الرسالة ← مشاركة ← FakeBreak. أو اضغط هنا واختر الملف.", "В WhatsApp: долгое нажатие на сообщение → Поделиться → FakeBreak. Или нажмите здесь и выберите файл."],
+    'call.step1': ["הפעילו הקלטת מסך עם קול. באייפון: מרכז הבקרה ← הקלטת מסך. באנדרואיד: מגירת ההגדרות המהירות ← מקליט מסך.", "Start a screen recording with sound. iPhone: Control Center → Screen Recording. Android: Quick Settings → Screen recorder.", "ابدأ تسجيل الشاشة مع الصوت. آيفون: مركز التحكم ← تسجيل الشاشة. أندرويد: الإعدادات السريعة ← مسجّل الشاشة.", "Включите запись экрана со звуком. iPhone: Пункт управления → Запись экрана. Android: Быстрые настройки → Запись экрана."],
+    'call.step2': ["הקליטו לפחות 10 שניות מהשיחה בווידאו או מהסרטון החשוד, כשרואים ושומעים את האדם.", "Record at least 10 seconds of the video call or the suspicious video, with the person seen and heard.", "سجّل 10 ثوانٍ على الأقل من مكالمة الفيديو أو الفيديو المريب، مع رؤية الشخص وسماعه.", "Запишите хотя бы 10 секунд видеозвонка или подозрительного видео, чтобы человека было видно и слышно."],
+    'call.step3': ["עצרו את ההקלטה, לחצו על הכפתור האדום ובחרו אותה. נגיד לכם אם זה AI ומה לעשות.", "Stop the recording, tap the red button and choose it. We'll tell you if it's AI and what to do.", "أوقف التسجيل، اضغط الزر الأحمر واختره. سنخبرك إن كان ذكاءً اصطناعيًا وماذا تفعل.", "Остановите запись, нажмите красную кнопку и выберите её. Мы скажем, ИИ ли это и что делать."],
+    'call.pick': ["📹 בחרו את הקלטת המסך", "📹 Choose the screen recording", "📹 اختر تسجيل الشاشة", "📹 Выбрать запись экрана"],
+    'call.note': ["שימו לב: בשיחת טלפון רגילה (לא וידאו) רוב הטלפונים לא מקליטים את הקול של הצד השני. במקרה כזה: נתקו והתקשרו בעצמכם למספר שאתם מכירים.", "Note: in a regular phone call (not video), most phones don't record the other person's voice. In that case: hang up and call back on a number you know.", "تنبيه: في المكالمة الهاتفية العادية (ليست فيديو) لا تسجل معظم الهواتف صوت الطرف الآخر. في هذه الحالة: أغلق الخط واتصل بنفسك على رقم تعرفه.", "Важно: при обычном звонке (не видео) большинство телефонов не записывают голос собеседника. В этом случае положите трубку и перезвоните на известный номер."],
+    'call.r.fake.t': ["זה כנראה מזויף!", "This is likely fake!", "هذا مزيف على الأرجح!", "Скорее всего, это подделка!"],
+    'call.r.fake.l': ["ההקלטה כנראה נוצרה ב-AI. אל תעבירו כסף ואל תמסרו פרטים. נתקו והתקשרו בעצמכם לאדם במספר שאתם מכירים.", "The recording was likely made with AI. Don't send money or give details. Hang up and call the person yourself on a number you know.", "التسجيل مصنوع بالذكاء الاصطناعي على الأرجح. لا ترسل مالًا ولا تعطِ تفاصيل. أغلق الخط واتصل بالشخص بنفسك على رقم تعرفه.", "Запись, вероятно, создана ИИ. Не переводите деньги и не сообщайте данные. Положите трубку и сами позвоните человеку на известный номер."],
     'call.r.maybe.t': ['היזהר!', 'Be careful!', 'كن حذرًا!', 'Осторожно!'],
-    'call.r.maybe.l': ['לא בטוח שהקול אמיתי. לפני שאתה עושה משהו, נתק והתקשר בעצמך למספר שאתה מכיר.', "We're not sure the voice is real. Before doing anything, hang up and call back on a number you know.", 'لسنا متأكدين أن الصوت حقيقي. قبل أي شيء، أغلق الخط واتصل بنفسك على رقم تعرفه.', 'Мы не уверены, что голос настоящий. Прежде чем что-то делать, положите трубку и перезвоните на известный номер.'],
-    'call.r.real.t': ['הקול נשמע אמיתי', 'The voice sounds real', 'يبدو الصوت حقيقيًا', 'Голос звучит по-настоящему'],
+    'call.r.maybe.l': ["לא בטוח שזה אמיתי. לפני שאתם עושים משהו, נתקו והתקשרו בעצמכם למספר שאתם מכירים.", "We're not sure it's real. Before doing anything, hang up and call back on a number you know.", "لسنا متأكدين أنه حقيقي. قبل أي شيء، أغلق الخط واتصل بنفسك على رقم تعرفه.", "Мы не уверены, что это настоящее. Прежде чем что-то делать, положите трубку и перезвоните на известный номер."],
+    'call.r.real.t': ["נראה אמיתי", "Looks real", "يبدو حقيقيًا", "Похоже на настоящее"],
     'call.r.real.l': ['אבל זכור: אם מבקשים כסף בטלפון, תמיד נתק והתקשר בעצמך כדי לוודא.', 'But remember: if someone asks for money on the phone, always hang up and call back yourself to check.', 'لكن تذكّر: إذا طلب أحد مالًا عبر الهاتف، أغلق الخط دائمًا واتصل بنفسك للتأكد.', 'Но помните: если по телефону просят деньги, всегда перезванивайте сами, чтобы проверить.'],
     'install.btn':['📲 התקן את FakeBreak על מסך הבית', '📲 Install FakeBreak on your home screen', '📲 ثبّت FakeBreak على الشاشة الرئيسية', '📲 Установить FakeBreak на главный экран'],
     'install.ios': ['לחץ על כפתור השיתוף ⬆️ בתחתית Safari, ואז "הוסף למסך הבית".', 'Tap the Share button ⬆️ at the bottom of Safari, then "Add to Home Screen".', 'اضغط زر المشاركة ⬆️ أسفل Safari، ثم "إضافة إلى الشاشة الرئيسية".', 'Нажмите «Поделиться» ⬆️ внизу Safari, затем «На экран Домой».'],
     'intro.watch':['צפה בסרטון ההדרכה', 'Watch the guide', 'شاهد الفيديو التعريفي', 'Смотреть обучение'],
     'welcome.start':['בואו נתחיל', "Let's start", 'لنبدأ', 'Начать'],
 
-    'login.title': ['מה מספר הטלפון שלך?', "What's your phone number?", 'ما رقم هاتفك؟', 'Ваш номер телефона?'],
-    'login.hint': ['נשלח אליך קוד חד-פעמי כדי לוודא שזה אתה.', "We'll send you a one-time code to make sure it's you.", 'سنرسل لك رمزًا لمرة واحدة للتأكد من هويتك.', 'Мы отправим одноразовый код, чтобы убедиться, что это вы.'],
-    'login.send': ['שלח לי קוד', 'Send me a code', 'أرسل لي الرمز', 'Отправить код'],
-    'login.badPhone': ['מספר הטלפון לא נראה תקין.', "That phone number doesn't look right.", 'رقم الهاتف لا يبدو صحيحًا.', 'Номер выглядит неверным.'],
-    'code.title': ['הקלד את הקוד', 'Enter the code', 'أدخل الرمز', 'Введите код'],
-    'code.hint': ['שלחנו קוד בן 6 ספרות למספר {phone}', 'We sent a 6-digit code to {phone}', 'أرسلنا رمزًا من 6 أرقام إلى {phone}', 'Мы отправили 6-значный код на {phone}'],
-    'code.demo': ['מצב הדגמה: לא נשלח SMS אמיתי. הקוד שלך:', 'Demo mode: no real SMS is sent. Your code:', 'وضع العرض: لا تُرسل رسالة حقيقية. رمزك:', 'Демо-режим: SMS не отправляется. Ваш код:'],
-    'code.verify': ['כניסה', 'Sign in', 'دخول', 'Войти'],
-    'code.wrong': ['הקוד לא נכון. נסה שוב.', "That code isn't right. Try again.", 'الرمز غير صحيح. حاول مرة أخرى.', 'Неверный код. Попробуйте ещё раз.'],
-    'code.resend': ['שלח קוד חדש', 'Send a new code', 'أرسل رمزًا جديدًا', 'Отправить новый код'],
-    'code.change': ['שנה מספר', 'Change number', 'تغيير الرقم', 'Изменить номер'],
 
     'age.title':['מה הגיל שלך?', 'How old are you?', 'كم عمرك؟', 'Сколько вам лет?'],
     'age.hint': ['כך נתאים לך את התצוגה. בחר את מה שהכי מתאים לך.', "We'll tailor the display to you. Pick what suits you best.", 'سنلائم طريقة العرض لك. اختر ما يناسبك.', 'Мы подстроим экран под вас. Выберите, что вам подходит.'],
-    'age.u40': ['עד 40', 'Under 40', 'حتى 40', 'До 40'],
+    'age.u40': ["עד 60", "Under 60", "حتى 60", "До 60"],
     'age.detailed': ['מפורט', 'Detailed', 'مفصّل', 'Подробно'],
     'age.u40d': ['אחוזים, גרפים וניתוח מלא', 'Percentages, charts and full analysis', 'نسب ورسوم بيانية وتحليل كامل', 'Проценты, графики и полный анализ'],
-    'age.midd': ['כל הנתונים, בתצוגה נוחה', 'All the data, easy to read', 'كل البيانات بعرض مريح', 'Все данные в удобном виде'],
     'age.simple': ['פשוט וברור', 'Simple and clear', 'بسيط وواضح', 'Просто и понятно'],
     'age.o60d': ['רק תשובה: אמיתי או מזויף', 'Just the answer: real or fake', 'الجواب فقط: حقيقي أم مزيف', 'Только ответ: правда или подделка'],
     'age.note': ['אפשר להחליף תצוגה בכל רגע', 'You can switch views anytime', 'يمكنك تغيير العرض في أي وقت', 'Вид можно сменить в любой момент'],
@@ -1061,9 +856,7 @@
     'voice.fail.memory': ['אין מספיק זיכרון במכשיר כדי להפעיל את מנוע הקול (370MB). סגור אפליקציות אחרות או נסה במחשב.', 'Not enough memory on this device to run the voice engine (370 MB). Close other apps or try on a computer.', 'لا توجد ذاكرة كافية على الجهاز لتشغيل محرك الصوت (370MB). أغلق التطبيقات الأخرى أو جرّب على حاسوب.', 'Недостаточно памяти для голосового движка (370 МБ). Закройте другие приложения или попробуйте на компьютере.'],
     'voice.fail.run': ['מנוע הקול נכשל בזמן הבדיקה.', 'The voice engine failed during the check.', 'فشل محرك الصوت أثناء الفحص.', 'Голосовой движок дал сбой во время проверки.'],
     'voice.st': ['לא הצלחנו לבדוק את הקול', "We couldn't check the voice", 'لم نتمكن من فحص الصوت', 'Не удалось проверить голос'],
-    'voice.sl': ['קולות מזויפים קשים מאוד לזיהוי. אם מבקשים ממך כסף או סוד, נתק והתקשר בעצמך למספר שאתה מכיר.', 'Fake voices are very hard to detect. If someone asks for money or secrets, hang up and call them back on a number you know.', 'الأصوات المزيفة صعبة الكشف جدًا. إذا طلب أحدهم مالًا أو أسرارًا، أغلق الخط واتصل به على رقم تعرفه.', 'Поддельные голоса очень трудно распознать. Если просят денег или секретов — положите трубку и перезвоните на известный вам номер.'],
     'voice.pt': ['לא נבדק', 'Not checked', 'لم يُفحص', 'Не проверено'],
-    'voice.ps': ['ניסינו מנוע חינמי לזיהוי קול, והוא תפס רק 1 מתוך 10 קולות מזויפים, אז לא נציג תוצאה שעלולה להטעות. כן בדקנו אם יש בקובץ סימון AI. טיפ: קבעו מילת קוד משפחתית.', "We tried a free voice-detection engine and it caught only 1 of 10 fake voices, so we won't show a result that could mislead you. We did check the file for an AI label. Tip: agree on a family code word.", 'جرّبنا محرك كشف صوت مجاني فالتقط 1 فقط من 10 أصوات مزيفة، لذا لن نعرض نتيجة قد تضللك. لكننا فحصنا الملف بحثًا عن علامة ذكاء اصطناعي. نصيحة: اتفقوا على كلمة سر عائلية.', 'Мы попробовали бесплатный движок для голоса: он распознал только 1 из 10 поддельных голосов, поэтому мы не покажем результат, который может ввести в заблуждение. Метку ИИ в файле мы проверили. Совет: договоритесь о семейном кодовом слове.'],
     'home.record': ['הקלטת קול לבדיקה', 'Record a voice to check', 'سجّل صوتًا لفحصه', 'Записать голос для проверки'],
     'home.recordShort': ['הקלטה', 'Record', 'تسجيل', 'Запись'],
     'home.recordSub': ['שיחה · קול', 'Call · Voice', 'مكالمة · صوت', 'Звонок · Голос'],
@@ -1073,12 +866,9 @@
     'rec.stop': ['לחץ כדי לעצור ולבדוק', 'Tap to stop and check', 'اضغط للإيقاف والفحص', 'Нажмите, чтобы остановить и проверить'],
     'rec.denied': ['אין גישה למיקרופון. אשר גישה בהגדרות הדפדפן ונסה שוב.', 'No microphone access. Allow it in your browser settings and try again.', 'لا يوجد وصول إلى الميكروفون. اسمح به في إعدادات المتصفح وحاول مرة أخرى.', 'Нет доступа к микрофону. Разрешите его в настройках браузера и попробуйте снова.'],
     'rec.name': ['הקלטה', 'Recording', 'تسجيل', 'Запись'],
-    'home.textBtn':['בדיקת הודעה או טקסט', 'Check a message or text', 'فحص رسالة أو نص', 'Проверить сообщение или текст'],
     'home.proTitle': ['סריקה חדשה', 'New scan', 'فحص جديد', 'Новая проверка'],
     'home.upload': ['העלה קובץ', 'Upload file', 'رفع ملف', 'Загрузить файл'],
     'home.uploadSub': ['וידאו · תמונה · קול', 'Video · Photo · Voice', 'فيديو · صورة · صوت', 'Видео · Фото · Голос'],
-    'home.text': ['טקסט', 'Text', 'نص', 'Текст'],
-    'home.textSub': ['הודעה · כתבה', 'Message · Article', 'رسالة · مقال', 'Сообщение · Статья'],
     'stat.scans': ['סריקות', 'Scans', 'عمليات فحص', 'Проверок'],
     'stat.busted': ['זיופים נשברו', 'Fakes busted', 'تزييفات مكشوفة', 'Подделок найдено'],
     'speak.btn': ['🔊 הקרא לי את התשובה', '🔊 Read the answer aloud', '🔊 اقرأ لي الإجابة', '🔊 Прочитать ответ вслух'],
@@ -1098,28 +888,6 @@
     'fb.real': ['זה בעצם אמיתי', "It's actually real", 'إنه حقيقي في الواقع', 'На самом деле настоящее'],
     'fb.fake': ['זה בעצם מזויף', "It's actually fake", 'إنه مزيف في الواقع', 'На самом деле подделка'],
     'fb.thanks': ['תודה! הדיווח נשמר בהיסטוריה בטלפון שלך.', 'Thanks! Your report is saved in the history on your phone.', 'شكرًا! تم حفظ البلاغ في السجل على هاتفك.', 'Спасибо! Отчёт сохранён в истории на вашем телефоне.'],
-    'plans.link': ['⭐ FakeBreak Plus · $5 לחודש', '⭐ FakeBreak Plus · $5/month', '⭐ FakeBreak Plus · 5$ شهريًا', '⭐ FakeBreak Plus · $5 в месяц'],
-    'plans.linkOn': ['⭐ אתה מנוי Plus', '⭐ You have Plus', '⭐ أنت مشترك في Plus', '⭐ У вас Plus'],
-    'plans.title': ['בחרו מסלול', 'Choose a plan', 'اختر خطة', 'Выберите тариф'],
-    'plans.free': ['חינם', 'Free', 'مجاني', 'Бесплатно'],
-    'plans.freePrice': ['$0', '$0', '0$', '$0'],
-    'plans.f1': ['בדיקת תמונות, סרטונים, קול וטקסט', 'Check photos, videos, voice and text', 'فحص الصور والفيديو والصوت والنص', 'Проверка фото, видео, голоса и текста'],
-    'plans.f2': ['הכול נבדק בתוך הטלפון, בפרטיות', 'Everything is checked privately on your phone', 'كل شيء يُفحص بخصوصية على هاتفك', 'Всё проверяется приватно на телефоне'],
-    'plans.f3': ['תצוגה פשוטה ומפורטת, 4 שפות', 'Simple and detailed views, 4 languages', 'عرض بسيط ومفصل، 4 لغات', 'Простой и подробный режим, 4 языка'],
-    'plans.plusPrice': ['$5 לחודש', '$5/month', '5$ شهريًا', '$5 в месяц'],
-    'plans.p1': ['מנוע זיהוי מקצועי לסרטונים וקולות קשים (בקרוב)', 'Professional detection engine for hard videos and voices (coming soon)', 'محرك كشف احترافي للفيديوهات والأصوات الصعبة (قريبًا)', 'Профессиональный движок для сложных видео и голосов (скоро)'],
-    'plans.p2': ['גישה ראשונה לכל פיצ\'ר חדש', 'First access to every new feature', 'وصول أول لكل ميزة جديدة', 'Первый доступ ко всем новым функциям'],
-    'plans.p3': ['עוזרים לנו להגן על עוד משפחות', 'Help us protect more families', 'ساعدنا على حماية المزيد من العائلات', 'Помогите нам защитить больше семей'],
-    'plans.active': ['✓ Plus פעיל אצלך. תודה!', '✓ Plus is active. Thank you!', '✓ Plus مفعّل لديك. شكرًا!', '✓ Plus активен. Спасибо!'],
-    'plans.buy': ['הצטרפו ל-Plus · $5 לחודש', 'Join Plus · $5/month', 'انضم إلى Plus · 5$ شهريًا', 'Подключить Plus · $5 в месяц'],
-    'plans.cancel': ['אפשר לבטל בכל רגע. אחרי התשלום תקבלו קוד במייל.', 'Cancel anytime. After paying you\'ll get a code by email.', 'يمكن الإلغاء في أي وقت. بعد الدفع سيصلك رمز بالبريد.', 'Отменить можно в любой момент. После оплаты придёт код на почту.'],
-    'plans.haveCode': ['כבר שילמתם? הכניסו את הקוד מהמייל:', 'Already paid? Enter the code from your email:', 'دفعت بالفعل؟ أدخل الرمز من بريدك:', 'Уже оплатили? Введите код из письма:'],
-    'plans.activate': ['הפעל את Plus', 'Turn on Plus', 'فعّل Plus', 'Включить Plus'],
-    'plans.soon': ['התשלום ייפתח בקרוב. תודה על הסבלנות!', 'Payments open soon. Thanks for your patience!', 'سيُفتح الدفع قريبًا. شكرًا على صبرك!', 'Оплата скоро откроется. Спасибо за терпение!'],
-    'plans.noCode': ['הכניסו את הקוד שקיבלתם במייל.', 'Enter the code you got by email.', 'أدخل الرمز الذي وصلك بالبريد.', 'Введите код из письма.'],
-    'plans.badCode': ['הקוד לא תקין או כבר לא בתוקף.', 'This code isn\'t valid or has expired.', 'الرمز غير صالح أو منتهي.', 'Код недействителен или истёк.'],
-    'plans.offline': ['אין חיבור לאינטרנט. נסו שוב.', 'No internet connection. Try again.', 'لا يوجد اتصال بالإنترنت. حاول مجددًا.', 'Нет подключения к интернету. Попробуйте снова.'],
-    'plans.welcome': ['ברוכים הבאים ל-Plus! ⭐', 'Welcome to Plus! ⭐', 'مرحبًا بك في Plus! ⭐', 'Добро пожаловать в Plus! ⭐'],
     'about.link':['ℹ️ איך FakeBreak עובדת ופרטיות', 'ℹ️ How FakeBreak works and privacy', 'ℹ️ كيف يعمل FakeBreak والخصوصية', 'ℹ️ Как работает FakeBreak и конфиденциальность'],
     'about.title': ['איך FakeBreak עובדת', 'How FakeBreak works', 'كيف يعمل FakeBreak', 'Как работает FakeBreak'],
     'about.privacyH': ['🔒 הפרטיות שלך', '🔒 Your privacy', '🔒 خصوصيتك', '🔒 Ваша конфиденциальность'],
@@ -1132,10 +900,10 @@
     'about.testVoice': ['קול: 41 מתוך 41 הקלטות באנגלית ו-26 מתוך 26 בעברית זוהו נכון.', 'Voice: 41 of 41 English and 26 of 26 Hebrew recordings were identified correctly.', 'الصوت: 41 من 41 تسجيلًا بالإنجليزية و26 من 26 بالعبرية حُددت بشكل صحيح.', 'Голос: 41 из 41 английских и 26 из 26 записей на иврите определены верно.'],
     'about.testVideo': ['סרטונים (דצמבר 2026, העתקי וואטסאפ): מתוך 30 סרטוני Veo 3, 29 זוהו כמזויפים, 1 כ"לא בטוח" ואף אחד לא כאמיתי. מתוך 30 סרטונים אמיתיים, 22 זוהו כאמיתיים, 8 כ"לא בטוח" ואף אחד לא סומן כמזויף.', 'Videos (Dec 2026, WhatsApp copies): of 30 Veo 3 videos, 29 were flagged fake, 1 "not sure" and none real. Of 30 real videos, 22 were called real, 8 "not sure" and none fake.', 'الفيديو (ديسمبر 2026، نسخ واتساب): من 30 فيديو Veo 3، كُشف 29 كمزيف و1 "غير متأكد" ولا واحد كحقيقي. من 30 فيديو حقيقيًا، اعتُبر 22 حقيقيًا و8 "غير متأكد" ولم يُوسم أي منها كمزيف.', 'Видео (декабрь 2026, копии из WhatsApp): из 30 роликов Veo 3 29 помечены подделкой, 1 — «не уверены», ни один — настоящим. Из 30 настоящих видео 22 признаны настоящими, 8 — «не уверены», ни одно не помечено подделкой.'],
     'about.limitsH': ['⚠️ המגבלות', '⚠️ Limitations', '⚠️ القيود', '⚠️ Ограничения'],
-    'about.limits': ['אף מערכת לא מושלמת. סרטונים ממחוללים חדשים (Veo, Sora), במיוחד אחרי וואטסאפ, קשים מאוד לזיהוי, ולכן כשיש ספק נגיד "לא בטוח" ולא "אמיתי". בדיקת טקסט בעברית עוד לא זמינה.', 'No system is perfect. Videos from the newest generators (Veo, Sora), especially after WhatsApp, are very hard to detect, so when in doubt we say "not sure", never "real". Hebrew text checks aren’t available yet.', 'لا يوجد نظام مثالي. فيديوهات المولدات الحديثة (Veo وSora)، خاصة بعد واتساب، صعبة الكشف جدًا، لذلك عند الشك نقول "غير متأكد" وليس "حقيقي". فحص النص العبري غير متاح بعد.', 'Ни одна система не идеальна. Видео новейших генераторов (Veo, Sora), особенно после WhatsApp, очень трудно распознать, поэтому при сомнении мы говорим «не уверены», а не «настоящее». Проверка текста на иврите пока недоступна.'],
+    'about.limits': ["אף מערכת לא מושלמת. כשיש ספק נגיד \"לא בטוח\" ולא \"אמיתי\", גם אם זה אומר שחלק מהסרטונים האמיתיים יקבלו \"לא בטוח\".", "No system is perfect. When in doubt we say \"not sure\", never \"real\", even if that means some real videos get \"not sure\".", "لا يوجد نظام مثالي. عند الشك نقول \"غير متأكد\" وليس \"حقيقي\"، حتى لو حصلت بعض الفيديوهات الحقيقية على \"غير متأكد\".", "Ни одна система не идеальна. При сомнении мы говорим «не уверены», а не «настоящее», даже если некоторые настоящие видео получат «не уверены»."],
     'legal.privacyH': ['📄 מדיניות פרטיות', '📄 Privacy policy', '📄 سياسة الخصوصية', '📄 Политика конфиденциальности'],
     'legal.draft': ['טיוטה לגרסת ההדגמה. לפני השקה רשמית היא תיבדק עם עורך דין.', 'Draft for the demo version. It will be reviewed by a lawyer before an official launch.', 'مسودة لنسخة العرض. ستتم مراجعتها مع محامٍ قبل الإطلاق الرسمي.', 'Черновик для демо-версии. Перед официальным запуском его проверит юрист.'],
-    'legal.p1': ['הבדיקה עצמה רצה בתוך הטלפון שלך. התמונות, הסרטונים, ההקלטות והטקסטים שאתה בודק לא נשלחים לשום שרת שלנו.', 'The check itself runs inside your phone. The photos, videos, recordings and texts you check are not sent to any server of ours.', 'يتم الفحص داخل هاتفك. الصور والفيديوهات والتسجيلات والنصوص التي تفحصها لا تُرسل إلى أي خادم لنا.', 'Проверка выполняется внутри вашего телефона. Фото, видео, записи и тексты, которые вы проверяете, не отправляются ни на какой наш сервер.'],
+    'legal.p1': ["הבדיקה עצמה רצה בתוך הטלפון שלך. התמונות, הסרטונים וההקלטות שאתה בודק לא נשלחים לשום שרת שלנו.", "The check itself runs inside your phone. The photos, videos and recordings you check are not sent to any server of ours.", "يتم الفحص داخل هاتفك. الصور والفيديوهات والتسجيلات التي تفحصها لا تُرسل إلى أي خادم لنا.", "Проверка выполняется внутри вашего телефона. Фото, видео и записи, которые вы проверяете, не отправляются ни на какой наш сервер."],
     'legal.p2': ['מה נשמר בטלפון בלבד: היסטוריית הבדיקות (בלי הקבצים עצמם), השפה, גודל הטקסט ופרטי בן המשפחה אם הזנת. אפשר למחוק הכול דרך ניקוי נתוני האתר בדפדפן.', 'Stored on your phone only: the check history (without the files themselves), language, text size and the family helper details if you entered them. You can erase all of it by clearing the site data in your browser.', 'ما يُحفظ على هاتفك فقط: سجل الفحوصات (بدون الملفات نفسها)، اللغة، حجم النص وبيانات فرد العائلة إن أدخلتها. يمكنك حذف كل ذلك بمسح بيانات الموقع في المتصفح.', 'Хранится только на вашем телефоне: история проверок (без самих файлов), язык, размер текста и данные родственника, если вы их ввели. Всё это можно стереть, очистив данные сайта в браузере.'],
     'legal.p3': ['מנועי הזיהוי מורדים פעם אחת מאתרים חיצוניים (Hugging Face ו-jsDelivr). כמו בכל אתר, הם רואים את כתובת ה-IP של המכשיר, אבל לא את מה שאתה בודק.', 'The detection engines are downloaded once from outside sites (Hugging Face and jsDelivr). Like any website, they see your device\'s IP address, but not what you check.', 'تُنزَّل محركات الكشف مرة واحدة من مواقع خارجية (Hugging Face وjsDelivr). مثل أي موقع، ترى عنوان IP لجهازك، لكن ليس ما تفحصه.', 'Движки распознавания загружаются один раз с внешних сайтов (Hugging Face и jsDelivr). Как любой сайт, они видят IP-адрес устройства, но не то, что вы проверяете.'],
     'legal.p4': ['רק אם תלחץ בעצמך על "חיפוש ברשת" או "שתף", התמונה נשלחת לשירות שבחרת (למשל Google או WhatsApp), לפי מדיניות הפרטיות שלו.', 'Only if you tap "search the web" or "share" yourself is the image sent to the service you chose (e.g. Google or WhatsApp), under that service\'s privacy policy.', 'فقط إذا ضغطت بنفسك على "البحث في الويب" أو "مشاركة"، تُرسل الصورة إلى الخدمة التي اخترتها (مثل Google أو WhatsApp)، وفق سياسة الخصوصية الخاصة بها.', 'Только если вы сами нажмёте «поиск в интернете» или «поделиться», изображение отправится в выбранный вами сервис (например Google или WhatsApp) по его политике конфиденциальности.'],
@@ -1150,18 +918,9 @@
     'about.tip': ['אם מבקשים ממך כסף או קוד, גם אם הקול נשמע אמיתי, נתק והתקשר בעצמך למספר שאתה מכיר.', 'If someone asks you for money or a code, even if the voice sounds real, hang up and call back on a number you know.', 'إذا طلب منك أحد مالًا أو رمزًا، حتى لو بدا الصوت حقيقيًا، أغلق الخط واتصل بنفسك على رقم تعرفه.', 'Если у вас просят деньги или код, даже если голос звучит по-настоящему, положите трубку и перезвоните на известный вам номер.'],
     'stat.today':['היום', 'Today', 'اليوم', 'Сегодня'],
     'home.history': ['הבדיקות שלי', 'My checks', 'فحوصاتي', 'Мои проверки'],
-    'home.historyEmpty': ['עוד לא בדקת כלום. העלה קובץ, כתוב טקסט או הקלט כדי להתחיל. הרשימה נשמרת רק בטלפון שלך.', "You haven't checked anything yet. Upload a file, write text or record to start. This list stays on your phone only.", 'لم تفحص شيئًا بعد. ارفع ملفًا أو اكتب نصًا أو سجّل للبدء. القائمة تبقى على هاتفك فقط.', 'Вы ещё ничего не проверяли. Загрузите файл, напишите текст или запишите голос. Список хранится только на вашем телефоне.'],
-    'home.demos': ['דוגמאות מוכנות להדגמה', 'Ready-made demo examples', 'أمثلة جاهزة للعرض', 'Готовые примеры для демонстрации'],
+    'home.historyEmpty': ["עוד לא בדקת כלום. העלה קובץ או הקלט כדי להתחיל. הרשימה נשמרת רק בטלפון שלך.", "You haven't checked anything yet. Upload a file or record to start. This list stays on your phone only.", "لم تفحص شيئًا بعد. ارفع ملفًا أو سجّل للبدء. القائمة تبقى على هاتفك فقط.", "Вы ещё ничего не проверяли. Загрузите файл или запишите голос. Список хранится только на вашем телефоне."],
 
     'text.back': ['חזרה', 'Back', 'رجوع', 'Назад'],
-    'text.titleSimple': ['מה כתוב בהודעה?', 'What does the message say?', 'ماذا تقول الرسالة؟', 'Что написано в сообщении?'],
-    'text.titlePro': ['בדיקת טקסט', 'Text check', 'فحص النص', 'Проверка текста'],
-    'text.hintSimple': ['הדבק כאן הודעה שקיבלת, ונבדוק אם מחשב כתב אותה.', "Paste a message you got, and we'll check if a computer wrote it.", 'الصق هنا رسالة وصلتك وسنفحص إن كان حاسوب قد كتبها.', 'Вставьте полученное сообщение, и мы проверим, не написал ли его компьютер.'],
-    'text.hintPro': ['הדבק הודעה, פוסט או כתבה. הבדיקה מדויקת יותר באנגלית ובטקסט ארוך.', 'Paste a message, post or article. Works best on longer English text.', 'الصق رسالة أو منشورًا أو مقالًا. الفحص أدق مع النصوص الإنجليزية الطويلة.', 'Вставьте сообщение, пост или статью. Точнее всего для длинных текстов на английском.'],
-    'text.placeholder': ['הדבק או כתוב כאן את הטקסט', 'Paste or type the text here', 'الصق النص أو اكتبه هنا', 'Вставьте или введите текст'],
-    'text.check': ['בדוק', 'Check', 'افحص', 'Проверить'],
-    'text.short': ['כתוב לפחות 15 מילים כדי שנוכל לבדוק.', 'Enter at least 15 words so we can check.', 'اكتب 15 كلمة على الأقل لنتمكن من الفحص.', 'Введите хотя бы 15 слов для проверки.'],
-    'text.name': ['טקסט', 'Text', 'نص', 'Текст'],
 
     'scan.simple': ['בודק... רגע אחד', 'Checking... one moment', 'جارٍ الفحص... لحظة', 'Проверяем... секунду'],
     'scan.pro': ['סורק', 'Scanning', 'جارٍ الفحص', 'Сканирование'],
@@ -1171,10 +930,6 @@
     'scan.video': ['מכין את הסרטון...', 'Preparing the video...', 'جارٍ تجهيز الفيديو...', 'Готовим видео...'],
     'scan.frame': ['בודק פריים {i} מתוך {n}', 'Checking frame {i} of {n}', 'فحص الإطار {i} من {n}', 'Кадр {i} из {n}'],
     'scan.text': ['מנתח את סגנון הכתיבה...', 'Analyzing the writing style...', 'جارٍ تحليل أسلوب الكتابة...', 'Анализируем стиль письма...'],
-    'step.1': ['מעלה את הקובץ', 'Uploading file', 'رفع الملف', 'Загрузка файла'],
-    'step.2': ['מנתח פנים', 'Analyzing faces', 'تحليل الوجوه', 'Анализ лиц'],
-    'step.3': ['מנתח קול', 'Analyzing voice', 'تحليل الصوت', 'Анализ голоса'],
-    'step.4': ['מחפש עקבות AI', 'Looking for AI traces', 'البحث عن آثار الذكاء الاصطناعي', 'Поиск следов ИИ'],
 
     'v.simple.fake': ['זהירות! מזויף', 'Warning! Fake', 'تحذير! مزيف', 'Осторожно! Подделка'],
     'v.simple.real': ['נראה אמיתי', 'Looks real', 'يبدو حقيقيًا', 'Похоже на правду'],
@@ -1186,12 +941,8 @@
     'line.image.real': ['לא מצאנו סימנים לכך שהתמונה הזאת נוצרה על ידי מחשב.', 'We found no signs this photo was made by a computer.', 'لم نجد علامات على أن هذه الصورة من صنع حاسوب.', 'Мы не нашли признаков того, что фото создано компьютером.'],
     'line.video.fake': ['הסרטון הזה כנראה נוצר על ידי מחשב (AI). אל תאמין לו ואל תעביר אותו הלאה.', "This video was likely made by a computer (AI). Don't trust it or pass it on.", 'هذا الفيديو على الأرجح من صنع حاسوب (ذكاء اصطناعي). لا تصدقه ولا تعيد إرساله.', 'Это видео, вероятно, создано компьютером (ИИ). Не верьте ему и не пересылайте.'],
     'line.video.real': ['לא מצאנו סימנים לכך שהסרטון הזה נוצר על ידי מחשב.', 'We found no signs this video was made by a computer.', 'لم نجد علامات على أن هذا الفيديو من صنع حاسوب.', 'Мы не нашли признаков того, что видео создано компьютером.'],
-    'line.text.fake': ['הטקסט הזה כנראה נכתב על ידי מחשב (AI). אל תאמין לו ואל תעביר אותו הלאה.', "This text was likely written by a computer (AI). Don't trust it or pass it on.", 'هذا النص على الأرجح كتبه حاسوب (ذكاء اصطناعي). لا تصدقه ولا تعيد إرساله.', 'Этот текст, вероятно, написал компьютер (ИИ). Не верьте ему и не пересылайте.'],
-    'line.text.real': ['לא מצאנו סימנים לכך שהטקסט הזה נכתב על ידי מחשב.', 'We found no signs this text was written by a computer.', 'لم نجد علامات على أن هذا النص كتبه حاسوب.', 'Мы не нашли признаков того, что текст написал компьютер.'],
     'line.maybe': ['יש סימנים חשודים. אל תסמוך על זה עד שתבדוק במקור נוסף.', "There are suspicious signs. Don't rely on it until you check another source.", 'هناك علامات مريبة. لا تعتمد عليه حتى تتحقق من مصدر آخر.', 'Есть подозрительные признаки. Не доверяйте, пока не проверите в другом источнике.'],
     'sub.live': ['נבדק במנוע זיהוי שרץ במכשיר שלך. הקובץ לא נשלח לשום מקום.', 'Checked by a detection engine running on your device. The file never leaves it.', 'تم الفحص بمحرك يعمل على جهازك. الملف لا يُرسل إلى أي مكان.', 'Проверено движком на вашем устройстве. Файл никуда не отправляется.'],
-    'text.nonEn.line': ['עדיין קשה לנו לבדוק טקסט בשפה הזאת. אל תסמוך על התוצאה הזאת.', "We can't reliably check text in this language yet. Don't rely on this result.", 'لا يمكننا بعد فحص النصوص بهذه اللغة بدقة. لا تعتمد على هذه النتيجة.', 'Мы пока не умеем надёжно проверять текст на этом языке. Не полагайтесь на результат.'],
-    'text.nonEn.sub': ['המנוע אומן על אנגלית, ולכן בשפות אחרות התוצאה לא אמינה. נשפר את זה בהמשך.', "The engine was trained on English, so results in other languages aren't reliable yet.", 'تم تدريب المحرك على الإنجليزية، لذا النتائج بلغات أخرى غير موثوقة بعد.', 'Движок обучен на английском, поэтому для других языков результат пока ненадёжен.'],
 
     'bar.engine1': ['המנוע הראשי (GPTTrace): סימני AI', 'Main engine (GPTTrace): AI signs', 'المحرك الرئيسي (GPTTrace): علامات الذكاء الاصطناعي', 'Основной движок (GPTTrace): признаки ИИ'],
     'bar.videoEngine': ['מנוע הווידאו (GPTTrace): כל הסרטון', 'Video engine (GPTTrace): whole video', 'محرك الفيديو (GPTTrace): الفيديو كله', 'Видеодвижок (GPTTrace): всё видео'],
@@ -1236,33 +987,6 @@
     'toast.errText': ['משהו השתבש בבדיקה. נסה שוב.', 'Something went wrong. Try again.', 'حدث خطأ ما. حاول مرة أخرى.', 'Что-то пошло не так. Попробуйте ещё раз.'],
 
     // Demo examples
-    'd.video.file': ['סרטון מוואטסאפ', 'WhatsApp video', 'فيديو من واتساب', 'Видео из WhatsApp'],
-    'd.video.pt': ['כמעט בטוח מזויף', 'Almost certainly fake', 'شبه مؤكد أنه مزيف', 'Почти наверняка подделка'],
-    'd.video.ps': ['זוהו סימנים חזקים להחלפת פנים (Deepfake) ולשיבוט קול.', 'Strong signs of face swapping (deepfake) and voice cloning.', 'علامات قوية على تبديل الوجه (ديب فيك) واستنساخ الصوت.', 'Явные признаки подмены лица (дипфейк) и клонирования голоса.'],
-    'd.video.m1': ['הפנים לא תואמות את תנועת הראש', "The face doesn't match the head movement", 'الوجه لا يتطابق مع حركة الرأس', 'Лицо не совпадает с движением головы'],
-    'd.video.m2': ['הקול לא מסונכרן עם השפתיים', "The voice isn't synced with the lips", 'الصوت غير متزامن مع الشفاه', 'Голос не совпадает с губами'],
-    'd.voice.file': ['הקלטה קולית', 'Voice recording', 'تسجيل صوتي', 'Голосовая запись'],
-    'd.voice.st': ['זהירות! קול מזויף', 'Warning! Fake voice', 'تحذير! صوت مزيف', 'Осторожно! Поддельный голос'],
-    'd.voice.sl': ['הקול הזה נוצר על ידי מחשב. אם מבקשים ממך כסף, אל תעביר. התקשר קודם לבן המשפחה.', "This voice was made by a computer. If you're asked for money, don't send it. Call your family member first.", 'هذا الصوت من صنع حاسوب. إذا طُلب منك مال فلا ترسله. اتصل بفرد العائلة أولًا.', 'Этот голос создан компьютером. Если просят деньги — не переводите. Сначала позвоните родственнику.'],
-    'd.voice.pt': ['קול משובט', 'Cloned voice', 'صوت مستنسخ', 'Клонированный голос'],
-    'd.voice.ps': ['הקול נוצר בטכנולוגיית שיבוט קול (Voice Cloning).', 'The voice was made with voice-cloning technology.', 'تم إنشاء الصوت بتقنية استنساخ الصوت.', 'Голос создан технологией клонирования.'],
-    'd.voice.m1': ['נשימות חסרות בין משפטים', 'No breathing between sentences', 'لا توجد أنفاس بين الجمل', 'Нет дыхания между фразами'],
-    'd.voice.m2': ['גובה צליל אחיד מדי, לא טבעי', 'Unnaturally even pitch', 'نبرة متساوية بشكل غير طبيعي', 'Неестественно ровный тон'],
-    'd.image.file': ['תמונה מאינסטגרם', 'Instagram photo', 'صورة من إنستغرام', 'Фото из Instagram'],
-    'd.image.ps': ['לא נמצאו סימנים ליצירה או עריכה ב-AI.', 'No signs of AI generation or editing.', 'لا توجد علامات توليد أو تعديل بالذكاء الاصطناعي.', 'Нет признаков генерации или редактирования ИИ.'],
-    'd.unsure.file': ['סרטון מטיקטוק', 'TikTok video', 'فيديو من تيك توك', 'Видео из TikTok'],
-    'd.unsure.ps': ['חלק מהסימנים מצביעים על AI, אבל הסרטון דחוס ואיכותו נמוכה.', 'Some signs point to AI, but the video is compressed and low quality.', 'بعض العلامات تشير إلى الذكاء الاصطناعي، لكن الفيديو مضغوط ومنخفض الجودة.', 'Некоторые признаки указывают на ИИ, но видео сжато и низкого качества.'],
-    'd.unsure.m1': ['עיוות קל סביב הפה', 'Slight distortion around the mouth', 'تشوه طفيف حول الفم', 'Лёгкое искажение у рта'],
-    'd.face': ['זיהוי פנים', 'Face analysis', 'تحليل الوجه', 'Анализ лица'],
-    'd.clone': ['שיבוט קול', 'Voice cloning', 'استنساخ الصوت', 'Клонирование голоса'],
-    'd.lips': ['סנכרון שפתיים', 'Lip sync', 'تزامن الشفاه', 'Синхронизация губ'],
-    'd.bg': ['רקע ותאורה', 'Background and lighting', 'الخلفية والإضاءة', 'Фон и освещение'],
-    'd.noise': ['רעשי רקע מלאכותיים', 'Artificial background noise', 'ضوضاء خلفية مصطنعة', 'Искусственный фоновый шум'],
-    'd.rhythm': ['קצב דיבור', 'Speech rhythm', 'إيقاع الكلام', 'Ритм речи'],
-    'd.gen': ['יצירה ב-AI', 'AI generation', 'توليد بالذكاء الاصطناعي', 'Генерация ИИ'],
-    'd.faceEdit': ['עריכת פנים', 'Face editing', 'تعديل الوجه', 'Редактирование лица'],
-    'd.light': ['תאורה וצללים', 'Light and shadows', 'الإضاءة والظلال', 'Свет и тени'],
-    'd.quality': ['איכות הסרטון', 'Video quality', 'جودة الفيديو', 'Качество видео']
   };
 
   let lang = 'en';
@@ -1280,11 +1004,8 @@
     document.documentElement.dir = RTL.includes(l) ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll('[data-t-ph]').forEach(el => { el.placeholder = t(el.dataset.tPh); });
-    document.getElementById('country').value = l === 'en' ? 'US' : 'IL';
-    updatePhonePlaceholder();
     updateInstallButton();
     applyBigText();
-    renderPlus();
     try { localStorage.setItem('fakebreak-lang', l); } catch (e) { /* storage blocked */ }
     if (quiet) return;
     let seen = false;
@@ -1394,94 +1115,6 @@
     go('welcome');
   }
 
-  // ---------- Phone login (demo: the code is shown on screen; no SMS is sent and the number isn't stored) ----------
-  // Not used at the moment: the welcome screen goes straight to the age question. Kept for a real sign-in later.
-
-  let sentCode = null;
-
-  // Supported countries. Numbers are typed in local format; `valid` checks the digits only.
-  const COUNTRIES = {
-    IL: { prefix: '+972', placeholder: '050-123-4567', trunk: /^0/, valid: d => /^0?\d{8,9}$/.test(d) },
-    US: { prefix: '+1', placeholder: '(201) 555-0123', trunk: /^\+?1[\s-]*/, valid: d => /^1?[2-9]\d{2}[2-9]\d{6}$/.test(d) }
-  };
-
-  function updatePhonePlaceholder() {
-    const c = COUNTRIES[document.getElementById('country').value];
-    document.getElementById('phone-input').placeholder = c.placeholder;
-    document.getElementById('phone-err').textContent = '';
-  }
-
-  function sendCode() {
-    const country = COUNTRIES[document.getElementById('country').value];
-    const local = document.getElementById('phone-input').value.trim();
-    const digits = local.replace(/\D/g, '');
-    const raw = country.prefix + ' ' + local.replace(country.trunk, '');
-    const err = document.getElementById('phone-err');
-    if (!country.valid(digits) || /[^\d\s()+-]/.test(local)) {
-      err.textContent = t('login.badPhone');
-      go('login');
-      return;
-    }
-    err.textContent = '';
-    sentCode = String(Math.floor(100000 + Math.random() * 900000));
-    // TODO: send sentCode by SMS through a real provider (e.g. Firebase Phone Auth) instead of showing it.
-    document.getElementById('code-hint').innerHTML = '';
-    document.getElementById('code-hint').append(...t('code.hint').split('{phone}').flatMap((part, i) => {
-      if (i === 0) return [part];
-      const num = document.createElement('bdi');
-      num.textContent = raw;
-      return [num, part];
-    }));
-    const demo = document.getElementById('code-demo');
-    demo.textContent = t('code.demo') + ' ';
-    const b = document.createElement('b');
-    b.textContent = sentCode;
-    demo.appendChild(b);
-    document.getElementById('code-input').value = '';
-    document.getElementById('code-err').textContent = '';
-    go('code');
-  }
-
-  function verifyCode() {
-    const entered = document.getElementById('code-input').value.replace(/\D/g, '');
-    if (entered !== sentCode) {
-      document.getElementById('code-err').textContent = t('code.wrong');
-      return;
-    }
-    sentCode = null;
-    go('age');
-  }
-
-  // Prepared results for the demo rows (text is looked up by key). Real uploads go through the engine below.
-  const DEMOS = {
-    video: { kind: 'video', verdict: 'fake', pct: 88, file: 'd.video.file', pt: 'd.video.pt', ps: 'd.video.ps',
-      total: 24, segments: [[7, 11], [15, 19]], marks: [[7, 'd.video.m1'], [15, 'd.video.m2']],
-      bars: [['d.face', 92], ['d.clone', 81], ['d.lips', 76], ['d.bg', 34]] },
-    voice: { kind: 'voice', verdict: 'fake', pct: 94, file: 'd.voice.file', st: 'd.voice.st', sl: 'd.voice.sl', pt: 'd.voice.pt', ps: 'd.voice.ps',
-      total: 42, segments: [[0, 42]], marks: [[3, 'd.voice.m1'], [18, 'd.voice.m2']],
-      bars: [['d.clone', 94], ['d.noise', 71], ['d.rhythm', 63]] },
-    image: { kind: 'image', verdict: 'real', pct: 9, file: 'd.image.file', ps: 'd.image.ps',
-      total: null, segments: [], marks: [],
-      bars: [['d.gen', 9], ['d.faceEdit', 6], ['d.light', 12]] },
-    unsure: { kind: 'video', verdict: 'maybe', pct: 55, file: 'd.unsure.file', ps: 'd.unsure.ps',
-      total: 31, segments: [[12, 16]], marks: [[12, 'd.unsure.m1']],
-      bars: [['d.face', 58], ['d.lips', 52], ['d.quality', 28]] }
-  };
-
-  function demoResult(key) {
-    const d = DEMOS[key];
-    return {
-      kind: d.kind, file: t(d.file), verdict: d.verdict, pct: d.pct, live: false,
-      simpleTitle: d.st ? t(d.st) : t('v.simple.' + d.verdict),
-      simpleLine: d.sl ? t(d.sl) : verdictLine(d.kind, d.verdict),
-      proTitle: d.pt ? t(d.pt) : t('v.pro.' + d.verdict),
-      proSub: t(d.ps),
-      total: d.total, segments: d.segments,
-      marks: d.marks.map(([s, k]) => [s, t(k)]),
-      bars: d.bars.map(([k, p]) => [t(k), p])
-    };
-  }
-
   const ICONS = {
     fake: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     real: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
@@ -1530,94 +1163,6 @@
     try { localStorage.setItem('fakebreak-big', on ? '1' : '0'); } catch (e) { /* storage blocked */ }
     applyBigText();
   }
-
-  // ---------- FakeBreak Plus ($5 a month) ----------
-  // Payments run through Lemon Squeezy: whoever pays gets a license code by email, and the app checks
-  // that code directly with Lemon Squeezy's license API (no server of our own, no secret key in the app).
-  // To go live, an adult opens the Lemon Squeezy store, makes a $5/month subscription product with
-  // license keys turned on, and fills in the two values below. Until then "Join" says it's coming soon.
-  const PLUS_CHECKOUT_URL = '';  // the product's checkout link, e.g. https://fakebreak.lemonsqueezy.com/buy/...
-  const PLUS_STORE_ID = 0;       // the store's id, so codes from other Lemon Squeezy stores don't work
-  const PLUS_KEY = 'fakebreak-plus';
-  const LICENSE_API = 'https://api.lemonsqueezy.com/v1/licenses/';
-
-  function loadPlus() {
-    try { return JSON.parse(localStorage.getItem(PLUS_KEY)); } catch (e) { return null; }
-  }
-
-  function isPlus() {
-    return !!loadPlus();
-  }
-
-  function renderPlus() {
-    const on = isPlus();
-    document.querySelectorAll('[data-plus-link]').forEach(b => { b.textContent = t(on ? 'plans.linkOn' : 'plans.link'); });
-    document.getElementById('plans').classList.toggle('is-plus', on);
-  }
-
-  function openPlans() {
-    document.getElementById('plus-err').textContent = '';
-    renderPlus();
-    go('plans');
-  }
-
-  function buyPlus() {
-    if (!PLUS_CHECKOUT_URL) {
-      toast(t('plans.soon'));
-      return;
-    }
-    window.open(PLUS_CHECKOUT_URL, '_blank');
-  }
-
-  async function licenseCall(action, fields) {
-    const res = await fetch(LICENSE_API + action, {
-      method: 'POST',
-      headers: { Accept: 'application/json' },
-      body: new URLSearchParams(fields)
-    });
-    return res.json();
-  }
-
-  async function activatePlus() {
-    const key = document.getElementById('plus-code').value.trim();
-    const err = document.getElementById('plus-err');
-    const btn = document.getElementById('plus-activate');
-    err.textContent = '';
-    if (!key) { err.textContent = t('plans.noCode'); return; }
-    btn.disabled = true;
-    try {
-      const r = await licenseCall('activate', { license_key: key, instance_name: 'FakeBreak ' + navigator.platform });
-      if (!r.activated || (PLUS_STORE_ID && r.meta && r.meta.store_id !== PLUS_STORE_ID)) {
-        err.textContent = t('plans.badCode');
-        return;
-      }
-      try { localStorage.setItem(PLUS_KEY, JSON.stringify({ key, instance: r.instance.id, checked: Date.now() })); } catch (e) { /* storage blocked */ }
-      renderPlus();
-      toast(t('plans.welcome'));
-    } catch (e) {
-      err.textContent = t('plans.offline');
-    } finally {
-      btn.disabled = false;
-    }
-  }
-
-  // Once a day, make sure the subscription is still paid; a cancelled one turns Plus off.
-  // No connection keeps Plus on, so a weak signal never locks a paying user out.
-  async function checkPlus() {
-    const p = loadPlus();
-    if (!p || Date.now() - p.checked < 24 * 3600 * 1000) return;
-    try {
-      const r = await licenseCall('validate', { license_key: p.key, instance_id: p.instance });
-      if (r.valid) {
-        p.checked = Date.now();
-        localStorage.setItem(PLUS_KEY, JSON.stringify(p));
-      } else {
-        localStorage.removeItem(PLUS_KEY);
-      }
-      renderPlus();
-    } catch (e) { /* offline: try again next time */ }
-  }
-  setTimeout(checkPlus, 3000);
 
   function loadFamily() {
     try { return JSON.parse(localStorage.getItem('fakebreak-family')); } catch (e) { return null; }
@@ -1751,11 +1296,6 @@
         const blob = await fileRes.blob();
         return analyzeFile(new File([blob], name, { type: blob.type || fileRes.headers.get('Content-Type') || '' }));
       }
-      if (textRes) {
-        openText();
-        document.getElementById('text-input').value = await textRes.text();
-        return;
-      }
     } catch (e) {
       console.error(e);
     }
@@ -1764,7 +1304,6 @@
 
   // ---------- Detection engine (runs fully in the browser, files never leave the device) ----------
 
-  const TRANSFORMERS_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1';
   // The WebGPU build also contains the regular (wasm) engine, so it's the only copy we load.
   const ORT_URL = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.webgpu.bundle.min.mjs';
   // Perception Encoder classifier (Deckard618/imdet pe_small). Output 0 = fake, 1 = real. Input: shorter
@@ -1799,33 +1338,12 @@
   const VAD_CHUNK = 512;              // 32 ms at 16 kHz
   // 1 s: short WhatsApp-style clips (Kan news snippets had 1-1.5 s of speech) were being skipped at 1.5 s.
   const MIN_SPEECH_SECONDS = 1.0;
-  const TEXT_MODEL = 'onnx-community/tmr-ai-text-detector-ONNX'; // labels: human / ai
 
-  let transformers = null;
-  const pipes = {};
   let ort = null;
   let peSession = null;
 
   function downloadProgress(loaded, total) {
     setProgress(t('scan.download', { p: Math.round(loaded / total * 100) }));
-  }
-
-  async function getPipe(task, model) {
-    if (!transformers) transformers = await import(TRANSFORMERS_URL);
-    if (!pipes[model]) {
-      const files = {};
-      pipes[model] = transformers.pipeline(task, model, {
-        dtype: 'q8',
-        device: 'wasm',
-        progress_callback: p => {
-          if (p.status !== 'progress' || !p.total) return;
-          files[p.file] = [p.loaded, p.total];
-          const [loaded, total] = Object.values(files).reduce((a, [l, tot]) => [a[0] + l, a[1] + tot], [0, 0]);
-          downloadProgress(loaded, total);
-        }
-      }).catch(e => { delete pipes[model]; throw e; });
-    }
-    return pipes[model];
   }
 
   // Download a model file once, showing progress, and keep it in the browser cache for next time.
@@ -2117,15 +1635,6 @@
     const text = latin1.decode(bytes.subarray(0, 2 * 1024 * 1024)) + latin1.decode(bytes.subarray(Math.max(0, bytes.length - 256 * 1024)));
     const hit = AI_MARKERS.find(([marker]) => text.includes(marker));
     return hit ? hit[1] : null;
-  }
-
-  // Probability (0..1) that the input is AI-made, from a classifier's label scores.
-  function aiProb(output, aiLabel, humanLabel) {
-    const find = l => output.find(o => o.label.toLowerCase() === l);
-    const ai = find(aiLabel);
-    if (ai) return ai.score;
-    const human = find(humanLabel);
-    return human ? 1 - human.score : 0.5;
   }
 
   // Draw a region of an image ([sx, sy, sw, sh], default: all of it) into an N×N canvas and return
@@ -2513,9 +2022,9 @@
         }
         if (label) bars.unshift([t('bar.label'), 100]);
         if (current && current.preview) URL.revokeObjectURL(current.preview);
-        showResult(buildResult('image', file.name, label ? 98 : c.pct, {
+        showResult(callAdvice(buildResult('image', file.name, label ? 98 : c.pct, {
           verdict: c.verdict, bars, preview: url, heat, ...(proSub ? { proSub } : {}), ...labelled
-        }));
+        })));
         return;
       }
 
@@ -2606,65 +2115,15 @@
       }
       marks.sort((a, b) => a[0] - b[0]);
 
-      showResult(buildResult('video', file.name, label ? 98 : Math.min(98, pct), {
+      showResult(callAdvice(buildResult('video', file.name, label ? 98 : Math.min(98, pct), {
         verdict, proSub, total: duration, segments, marks, bars,
         ...(verdict === 'maybe' ? { simpleLine: t('line.videoNew') } : {}),
         ...labelled
-      }));
+      })));
     } catch (e) {
       console.error(e);
       goHome();
       toast(t('toast.errFile'));
-    }
-  }
-
-  // ---------- Text ----------
-
-  function openText() {
-    document.getElementById('text').className = 'screen ' + mode;
-    document.getElementById('text-title').textContent = t(mode === 'simple' ? 'text.titleSimple' : 'text.titlePro');
-    document.getElementById('text-hint').textContent = t(mode === 'simple' ? 'text.hintSimple' : 'text.hintPro');
-    document.getElementById('text-err').textContent = '';
-    go('text');
-  }
-
-  // The text model leans toward "AI": in our tests, casual human messages scored 73-92 and AI text 99.
-  // Map raw scores so only 97+ reads as AI (70+), under 60 reads as human (30-), and the rest as "not sure".
-  function calibrateText(raw) {
-    const lerp = (x, x0, x1, y0, y1) => y0 + (x - x0) / (x1 - x0) * (y1 - y0);
-    if (raw >= 97) return Math.round(lerp(raw, 97, 100, 70, 100));
-    if (raw >= 60) return Math.round(lerp(raw, 60, 97, 31, 69));
-    return Math.round(lerp(raw, 0, 60, 0, 30));
-  }
-
-  async function checkText() {
-    const text = document.getElementById('text-input').value.trim();
-    const err = document.getElementById('text-err');
-    if (text.split(/\s+/).length < 15) {
-      err.textContent = t('text.short');
-      return;
-    }
-    err.textContent = '';
-    showScanning(t('text.name'), t('scan.connecting'));
-    try {
-      const pipe = await getPipe('text-classification', TEXT_MODEL);
-      setProgress(t('scan.text'));
-      const out = await pipe(text, { top_k: 2 });
-      const pct = calibrateText(aiProb(out, 'ai', 'human') * 100);
-      const letters = text.match(/\p{L}/gu) || [];
-      const latin = text.match(/[a-zA-Z]/g) || [];
-      const extra = { bars: [[t('bar.txtAi'), pct], [t('bar.txtHuman'), 100 - pct]] };
-      if (latin.length / Math.max(1, letters.length) < 0.8) {
-        // The text model was trained on English, so we never give a confident verdict on other scripts.
-        extra.verdict = 'maybe';
-        extra.simpleLine = t('text.nonEn.line');
-        extra.proSub = t('text.nonEn.sub');
-      }
-      showResult(buildResult('text', t('text.name'), pct, extra));
-    } catch (e) {
-      console.error(e);
-      openText();
-      toast(t('toast.errText'));
     }
   }
 
@@ -2805,90 +2264,27 @@
     recorder.stop();
   }
 
-  // ---------- Suspicious call: one big button, records the call on speaker for 12 s, then plain advice ----------
+  // ---------- Emergency: record the screen, send the recording, get plain advice ----------
+  // A screen recording (with sound) of a video call or a suspicious video is checked like any video: picture by
+  // the video engine, sound by the voice engine. A WhatsApp voice message works too.
 
-  const CALL_SECONDS = 12;
   let callMode = false;
-  let callTimer = null;
 
-  // A voice message or a recording of the call, from the phone's files (WhatsApp, the phone's call recorder).
   function pickCallFile() {
     const input = document.createElement('input');
     input.type = 'file';
-    input.accept = 'audio/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr,.3gp';
+    input.accept = 'video/*,audio/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr,.3gp';
     input.onchange = () => { if (input.files[0]) analyzeFile(input.files[0]); };
     input.click();
   }
 
-  // Recording live only works from a second device next to the phone on speaker.
-  function showCallLive() {
-    document.getElementById('call-live').classList.add('show');
-    document.getElementById('call-btn').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
   function openCall() {
     callMode = true;
-    document.getElementById('call-live').classList.remove('show');
-    document.getElementById('call-count').textContent = '';
-    document.getElementById('call-label').textContent = t('call.tap');
-    document.getElementById('call-err').textContent = '';
-    document.getElementById('call-btn').classList.remove('on');
     go('call');
-    getVoiceSession().catch(() => { /* the check reports the reason if it still fails */ });
   }
 
   function endCall() {
     callMode = false;
-    clearInterval(callTimer);
-  }
-
-  async function toggleCallRecording() {
-    if (recorder) return finishCall();
-    const err = document.getElementById('call-err');
-    let stream;
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    } catch (e) {
-      err.textContent = t('rec.denied');
-      return;
-    }
-    err.textContent = '';
-    const chunks = [];
-    recorder = new MediaRecorder(stream);
-    recorder.ondataavailable = e => chunks.push(e.data);
-    recorder.onstop = () => {
-      stream.getTracks().forEach(tr => tr.stop());
-      if (recorder && recorder.analyze) {
-        const type = recorder.mimeType || 'audio/webm';
-        analyzeFile(new File([new Blob(chunks, { type })], t('rec.name') + '.webm', { type }));
-      }
-      recorder = null;
-    };
-    try {
-      recorder.start();
-    } catch (e) {
-      stream.getTracks().forEach(tr => tr.stop());
-      recorder = null;
-      err.textContent = t('rec.failed');
-      return;
-    }
-    document.getElementById('call-btn').classList.add('on');
-    document.getElementById('call-label').textContent = t('call.listening');
-    let left = CALL_SECONDS;
-    document.getElementById('call-count').textContent = left;
-    callTimer = setInterval(() => {
-      left--;
-      document.getElementById('call-count').textContent = Math.max(0, left);
-      if (left <= 0) finishCall();
-    }, 1000);
-  }
-
-  function finishCall() {
-    clearInterval(callTimer);
-    document.getElementById('call-btn').classList.remove('on');
-    if (!recorder) return;
-    recorder.analyze = true;
-    recorder.stop();
   }
 
   // In call mode, the simple result speaks in plain instructions instead of "fake / real".
@@ -2898,78 +2294,6 @@
     d.simpleTitle = d.pct == null ? d.simpleTitle : t('call.r.' + v + '.t');
     d.simpleLine = (d.pct == null ? d.simpleLine + ' ' : '') + t('call.r.' + (d.pct == null ? 'maybe' : v) + '.l');
     return d;
-  }
-
-  // ---------- Investor demo: 5 real examples, back to back, through the real engines ----------
-  // Engines are loaded up front so nothing stalls in front of an investor. The deepfake-video step uses
-  // a prepared example (labelled as such); the other four are real checks of real files.
-
-  const VOICE_DS = 'https://datasets-server.huggingface.co/rows?dataset=garystafford/deepfake-audio-detection&config=default&split=train&length=1&offset=';
-  const DEMO_STEPS = [
-    { key: 'demo.s1', file: async () => fileFromUrl('https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/diffusers/astronaut.jpg', 'ai-image.jpg', 'image/jpeg') },
-    // City street photo: every engine scores it ~0-4% (the tiger photo trips the second engine at 72%).
-    { key: 'demo.s2', file: async () => fileFromUrl('https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/city-streets.jpg', 'real-photo.jpg', 'image/jpeg') },
-    { key: 'demo.s3', file: async () => fileFromUrl(await voiceRowUrl(1300), 'cloned-voice.wav', 'audio/wav') },
-    { key: 'demo.s4', file: async () => fileFromUrl(await voiceRowUrl(300), 'real-voice.wav', 'audio/wav') },
-    { key: 'demo.s5', demo: 'video' }
-  ];
-  let demoIndex = -1;
-
-  async function fileFromUrl(url, name, type) {
-    return new File([await (await fetch(url)).blob()], name, { type });
-  }
-  async function voiceRowUrl(offset) {
-    const audio = (await (await fetch(VOICE_DS + offset)).json()).rows[0].row.audio;
-    return (audio[0] || audio).src;
-  }
-
-  function demoBar(show, labelKey) {
-    const bar = document.getElementById('demo-bar');
-    bar.classList.toggle('show', show);
-    if (!show) return;
-    document.getElementById('demo-step').textContent = demoIndex < 0 ? '…' : `${demoIndex + 1}/${DEMO_STEPS.length}`;
-    document.getElementById('demo-label').textContent = t(labelKey);
-    document.getElementById('demo-next').textContent = t(demoIndex >= DEMO_STEPS.length - 1 ? 'demo.finish' : 'demo.next');
-  }
-
-  async function startInvestorDemo() {
-    mode = 'pro';
-    demoIndex = -1;
-    demoBar(true, 'demo.loading');
-    document.getElementById('demo-next').disabled = true;
-    showScanning('FakeBreak', t('scan.connecting'));
-    try {
-      await getGtSession(); await getPeSession();
-      await getVoiceSession(); await getVadSession();
-    } catch (e) {
-      console.error(e);
-    }
-    demoNext();
-  }
-
-  async function demoNext() {
-    if (demoIndex >= DEMO_STEPS.length - 1) return demoEnd();
-    demoIndex++;
-    const step = DEMO_STEPS[demoIndex];
-    demoBar(true, step.key);
-    const next = document.getElementById('demo-next');
-    next.disabled = true;
-    try {
-      if (step.demo) startDemo(step.demo);
-      else await analyzeFile(await step.file());
-    } catch (e) {
-      console.error(e);
-      toast(t('toast.errFile'));
-    }
-    // Wait until the result is on screen, then allow moving on.
-    for (let i = 0; i < 300 && document.querySelector('.screen.active').id === 'scan'; i++) await new Promise(r => setTimeout(r, 500));
-    next.disabled = false;
-  }
-
-  function demoEnd() {
-    demoIndex = -1;
-    demoBar(false);
-    goHome();
   }
 
   // ---------- Screens ----------
@@ -2990,25 +2314,6 @@
     go('scan');
   }
   function setProgress(msg) { document.getElementById('scan-progress').textContent = msg; }
-
-  function startDemo(key) {
-    const result = demoResult(key);
-    showScanning(result.file);
-    if (mode === 'simple') {
-      setTimeout(() => showResult(result), 2200);
-      return;
-    }
-    const list = document.getElementById('scan-steps');
-    ['step.1', 'step.2', 'step.3', 'step.4'].forEach(k => { const li = document.createElement('li'); li.textContent = t(k); list.appendChild(li); });
-    const items = list.children;
-    let i = 0;
-    const tick = () => {
-      if (i > 0) items[i - 1].className = 'done';
-      if (i < items.length) { items[i].className = 'now'; i++; setTimeout(tick, 600); }
-      else setTimeout(() => showResult(result), 300);
-    };
-    tick();
-  }
 
   function fmtTime(sec) {
     const s = Math.round(sec);
