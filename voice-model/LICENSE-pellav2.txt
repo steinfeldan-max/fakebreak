@@ -1,0 +1,9 @@
+pellav2 voice detector by Pella Research
+https://huggingface.co/Sadanie/pellav2-audio-deepfake-detector
+
+Pella Community License
+
+Free for individuals, researchers and companies with under $5M in annual revenue. Companies with $5M or more in annual revenue need a commercial license. Email info@pellaresearch.com.
+
+The copy in this folder was modified by FakeBreak: converted to ONNX, compressed to 4-bit and split into parts, with 6 damaged tensors replaced by weights from facebook/w2v-bert-2.0 (MIT).
+silero_vad.onnx is Silero VAD, MIT License, Copyright (c) 2020-present Silero Team. The MIT text is in ../licenses.html.
