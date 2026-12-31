@@ -158,6 +158,13 @@
   #welcome .tagline { font-size: 22px; color: var(--violet-soft); }
   #welcome .sub { font-size: 16px; color: #AFA9EC; line-height: 1.6; max-width: 280px; }
 
+  .in-app { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(20, 17, 52, .82); align-items: center; justify-content: center; padding: 20px; }
+  .in-app.show { display: flex; }
+  .in-app-card { background: #fff; color: var(--ink); border-radius: 22px; padding: 22px; max-width: 360px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+  .in-app-card h2 { font-size: 22px; line-height: 1.3; }
+  .in-app-card p { font-size: 16px; line-height: 1.5; color: #3a3760; }
+  .in-app-copy { background: var(--violet-soft); color: var(--ink); font-size: 17px; padding: 14px; width: 100%; }
+
   /* Form fields */
   .field {
     font-family: inherit;
@@ -511,6 +518,18 @@
     <div class="scene" id="scene"></div>
   </section>
 
+  <!-- Shown when the link was opened inside TikTok, Instagram, etc. -->
+  <div class="in-app" id="in-app">
+    <div class="in-app-card">
+      <h2 data-in-app="inapp.title"></h2>
+      <p data-in-app="inapp.text"></p>
+      <button class="btn btn-primary" id="in-app-open" onclick="openOutside()" data-in-app="inapp.open"></button>
+      <p data-in-app="inapp.menu"></p>
+      <button class="btn in-app-copy" onclick="copyAppLink(this)" data-in-app="inapp.copy"></button>
+      <button class="link-btn" onclick="document.getElementById('in-app').classList.remove('show')" data-in-app="inapp.stay"></button>
+    </div>
+  </div>
+
   <!-- Screen 1: welcome -->
   <section class="screen" id="welcome">
     <div class="hero">
@@ -851,6 +870,12 @@
     'call.r.real.t': ["נראה אמיתי", "Looks real", "يبدو حقيقيًا", "Похоже на настоящее"],
     'call.r.real.l': ['אבל זכור: אם מבקשים כסף בטלפון, תמיד נתק והתקשר בעצמך כדי לוודא.', 'But remember: if someone asks for money on the phone, always hang up and call back yourself to check.', 'لكن تذكّر: إذا طلب أحد مالًا عبر الهاتف، أغلق الخط دائمًا واتصل بنفسك للتأكد.', 'Но помните: если по телефону просят деньги, всегда перезванивайте сами, чтобы проверить.'],
     'install.btn':['📲 התקן את FakeBreak על מסך הבית', '📲 Install FakeBreak on your home screen', '📲 ثبّت FakeBreak على الشاشة الرئيسية', '📲 Установить FakeBreak на главный экран'],
+    'inapp.title': ["כדאי לפתוח בדפדפן רגיל 🌐", "Better in your normal browser 🌐", "الأفضل في متصفحك العادي 🌐", "Лучше открыть в обычном браузере 🌐"],
+    'inapp.text': ["נפתחתם בתוך אפליקציה אחרת, ושם הבדיקה עלולה לא לעבוד. בכרום או בספארי היא עובדת טוב יותר.", "You're inside another app, where checks may not work. They work better in Chrome or Safari.", "أنت داخل تطبيق آخر، وقد لا يعمل الفحص هناك. يعمل بشكل أفضل في Chrome أو Safari.", "Вы внутри другого приложения, где проверка может не работать. В Chrome или Safari она работает лучше."],
+    'inapp.open': ["פתחו בדפדפן", "Open in browser", "افتح في المتصفح", "Открыть в браузере"],
+    'inapp.menu': ["או: לחצו על ••• למעלה ובחרו \"פתיחה בדפדפן\".", "Or: tap ••• at the top and choose \"Open in browser\".", "أو: اضغط ••• في الأعلى واختر \"فتح في المتصفح\".", "Или: нажмите ••• вверху и выберите «Открыть в браузере»."],
+    'inapp.copy': ["העתיקו את הקישור", "Copy the link", "انسخ الرابط", "Скопировать ссылку"],
+    'inapp.stay': ["להמשיך כאן בכל זאת", "Continue here anyway", "المتابعة هنا على أي حال", "Всё равно продолжить здесь"],
     'install.ios': ['לחץ על כפתור השיתוף ⬆️ בתחתית Safari, ואז "הוסף למסך הבית".', 'Tap the Share button ⬆️ at the bottom of Safari, then "Add to Home Screen".', 'اضغط زر المشاركة ⬆️ أسفل Safari، ثم "إضافة إلى الشاشة الرئيسية".', 'Нажмите «Поделиться» ⬆️ внизу Safari, затем «На экран Домой».'],
     'intro.watch':['צפה בסרטון ההדרכה', 'Watch the guide', 'شاهد الفيديو التعريفي', 'Смотреть обучение'],
     'welcome.start':['בואו נתחיל', "Let's start", 'لنبدأ', 'Начать'],
@@ -1067,6 +1092,37 @@
     try { seen = localStorage.getItem('fakebreak-intro-seen') === '1'; } catch (e) { /* storage blocked */ }
     if (seen) go('welcome');
     else playIntro();
+  }
+
+  // ---------- Opened inside another app (the link in a TikTok bio opens in TikTok's own browser) ----------
+  // Those built-in browsers often block big downloads, the microphone and file picking, so suggest a real one.
+
+  const IN_APP = /BytedanceWebview|musical_ly|TikTok|trill_|Instagram|FBAN|FBAV|FB_IAB|Snapchat/i.test(navigator.userAgent);
+
+  function showInApp() {
+    if (!IN_APP) return;
+    // The language isn't chosen yet on a first visit, so follow the phone's.
+    const code = (navigator.language || 'en').slice(0, 2);
+    const i = Math.max(0, LANGS.indexOf(LANGS.includes(code) ? code : 'en'));
+    const box = document.getElementById('in-app');
+    box.dir = RTL.includes(LANGS[i]) ? 'rtl' : 'ltr';
+    box.querySelectorAll('[data-in-app]').forEach(el => { el.textContent = S[el.dataset.inApp][i]; });
+    // Android can hand the page to the default browser; iPhones have no such link, only the ••• menu.
+    document.getElementById('in-app-open').style.display = /android/i.test(navigator.userAgent) ? '' : 'none';
+    box.classList.add('show');
+  }
+
+  function openOutside() {
+    location.href = 'intent://steinfeldan-max.github.io/fakebreak/#Intent;scheme=https;action=android.intent.action.VIEW;end';
+  }
+
+  async function copyAppLink(btn) {
+    try {
+      await navigator.clipboard.writeText('https://steinfeldan-max.github.io/fakebreak/');
+      btn.textContent = '✓';
+    } catch (e) {
+      btn.textContent = 'steinfeldan-max.github.io/fakebreak';
+    }
   }
 
   // ---------- Install to home screen (free, no app store) ----------
@@ -1398,6 +1454,9 @@
   // 4-second window in the browser, so we check at most 3 windows.
   // Input: pella.js fbank features [1, T, 160] + attention mask [1, T]; output: one logit (sigmoid = fake).
   const VOICE_MODEL_DIR = 'voice-model/';
+  // The same files through jsDelivr's free network, pinned to one commit: GitHub Pages allows about 100 GB a month,
+  // which is only ~270 first-time voice checks. Our own copy is the backup.
+  const VOICE_MODEL_CDN = 'https://cdn.jsdelivr.net/gh/steinfeldan-max/fakebreak@788f4d6f7c7a1f72073d5eba3fc2a31d4a121987/voice-model/';
   const VOICE_WINDOWS = 3;
   // Speech detector (Silero VAD v5, MIT, 2 MB). pellav2 only knows speech: on music and background noise
   // it said "fake" 92-100%, so we only send it 4-second windows that are mostly speech.
@@ -1566,14 +1625,30 @@
             bytes = new Uint8Array(hit);
           } else {
             bytes = new Uint8Array(manifest.size);
-            let loaded = 0;
-            for (let i = 0; i < manifest.parts; i++) {
-              const res = await fetch(VOICE_MODEL_DIR + 'pellav2.part' + String(i).padStart(2, '0'));
-              if (!res.ok) throw new Error('HTTP ' + res.status);
-              const part = new Uint8Array(await res.arrayBuffer());
-              bytes.set(part, loaded);
-              loaded += part.length;
-              downloadProgress(loaded, manifest.size);
+            const download = async dirs => {
+              let loaded = 0;
+              for (let i = 0; i < manifest.parts; i++) {
+                const name = 'pellav2.part' + String(i).padStart(2, '0');
+                let part = null;
+                for (const dir of dirs) {
+                  try {
+                    const res = await fetch(dir + name);
+                    if (res.ok) { part = new Uint8Array(await res.arrayBuffer()); break; }
+                  } catch (e) { /* try the next address */ }
+                }
+                if (!part) throw new Error('could not download ' + name);
+                bytes.set(part, loaded);
+                loaded += part.length;
+                downloadProgress(loaded, manifest.size);
+              }
+            };
+            // The file must be exactly the engine we tested, whichever address it came from.
+            const intact = async () => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
+              .map(b => b.toString(16).padStart(2, '0')).join('') === manifest.sha256;
+            await download([VOICE_MODEL_CDN, VOICE_MODEL_DIR]);
+            if (!await intact()) {
+              await download([VOICE_MODEL_DIR]);
+              if (!await intact()) throw new Error('damaged download');
             }
             if (cache) try { await cache.put(key, new Response(bytes)); } catch (e) { /* storage full: just skip caching */ }
           }
@@ -2828,6 +2903,7 @@
     setTimeout(() => el.classList.remove('show'), 2500);
   }
 
+  showInApp();
   if (new URLSearchParams(location.search).has('shared')) openShared();
 </script>
 <!-- Anonymous visit counter (GoatCounter, no cookies). count.js is a local copy, ISC license. -->
