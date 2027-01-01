@@ -744,7 +744,6 @@
     <div class="file" id="scan-file"></div>
     <div class="progress" id="scan-progress"></div>
     <div class="progress" id="scan-wait" role="status" style="font-weight:700"></div>
-    <button class="btn btn-primary" id="scan-notify" style="display:none" onclick="askNotify()" data-t="notify.btn"></button>
     <ul class="steps" id="scan-steps"></ul>
   </section>
 
@@ -1016,7 +1015,7 @@
     'legal.privacyH': ['📄 מדיניות פרטיות', '📄 Privacy policy', '📄 سياسة الخصوصية', '📄 Политика конфиденциальности'],
     'legal.draft': ['טיוטה לגרסת ההדגמה. לפני השקה רשמית היא תיבדק עם עורך דין.', 'Draft for the demo version. It will be reviewed by a lawyer before an official launch.', 'مسودة لنسخة العرض. ستتم مراجعتها مع محامٍ قبل الإطلاق الرسمي.', 'Черновик для демо-версии. Перед официальным запуском его проверит юрист.'],
     'legal.p1': ["הבדיקה עצמה רצה בתוך הטלפון שלך. התמונות, הסרטונים וההקלטות שאתה בודק לא נשלחים לשום שרת שלנו.", "The check itself runs inside your phone. The photos, videos and recordings you check are not sent to any server of ours.", "يتم الفحص داخل هاتفك. الصور والفيديوهات والتسجيلات التي تفحصها لا تُرسل إلى أي خادم لنا.", "Проверка выполняется внутри вашего телефона. Фото, видео и записи, которые вы проверяете, не отправляются ни на какой наш сервер."],
-    'legal.p2': ["מה נשמר בטלפון בלבד: היסטוריית הבדיקות (שם הקובץ, התוצאה, פרטי מצלמה אם יש והמשוב שלך, בלי הקבצים עצמם), השפה, התצוגה, האישור לתנאים ופרטי בן המשפחה אם הזנת. נשמרים גם מנועי הזיהוי (כולל חלקים מהורדה שנעצרה), עותק של האפליקציה, קובץ ששיתפת אליה עד שהיא נפתחת, וסימונים טכניים קטנים. אם תאשר התראות, הטלפון עצמו יוצר אותן ושום דבר לא נשלח אלינו. אפשר לכבות אותן בהגדרות הדפדפן. אפשר למחוק הכול דרך ניקוי נתוני האתר בדפדפן.", "Stored on your phone only: the check history (file name, result, camera details if any and your feedback, without the files themselves), language, display settings, your acceptance of the terms and the family helper details if you entered them. Also kept: the detection engines (including parts of a download that stopped), a copy of the app, a file you shared to it until it opens, and small technical marks. If you allow notifications, your phone creates them itself and nothing is sent to us; you can turn them off in the browser settings. You can erase all of it by clearing the site data in your browser.", "ما يُحفظ على هاتفك فقط: سجل الفحوصات (اسم الملف، النتيجة، بيانات الكاميرا إن وجدت وملاحظاتك، بدون الملفات نفسها)، اللغة، إعدادات العرض، موافقتك على الشروط وبيانات فرد العائلة إن أدخلتها. يُحفظ أيضًا: محركات الكشف (بما فيها أجزاء من تنزيل توقف)، ونسخة من التطبيق، وملف شاركته معه إلى أن يُفتح، وعلامات تقنية صغيرة. إذا سمحت بالإشعارات فهاتفك ينشئها بنفسه ولا يُرسل إلينا شيء، ويمكنك إيقافها من إعدادات المتصفح. يمكنك حذف كل ذلك بمسح بيانات الموقع في المتصفح.", "Хранится только на вашем телефоне: история проверок (имя файла, результат, данные камеры, если есть, и ваш отзыв, без самих файлов), язык, настройки вида, ваше согласие с условиями и данные родственника, если вы их ввели. Также хранятся движки распознавания (включая части прерванной загрузки), копия приложения, файл, которым вы с ним поделились, пока оно не откроется, и небольшие технические метки. Если вы разрешите уведомления, их создаёт сам телефон, нам ничего не отправляется; отключить их можно в настройках браузера. Всё это можно стереть, очистив данные сайта в браузере."],
+    'legal.p2': ["מה נשמר בטלפון בלבד: היסטוריית הבדיקות (שם הקובץ, התוצאה, פרטי מצלמה אם יש והמשוב שלך, בלי הקבצים עצמם), השפה, התצוגה, האישור לתנאים ופרטי בן המשפחה אם הזנת. נשמרים גם מנועי הזיהוי (כולל חלקים מהורדה שנעצרה), עותק של האפליקציה, קובץ ששיתפת אליה עד שהיא נפתחת, וסימונים טכניים קטנים. אפשר למחוק הכול דרך ניקוי נתוני האתר בדפדפן.", "Stored on your phone only: the check history (file name, result, camera details if any and your feedback, without the files themselves), language, display settings, your acceptance of the terms and the family helper details if you entered them. Also kept: the detection engines (including parts of a download that stopped), a copy of the app, a file you shared to it until it opens, and small technical marks. You can erase all of it by clearing the site data in your browser.", "ما يُحفظ على هاتفك فقط: سجل الفحوصات (اسم الملف، النتيجة، بيانات الكاميرا إن وجدت وملاحظاتك، بدون الملفات نفسها)، اللغة، إعدادات العرض، موافقتك على الشروط وبيانات فرد العائلة إن أدخلتها. يُحفظ أيضًا: محركات الكشف (بما فيها أجزاء من تنزيل توقف)، ونسخة من التطبيق، وملف شاركته معه إلى أن يُفتح، وعلامات تقنية صغيرة. يمكنك حذف كل ذلك بمسح بيانات الموقع في المتصفح.", "Хранится только на вашем телефоне: история проверок (имя файла, результат, данные камеры, если есть, и ваш отзыв, без самих файлов), язык, настройки вида, ваше согласие с условиями и данные родственника, если вы их ввели. Также хранятся движки распознавания (включая части прерванной загрузки), копия приложения, файл, которым вы с ним поделились, пока оно не откроется, и небольшие технические метки. Всё это можно стереть, очистив данные сайта в браузере."],
     'legal.p3': ["האתר נמצא ב-GitHub Pages, ומנועי הזיהוי והגופן יורדים מאתרים חיצוניים (Hugging Face, jsDelivr ו-Google). הגופן נטען כבר כשהאתר נפתח. כמו בכל אתר, הם רואים את כתובת ה-IP של המכשיר, אבל לא את מה שאתה בודק.", "The site is hosted on GitHub Pages, and the detection engines and the font are downloaded from outside sites (Hugging Face, jsDelivr and Google). The font loads as soon as the site opens. Like any website, they see your device's IP address, but not what you check.", "الموقع مستضاف على GitHub Pages، وتُنزَّل محركات الكشف والخط من مواقع خارجية (Hugging Face وjsDelivr وGoogle). يُحمَّل الخط فور فتح الموقع. مثل أي موقع، ترى عنوان IP لجهازك، لكن ليس ما تفحصه.", "Сайт размещён на GitHub Pages, а движки распознавания и шрифт загружаются с внешних сайтов (Hugging Face, jsDelivr и Google). Шрифт загружается сразу при открытии сайта. Как любой сайт, они видят IP-адрес устройства, но не то, что вы проверяете."],
     'legal.p4': ["רק אם תבחר בעצמך לחפש את התמונה ברשת, היא נשלחת לשירות שבחרת (למשל Google, Bing או TinEye), לפי מדיניות הפרטיות שלו. בכפתור השיתוף נשלח רק כרטיס עם התוצאה, לא הקובץ שלך.", "Only if you choose to search the image online is it sent to the service you picked (e.g. Google, Bing or TinEye), under that service's privacy policy. The share button sends only a card with the result, not your file.", "تُرسل الصورة إلى الخدمة التي اخترتها (مثل Google أو Bing أو TinEye) فقط إذا اخترت البحث عنها في الإنترنت، وفق سياسة الخصوصية الخاصة بها. زر المشاركة يرسل بطاقة النتيجة فقط وليس ملفك.", "Только если вы сами решите искать изображение в интернете, оно отправится в выбранный сервис (например Google, Bing или TinEye) по его политике конфиденциальности. Кнопка «поделиться» отправляет только карточку с результатом, а не ваш файл."],
     'legal.p5': ["אין פרסומות ואין מכירת מידע. לא צריך להירשם או להכניס מספר טלפון כדי להשתמש באפליקציה.", "No ads and no selling of data. You don't need to sign up or give a phone number to use the app.", "لا إعلانات ولا بيع للبيانات. لا تحتاج إلى التسجيل أو إدخال رقم هاتف لاستخدام التطبيق.", "Никакой рекламы и продажи данных. Для работы приложения не нужно регистрироваться или вводить номер телефона."],
@@ -1056,10 +1055,7 @@
     'voice.askBtn': ["🎤 לבדוק גם את הקול? (הורדה חד-פעמית, {mb} MB)", "🎤 Check the voice too? (one-time download, {mb} MB)", "🎤 فحص الصوت أيضًا؟ (تنزيل لمرة واحدة، {mb} MB)", "🎤 Проверить и голос? (разовая загрузка, {mb} МБ)"],
     'voice.wait': ["🎤 זו התשובה לפי התמונה. עכשיו בודקים גם את הקול, והתשובה יכולה להשתנות.", "🎤 This answer is from the picture. We're now checking the voice too, and the answer may change.", "🎤 هذه الإجابة حسب الصورة. نفحص الآن الصوت أيضًا، وقد تتغير الإجابة.", "🎤 Это ответ по картинке. Сейчас проверяем и голос, ответ может измениться."],
     'voice.done': ["🎤 גם הקול נבדק.", "🎤 The voice was checked too.", "🎤 تم فحص الصوت أيضًا.", "🎤 Голос тоже проверен."],
-    'notify.btn': ["🔔 הודיעו לי כשמוכן", "🔔 Notify me when it's ready", "🔔 أخبروني عندما يجهز", "🔔 Сообщить, когда будет готово"],
-    'notify.on': ["אפשר לעבור לאפליקציה אחרת ונשלח הודעה כשמוכן. אל תסגרו את FakeBreak. בחלק מהטלפונים הבדיקה נעצרת ברקע וממשיכה כשחוזרים. אם הטלפון סגר את הדף, צריך להתחיל שוב.", "You can switch to another app and we'll notify you when it's ready. Don't close FakeBreak. On some phones the check pauses in the background and continues when you come back. If the phone closed the page, start again.", "يمكنك الانتقال إلى تطبيق آخر وسنرسل إشعارًا عندما يجهز. لا تغلق FakeBreak. في بعض الهواتف يتوقف الفحص في الخلفية ويستمر عند عودتك. إذا أغلق الهاتف الصفحة، ابدأ من جديد.", "Можно перейти в другое приложение, мы пришлём уведомление, когда будет готово. Не закрывайте FakeBreak. На некоторых телефонах проверка в фоне останавливается и продолжается, когда вы вернётесь. Если телефон закрыл страницу, начните заново."],
-    'notify.done': ["הבדיקה מוכנה. לחצו כדי לראות את התשובה.", "Your check is ready. Tap to see the answer.", "الفحص جاهز. اضغط لرؤية الإجابة.", "Проверка готова. Нажмите, чтобы увидеть ответ."],
-    'wait.keep': ["השאירו את המסך פתוח.", "Keep the screen open.", "اترك الشاشة مفتوحة.", "Не закрывайте экран."],
+    'wait.keep': ["השאירו את FakeBreak פתוח עד שהתשובה מופיעה.", "Keep FakeBreak open until the answer appears.", "اتركوا FakeBreak مفتوحًا حتى تظهر الإجابة.", "Не закрывайте FakeBreak, пока не появится ответ."],
     'voice.changed': ["הקול בסרטון נבדק והתשובה השתנתה. פתחו אותה מ\"הבדיקות שלי\".", "The video's voice was checked and the answer changed. Open it in \"My checks\".", "تم فحص صوت الفيديو وتغيرت الإجابة. افتحها من \"فحوصاتي\".", "Голос в видео проверен, и ответ изменился. Откройте его в «Мои проверки»."],
     'line.voiceMaybe': ["חלק מההקלטה נשמע כמו AI, אבל אנחנו לא בטוחים. אם מבקשים כסף או פרטים, נתקו והתקשרו למספר שאתם מכירים.", "Part of the recording sounds like AI, but we're not sure. If you're asked for money or details, hang up and call a number you know.", "جزء من التسجيل يبدو كأنه ذكاء اصطناعي، لكننا لسنا متأكدين. إذا طُلب منك مال أو بيانات، أغلق الخط واتصل برقم تعرفه.", "Часть записи похожа на ИИ, но мы не уверены. Если просят деньги или данные, положите трубку и позвоните на известный вам номер."],
     'wait.soon': ["עוד רגע מוכן 🙂", "Ready in a moment 🙂", "سيكون جاهزًا بعد لحظة 🙂", "Ещё немного, и готово 🙂"],
@@ -2836,7 +2832,6 @@
           if (current === d && (on.startsWith('result') || (changed && on.startsWith('home')))) showResult(d);
           else if (on.startsWith('home')) renderHistory();
           if (changed && current !== d || changed && !/^(home|result)/.test(on)) toast(t('voice.changed'), 15000);
-          if (changed) notifyReady();
         };
       }
       showResult(d);
@@ -3038,7 +3033,6 @@
     voiceBusy = false;
     markVideo(false); // a voice check this one interrupts must not look like a crash
     if (current) current.voice = undefined;
-    document.getElementById('scan-notify').style.display = 'none';
     keepAwake(true);
     startWaiting();
   }
@@ -3050,7 +3044,7 @@
     scanStart = Date.now();
     scanStep = '';
     lastDownload = 0;
-    line.textContent = '';
+    line.textContent = t('wait.keep');
     clearInterval(waitTimer);
     let from = scanStart;
     waitTimer = setInterval(() => {
@@ -3059,9 +3053,7 @@
       if (now - lastDownload < 5000) from = now; // the download has its own numbers: count from its end
       const s = (now - from) / 1000;
       const text = from === now ? t('wait.download') : s < 8 ? '' : t(s < 40 ? 'wait.soon' : s < 120 ? 'wait.more' : 'wait.long');
-      if (s > 8 || from === now) showNotifyButton();
-      const granted = canNotify() && Notification.permission === 'granted' && text;
-      const full = text && text + ' ' + t(granted ? 'notify.on' : 'wait.keep');
+      const full = (text && text + ' ') + t('wait.keep'); // a phone slows or stops the page when the screen is off
       if (line.textContent !== full) line.textContent = full;
     }, 1000);
   }
@@ -3098,24 +3090,6 @@
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && awake) keepAwake(true); });
 
-  // A notification from the phone itself when a check ends while the person is in another app. No server is involved,
-  // and it says nothing about the file or the answer, because others can see a locked screen.
-  const canNotify = () => 'Notification' in window && 'serviceWorker' in navigator && !!navigator.serviceWorker.controller;
-  async function askNotify() {
-    try { await Notification.requestPermission(); } catch (e) { /* old browser */ }
-    showNotifyButton();
-  }
-  function showNotifyButton() {
-    document.getElementById('scan-notify').style.display = canNotify() && Notification.permission === 'default' ? '' : 'none';
-  }
-  async function notifyReady() {
-    if (!document.hidden || !canNotify() || Notification.permission !== 'granted') return;
-    try {
-      const reg = await navigator.serviceWorker.ready;
-      await reg.showNotification('FakeBreak', { body: t('notify.done'), icon: 'icon-192.png', tag: 'check' });
-    } catch (e) { console.info('no notification:', e); }
-  }
-
   function fmtTime(sec) {
     const s = Math.round(sec);
     return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
@@ -3123,7 +3097,6 @@
 
   function showResult(d) {
     current = d;
-    if (d.live && !d.saved) notifyReady();
     if (d.voice !== 'running') keepAwake(false);
     saveToHistory(d);
     renderVoice(d);
