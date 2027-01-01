@@ -1624,39 +1624,70 @@
 
   // Big engines come in pieces that are kept as they arrive: someone who closes the page in the middle continues from
   // there next time. Returns null when the site won't send pieces (then the whole file is downloaded).
-  const PIECE = 16 * 1048576;
+  // A connection can stop without an error, and then a download would wait forever: give up after 20 quiet seconds.
+  const QUIET_MS = 20000;
+  async function fetchSteady(address, headers, signal, wanted, onBytes) {
+    const own = new AbortController(), stop = () => own.abort();
+    if (signal.aborted) stop();
+    signal.addEventListener('abort', stop);
+    let timer = setTimeout(stop, QUIET_MS);
+    try {
+      const res = await fetch(address, { headers, signal: own.signal });
+      if (!wanted(res)) { stop(); return { status: res.status }; }
+      const reader = res.body.getReader(), chunks = [];
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        clearTimeout(timer);
+        timer = setTimeout(stop, QUIET_MS);
+        chunks.push(value);
+        onBytes(value.length);
+      }
+      return { status: res.status, blob: new Blob(chunks) };
+    } finally {
+      clearTimeout(timer);
+      signal.removeEventListener('abort', stop);
+    }
+  }
+
+  // Four pieces at a time: one at a time got 5 MB/s from Hugging Face, four together 16 (Jan 2027).
+  const PIECE = 8 * 1048576;
   const pieceKeys = (url, size) => Array.from({ length: Math.ceil(size / PIECE) }, (_, i) => url + '?piece=' + i);
   async function fetchPieces(cache, url, address, size) {
-    const blobs = [];
-    for (const [i, key] of pieceKeys(url, size).entries()) {
+    const keys = pieceKeys(url, size), blobs = [], loaded = keys.map(() => 0);
+    const stop = new AbortController();
+    let next = 0, whole = false;
+    const fetchOne = async i => {
       const from = i * PIECE, length = Math.min(PIECE, size - from);
-      let blob = null;
-      try { const hit = await cache.match(key); blob = hit && await hit.blob(); } catch (e) { /* download it */ }
-      if (!blob || blob.size !== length) {
-        for (let tries = 1; ; tries++) {
-          try {
-            const res = await fetch(address, { headers: { Range: `bytes=${from}-${from + length - 1}` } });
-            if (res.status !== 206) { if (res.body) res.body.cancel(); return null; }
-            const reader = res.body.getReader(), chunks = [];
-            let loaded = 0;
-            for (;;) {
-              const { done, value } = await reader.read();
-              if (done) break;
-              chunks.push(value);
-              loaded += value.length;
-              downloadProgress(from + loaded, size);
-            }
-            blob = new Blob(chunks);
-            if (blob.size !== length) throw new Error('piece of the wrong size');
-            break;
-          } catch (e) { // a weak connection: try this piece again before giving up
-            if (tries === 4) throw e;
-            await new Promise(r => setTimeout(r, tries * 1500));
-          }
+      try {
+        const hit = await cache.match(keys[i]), blob = hit && await hit.blob();
+        if (blob && blob.size === length) { loaded[i] = length; return blob; }
+      } catch (e) { /* download it */ }
+      for (let tries = 1; ; tries++) {
+        try {
+          loaded[i] = 0;
+          const { status, blob } = await fetchSteady(address, { Range: `bytes=${from}-${from + length - 1}` }, stop.signal, r => r.status === 206, n => {
+            loaded[i] += n;
+            downloadProgress(loaded.reduce((a, b) => a + b, 0), size);
+          });
+          if (status === 200 || status === 429) { whole = true; stop.abort(); } // no pieces here, or too many requests: don't insist
+          if (!blob) throw new Error('no piece: ' + status); // busy: try again
+          if (blob.size !== length) throw new Error('piece of the wrong size');
+          try { await cache.put(keys[i], new Response(blob)); } catch (e) { /* storage full: keep going without it */ }
+          return blob;
+        } catch (e) { // a weak connection: try this piece again before giving up
+          if (stop.signal.aborted || tries === 4) throw e;
+          await new Promise(r => setTimeout(r, tries * 1500));
         }
-        try { await cache.put(key, new Response(blob)); } catch (e) { /* storage full: keep going without it */ }
       }
-      blobs.push(blob);
+    };
+    const worker = async () => { while (next < keys.length) { const i = next++; blobs[i] = await fetchOne(i); } };
+    try {
+      await Promise.all([worker(), worker(), worker(), worker()]);
+    } catch (e) {
+      stop.abort();
+      if (whole) return null;
+      throw e;
     }
     return new Blob(blobs);
   }
@@ -1697,21 +1728,12 @@
         await dropPieces();
       }
     }
-    const res = await fetch(address);
-    if (!res.ok) throw new Error('model download failed');
-    const total = +res.headers.get('content-length') || 0;
-    const reader = res.body.getReader();
-    const chunks = [];
-    let loaded = 0;
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      chunks.push(value);
-      loaded += value.length;
+    let total = 0, loaded = 0;
+    const { blob } = await fetchSteady(address, {}, new AbortController().signal, r => { total = +r.headers.get('content-length') || size || 0; return r.ok; }, n => {
+      loaded += n;
       if (total) downloadProgress(loaded, total);
-    }
-    const blob = new Blob(chunks);
-    chunks.length = 0; // a phone can't hold this copy too
+    });
+    if (!blob) throw new Error('model download failed');
     const bytes = await blob.arrayBuffer();
     if (sha && !await isRight(bytes)) throw new Error('model file is not the one we tested');
     if (cache) try { await cache.put(url, new Response(blob)); if (size) await dropPieces(); } catch (e) { /* storage full: just skip caching */ }
@@ -1944,9 +1966,9 @@
                 let part = saved && new Uint8Array(saved);
                 if (!part) for (const dir of dirs) {
                   try {
-                    const res = await fetch(dir + name, { signal: stop.signal });
-                    if (!res.ok) continue;
-                    const got = new Uint8Array(await res.arrayBuffer());
+                    const { blob } = await fetchSteady(dir + name, {}, stop.signal, r => r.ok, () => {});
+                    if (!blob) continue;
+                    const got = new Uint8Array(await blob.arrayBuffer());
                     if (loaded + got.length <= manifest.size) { part = got; break; }
                   } catch (e) { if (stop.signal.aborted) throw e; /* else try the next address */ }
                 }
