@@ -355,6 +355,12 @@
   .recent h2 { font-size: 15px; font-weight: 500; color: #AFA9EC; margin-bottom: 10px; }
   .row { display: flex; align-items: center; justify-content: space-between; background: var(--ink-2); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; font-size: 14px; cursor: pointer; border: 1px solid transparent; }
   .row:hover { border-color: var(--violet); }
+  .recent summary { display: flex; align-items: center; gap: 8px; min-height: 48px; cursor: pointer; list-style: none; }
+  .recent summary::-webkit-details-marker { display: none; }
+  .recent summary h2 { margin: 0; }
+  .recent summary svg { width: 20px; height: 20px; margin-inline-start: auto; fill: none; stroke: #AFA9EC; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+  #recheck-mark { font-size: 13px; color: #FAC775; }
+  .recent[open] summary svg { transform: rotate(180deg); }
   .history-empty { font-size: 13px; color: #AFA9EC; line-height: 1.5; margin-bottom: 4px; }
   .h-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 70%; }
   .pill { font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 999px; direction: ltr; }
@@ -645,10 +651,10 @@
       <div class="stat"><div class="n" id="stat-fakes">0</div><div class="l" data-t="stat.busted"></div></div>
       <div class="stat"><div class="n" id="stat-today">0</div><div class="l" data-t="stat.today"></div></div>
     </div>
-    <div class="recent">
-      <h2 data-t="home.history"></h2>
+    <details class="recent">
+      <summary><h2 data-t="home.history"></h2><span id="recheck-mark" hidden>🔄 <span data-t="recheck.title"></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div id="history-list"></div>
-    </div>
+    </details>
     <button class="about-link" onclick="openAbout()" data-t="about.link"></button>
   </section>
 
@@ -1501,6 +1507,7 @@
     document.getElementById('stat-total').textContent = list.length;
     document.getElementById('stat-fakes').textContent = list.filter(h => h.verdict === 'fake').length;
     document.getElementById('stat-today').textContent = list.filter(h => new Date(h.when).toDateString() === today).length;
+    document.getElementById('recheck-mark').hidden = !list.some(h => h.recheck); // seen also while the list is closed
     const box = document.getElementById('history-list');
     box.innerHTML = '';
     if (!list.length) {
