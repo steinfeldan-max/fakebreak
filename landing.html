@@ -145,7 +145,7 @@
     <h2 data-l="en">What FakeBreak checks</h2>
     <div class="grid4">
       <div class="card"><div class="ico">🖼️</div><h3 data-l="he">תמונות</h3><h3 data-l="en">Photos</h3><p data-l="he">מנוע זיהוי, סימון של אזורים שכדאי לבדוק וקריאת סימני AI בקובץ.</p><p data-l="en">A detection engine, areas marked for a closer look, and AI labels read from the file.</p></div>
-      <div class="card"><div class="ico">🎬</div><h3 data-l="he">סרטונים</h3><h3 data-l="en">Videos</h3><p data-l="he">בדיקה של כמה פריימים מאמצע הסרטון וגם של הקול שבו.</p><p data-l="en">Checks frames from the middle of the video, and the voice in it too.</p></div>
+      <div class="card"><div class="ico">🎬</div><h3 data-l="he">סרטונים</h3><h3 data-l="en">Videos</h3><p data-l="he">בדיקה של כמה פריימים מאמצע הסרטון וגם של הקול שבו (בטלפון, אחרי הורדה חד-פעמית).</p><p data-l="en">Checks frames from the middle of the video, and the voice in it too (on a phone, after a one-time download).</p></div>
       <div class="card"><div class="ico">🎙️</div><h3 data-l="he">קול</h3><h3 data-l="en">Voice</h3><p data-l="he">הודעות קוליות והקלטות שיחה, גם בעברית. מסנן מוזיקה ושקט.</p><p data-l="en">Voice messages and call recordings, Hebrew too. Filters out music and silence.</p></div>
       <div class="card"><div class="ico">🚨</div><h3 data-l="he">מצב חירום</h3><h3 data-l="en">Emergency mode</h3><p data-l="he">שיחת וידאו חשודה? מקליטים את המסך, בוחרים את ההקלטה, ומקבלים הערכה.</p><p data-l="en">Suspicious video call? Record your screen, choose the recording, get an estimate.</p></div>
     </div>
@@ -174,13 +174,13 @@
       <ul data-l="he">
         <li><b>תמונות (דצמבר 2026, העתקי וואטסאפ):</b> מתוך 100 תמונות AI מהמחוללים הכי חדשים (GPT Image 2, Nano Banana 2, FLUX.2, Qwen Image 2.1), 93 זוהו כמזויפות, 7 כ"לא בטוח" ואף אחת לא כאמיתית. מתוך 100 תמונות אמיתיות, 97 זוהו כאמיתיות ו-2 סומנו בטעות.</li>
         <li><b>קול:</b> בבדיקה קטנה שלנו, 41 הקלטות באנגלית ו-26 בעברית זוהו נכון. בהקלטות אחרות יהיו טעויות. לא בדקנו ערבית ורוסית.</li>
-        <li><b>סרטונים (דצמבר 2026, העתקי וואטסאפ):</b> מתוך 30 סרטוני Veo 3, 29 זוהו כמזויפים במחשב עם כרטיס מסך מתאים, ו-26 בשיטה הקלה יותר של הטלפון. אף אחד לא זוהה כאמיתי, ואף סרטון אמיתי לא סומן כמזויף. בטלפון, רוב הסרטונים האמיתיים (21 מתוך 30) קיבלו "לא בטוח". טלפון או מחשב בלי שבב גרפי מתאים בודק רק 3 תמונות: 24 מתוך 30 זוהו כמזויפים, ו-25 מתוך 30 האמיתיים קיבלו "לא בטוח". שיטות הטלפון נמדדו על מחשב.</li>
+        <li><b>סרטונים (דצמבר 2026, העתקי וואטסאפ):</b> מתוך 30 סרטוני Veo 3, 29 זוהו כמזויפים במחשב עם כרטיס מסך מתאים, ו-26 בשיטה הקלה יותר של הטלפון. אף אחד לא זוהה כאמיתי, ואף סרטון אמיתי לא סומן כמזויף. בטלפון, רוב הסרטונים האמיתיים (21 מתוך 30) קיבלו "לא בטוח". טלפון או מחשב בלי שבב גרפי מתאים בודק עד 3 תמונות: 24 מתוך 30 זוהו כמזויפים, ו-25 מתוך 30 האמיתיים קיבלו "לא בטוח". שיטות הטלפון נמדדו על מחשב.</li>
         <li><b>המגבלה:</b> אף מזהה לא מושלם. כשאנחנו לא בטוחים, אנחנו אומרים "לא בטוח" במקום לנחש, גם אם זה אומר שחלק מהסרטונים האמיתיים יקבלו "לא בטוח".</li>
       </ul>
       <ul data-l="en">
         <li><b>Photos (Dec 2026, WhatsApp copies):</b> of 100 AI images from the newest generators (GPT Image 2, Nano Banana 2, FLUX.2, Qwen Image 2.1), 93 were flagged fake, 7 "not sure" and none real. Of 100 real photos, 97 were called real and 2 were wrongly flagged.</li>
         <li><b>Voice:</b> in a small test of ours, 41 English and 26 Hebrew recordings were identified correctly. Other recordings will bring mistakes. Arabic and Russian were not tested.</li>
-        <li><b>Videos (Dec 2026, WhatsApp copies):</b> of 30 Veo 3 videos, 29 were flagged fake on a computer with a suitable graphics card, and 26 with the lighter phone method. None was called real, and no real video was flagged fake. On phones most real videos (21 of 30) got "not sure". Phones and computers without a suitable graphics chip check only 3 frames: 24 of 30 were flagged fake, and 25 of the 30 real ones got "not sure". The phone methods were measured on a computer.</li>
+        <li><b>Videos (Dec 2026, WhatsApp copies):</b> of 30 Veo 3 videos, 29 were flagged fake on a computer with a suitable graphics card, and 26 with the lighter phone method. None was called real, and no real video was flagged fake. On phones most real videos (21 of 30) got "not sure". Phones and computers without a suitable graphics chip check up to 3 frames: 24 of 30 were flagged fake, and 25 of the 30 real ones got "not sure". The phone methods were measured on a computer.</li>
         <li><b>The limit:</b> no detector is perfect. When we're not sure, we say "not sure" instead of guessing, even if that means some real videos get "not sure".</li>
       </ul>
     </div>
