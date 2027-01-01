@@ -1256,6 +1256,29 @@
     });
   }
 
+  // An installed app can stay open for days, so look for a newer version when the person comes back to it.
+  // It loads only on a home screen, never during a check, while choosing a file, or in a call for help.
+  const pageDate = Date.parse(document.lastModified);
+  let choosingFile = false;
+  document.getElementById('file-input').addEventListener('click', () => { choosingFile = true; });
+  for (const e of ['change', 'cancel']) document.getElementById('file-input').addEventListener(e, () => { choosingFile = false; });
+  const canUpdate = () => !document.hidden && !choosingFile && !callMode && !awake && document.querySelector('.screen.active').id.startsWith('home');
+  async function updateIfNew() {
+    if (!canUpdate()) return;
+    try {
+      const res = await fetch('./', { method: 'HEAD', cache: 'no-store' });
+      const live = res.ok && Date.parse(res.headers.get('last-modified'));
+      // Once per version, so an old copy somewhere on the way can't cause endless reloading.
+      if (!live || !(live > pageDate) || sessionStorage.getItem('fakebreak-updated') === String(live) || !canUpdate()) return;
+      sessionStorage.setItem('fakebreak-updated', String(live));
+      sessionStorage.setItem('fakebreak-go-home', '1'); // the new version opens here, not on the language screen
+      document.body.inert = true; // a tap now would be lost
+      setTimeout(() => { document.body.inert = false; }, 15000);
+      location.reload();
+    } catch (e) { /* offline, or storage blocked: next time */ }
+  }
+  document.addEventListener('visibilitychange', updateIfNew);
+
   // ---------- Intro guide: 5 animated scenes, like stories ----------
 
   const SCENE_MS = 4500;
@@ -1517,12 +1540,15 @@
 
   // Opened from another app's Share menu (sw.js kept the file or text): check it right away, in the
   // language and view the person picked last time (Hebrew + simple if they never did).
-  async function openShared() {
-    history.replaceState(null, '', location.pathname);
+  function restoreView() {
     let savedLang = null, savedMode = null;
     try { savedLang = localStorage.getItem('fakebreak-lang'); savedMode = localStorage.getItem('fakebreak-mode'); } catch (e) { /* storage blocked */ }
     setLang(LANGS.includes(savedLang) ? savedLang : 'he', true);
     mode = savedMode === 'pro' ? 'pro' : 'simple';
+  }
+  async function openShared() {
+    history.replaceState(null, '', location.pathname);
+    restoreView();
     try {
       const cache = await caches.open('fakebreak-share');
       const fileRes = await cache.match('file');
@@ -3319,7 +3345,10 @@
   }
 
   showInApp();
+  let updated = false;
+  try { updated = sessionStorage.getItem('fakebreak-go-home') === '1'; sessionStorage.removeItem('fakebreak-go-home'); } catch (e) { /* storage blocked */ }
   if (new URLSearchParams(location.search).has('shared')) openShared();
+  else if (updated) { restoreView(); withTerms(goHome); }
 </script>
 <!-- Anonymous visit counter (GoatCounter, no cookies). count.js is a local copy, ISC license. -->
 <script data-goatcounter="https://dan1111.goatcounter.com/count" data-goatcounter-settings='{"path": "/app"}' async src="count.js"></script>
