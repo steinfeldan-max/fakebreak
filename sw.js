@@ -62,3 +62,9 @@ self.addEventListener('fetch', event => {
       .catch(() => caches.open(SHELL).then(cache => cache.match(event.request)).then(isolate))
   );
 });
+
+// "Your check is ready": bring the app back to the screen.
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.waitUntil(self.clients.matchAll({ type: 'window' }).then(pages => pages.length ? pages[0].focus() : self.clients.openWindow('./')));
+});
