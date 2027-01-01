@@ -51,7 +51,7 @@ self.addEventListener('fetch', event => {
   }
   if (event.request.method !== 'GET' || url.origin !== location.origin || url.pathname.includes('/voice-model/')) return;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' }) // ask the site each time: browsers may keep an old copy for 10 minutes
       .then(res => {
         if (res.ok) {
           const copy = res.clone();
