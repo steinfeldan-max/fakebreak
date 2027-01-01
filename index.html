@@ -380,6 +380,9 @@
   .spinner { width: 120px; height: 120px; border-radius: 50%; border: 10px solid var(--violet-soft); border-top-color: var(--coral); animation: spin 1s linear infinite; }
   #scan.pro .spinner { border-color: var(--ink-2); border-top-color: var(--coral); }
   @keyframes spin { to { transform: rotate(360deg); } }
+  .voice-more { display: none; text-align: center; line-height: 1.5; }
+  .voice-more p { margin-bottom: 8px; }
+  .voice-more button { width: 100%; }
   #scan .title { font-size: 28px; font-weight: 500; }
   #scan .file { font-size: 15px; color: var(--muted); }
   #scan.pro .file { color: #AFA9EC; }
@@ -741,6 +744,7 @@
     <div class="file" id="scan-file"></div>
     <div class="progress" id="scan-progress"></div>
     <div class="progress" id="scan-wait" role="status" style="font-weight:700"></div>
+    <button class="btn btn-primary" id="scan-notify" style="display:none" onclick="askNotify()" data-t="notify.btn"></button>
     <ul class="steps" id="scan-steps"></ul>
   </section>
 
@@ -755,6 +759,7 @@
       <div class="verdict-title" id="rs-title"></div>
       <div class="verdict-line" id="rs-line"></div>
     </div>
+    <div class="voice-more" id="rs-voice"><p role="status"></p><button class="btn btn-big btn-again-simple" onclick="current.checkVoice()"></button></div>
     <a class="btn btn-big btn-family" id="rs-family" href="#"></a>
     <button class="btn btn-big btn-again-simple" onclick="speakResult()" data-t="speak.btn"></button>
     <button class="btn btn-big btn-share-simple" onclick="share()" id="rs-share"></button>
@@ -803,6 +808,7 @@
       <button class="switch" onclick="setMode('simple', true)" data-t="sw.simple"></button>
     </div>
 
+    <div class="voice-more" id="rp-voice"><p role="status"></p><button class="btn btn-primary" onclick="current.checkVoice()"></button></div>
     <div class="card gauge-wrap">
       <div class="gauge">
         <svg viewBox="0 0 36 36">
@@ -998,19 +1004,19 @@
     'about.privacyH': ['🔒 הפרטיות שלך', '🔒 Your privacy', '🔒 خصوصيتك', '🔒 Ваша конфиденциальность'],
     'about.privacy': ["תמונות, סרטונים והקלטות נבדקים בתוך הטלפון שלך, ואנחנו לא מקבלים אותם. רשימת הבדיקות, כולל שמות הקבצים, נשמרת רק בטלפון שלך. אנחנו סופרים כניסות ובדיקות בלי עוגיות ובלי שמות. רק אם תבחר לחפש את התמונה באינטרנט, היא תישלח לשירות שבחרת.", "Photos, videos and recordings are checked on your phone, and we never receive them. Your list of checks, including file names, stays only on your phone. We count visits and checks without cookies or names. Only if you choose to search the image online is it sent to the service you pick.", "تُفحص الصور والفيديوهات والتسجيلات داخل هاتفك ولا نتلقاها أبدًا. قائمة فحوصاتك، بما فيها أسماء الملفات، تبقى على هاتفك فقط. نحصي الزيارات والفحوصات بدون ملفات تعريف ارتباط أو أسماء. تُرسل الصورة إلى الخدمة التي تختارها فقط إذا اخترت البحث عنها في الإنترنت.", "Фото, видео и записи проверяются в вашем телефоне, мы их не получаем. Список проверок, включая имена файлов, хранится только в вашем телефоне. Мы считаем посещения и проверки без cookie и имён. Только если вы решите искать изображение в интернете, оно отправится в выбранный сервис."],
     'about.enginesH': ['🧠 המנועים', '🧠 The engines', '🧠 المحركات', '🧠 Движки'],
-    'about.engines': ["תמונות נבדקות במנוע GPTTrace לתמונות. בסרטון בודקים בערך 2 שניות מהאמצע: במחשב עם כרטיס מסך מתאים, 16 פריימים עם מנוע GPTTrace לווידאו; בטלפון ובמחשבים אחרים, עד 8 פריימים עם מנוע התמונות. מנוע קול (pellav2) בודק עד 3 קטעי דיבור. מחפשים גם סימון AI בתוך הקובץ. את המנועים בנו אחרים; FakeBreak משלבת אותם.", "Photos are checked by the GPTTrace image engine. In a video we check about 2 seconds from the middle: on a computer with a suitable graphics card, 16 frames with the GPTTrace video engine; on phones and other computers, up to 8 frames with the image engine. A voice engine (pellav2) checks up to 3 parts of the speech. We also look for AI labels inside the file. The engines were built by others; FakeBreak combines them.", "تُفحص الصور بمحرك GPTTrace للصور. في الفيديو نفحص نحو ثانيتين من المنتصف: على حاسوب ببطاقة رسومات مناسبة، 16 إطارًا بمحرك GPTTrace للفيديو؛ وعلى الهواتف والحواسيب الأخرى، حتى 8 إطارات بمحرك الصور. محرك صوت (pellav2) يفحص حتى 3 مقاطع من الكلام. نبحث أيضًا عن علامات الذكاء الاصطناعي داخل الملف. المحركات بناها آخرون، وFakeBreak يجمع بينها.", "Фото проверяет движок GPTTrace для изображений. В видео мы проверяем около 2 секунд из середины: на компьютере с подходящей видеокартой — 16 кадров движком GPTTrace для видео; на телефонах и других компьютерах — до 8 кадров движком для фото. Голосовой движок (pellav2) проверяет до 3 фрагментов речи. Мы также ищем метки ИИ внутри файла. Движки созданы другими; FakeBreak объединяет их."],
+    'about.engines': ["תמונות נבדקות במנוע GPTTrace לתמונות. בסרטון בודקים בערך 2 שניות מהאמצע: במחשב עם כרטיס מסך מתאים, 16 פריימים עם מנוע GPTTrace לווידאו; בטלפון ובמחשבים אחרים, עד 8 פריימים עם מנוע התמונות. מנוע קול (pellav2) בודק עד 3 קטעי דיבור. בטלפון, הקול בסרטון נבדק רק אחרי הורדה חד-פעמית של המנוע. מחפשים גם סימון AI בתוך הקובץ. את המנועים בנו אחרים; FakeBreak משלבת אותם.", "Photos are checked by the GPTTrace image engine. In a video we check about 2 seconds from the middle: on a computer with a suitable graphics card, 16 frames with the GPTTrace video engine; on phones and other computers, up to 8 frames with the image engine. A voice engine (pellav2) checks up to 3 parts of the speech. On a phone, the voice in a video is checked only after a one-time download of that engine. We also look for AI labels inside the file. The engines were built by others; FakeBreak combines them.", "تُفحص الصور بمحرك GPTTrace للصور. في الفيديو نفحص نحو ثانيتين من المنتصف: على حاسوب ببطاقة رسومات مناسبة، 16 إطارًا بمحرك GPTTrace للفيديو؛ وعلى الهواتف والحواسيب الأخرى، حتى 8 إطارات بمحرك الصور. محرك صوت (pellav2) يفحص حتى 3 مقاطع من الكلام. على الهاتف، يُفحص صوت الفيديو فقط بعد تنزيل هذا المحرك لمرة واحدة. نبحث أيضًا عن علامات الذكاء الاصطناعي داخل الملف. المحركات بناها آخرون، وFakeBreak يجمع بينها.", "Фото проверяет движок GPTTrace для изображений. В видео мы проверяем около 2 секунд из середины: на компьютере с подходящей видеокартой — 16 кадров движком GPTTrace для видео; на телефонах и других компьютерах — до 8 кадров движком для фото. Голосовой движок (pellav2) проверяет до 3 фрагментов речи. На телефоне голос в видео проверяется только после разовой загрузки этого движка. Мы также ищем метки ИИ внутри файла. Движки созданы другими; FakeBreak объединяет их."],
     'about.credits': ['מנועי התמונות והווידאו: GPTTrace AI-image detector v7 ו-GPTTrace AI-video detector v8 מאת nakas, ברישיון CC BY-SA 4.0. מנוע הקול: pellav2.', 'Image and video engines: GPTTrace AI-image detector v7 and GPTTrace AI-video detector v8 by nakas, licensed CC BY-SA 4.0. Voice engine: pellav2.', 'محركا الصور والفيديو: GPTTrace AI-image detector v7 وGPTTrace AI-video detector v8 من nakas، بترخيص CC BY-SA 4.0. محرك الصوت: pellav2.', 'Движки для фото и видео: GPTTrace AI-image detector v7 и GPTTrace AI-video detector v8 от nakas, лицензия CC BY-SA 4.0. Голосовой движок: pellav2.'],
     'about.guideH': ["📖 מדריך: איך לזהות AI לבד", "📖 Guide: how to spot AI yourself", "📖 دليل: كيف تكتشف الذكاء الاصطناعي بنفسك", "📖 Как распознать ИИ самому"],
     'about.testsH': ['📊 מה בדקנו', '📊 What we tested', '📊 ما اختبرناه', '📊 Что мы проверили'],
     'about.testImg': ['תמונות (דצמבר 2026, העתקי וואטסאפ): מתוך 100 תמונות AI מהמחוללים הכי חדשים, 93 זוהו כמזויפות, 7 כ"לא בטוח" ואף אחת לא כאמיתית. מתוך 100 תמונות אמיתיות, 97 זוהו כאמיתיות ו-2 סומנו בטעות כמזויפות.', 'Photos (Dec 2026, WhatsApp copies): of 100 AI images from the newest generators, 93 were flagged fake, 7 "not sure" and none real. Of 100 real photos, 97 were called real and 2 were wrongly flagged fake.', 'الصور (ديسمبر 2026، نسخ واتساب): من 100 صورة ذكاء اصطناعي من أحدث المولدات، كُشفت 93 كمزيفة و7 "غير متأكد" ولا واحدة كحقيقية. من 100 صورة حقيقية، اعتُبرت 97 حقيقية ووُسمت 2 خطأً كمزيفة.', 'Фото (декабрь 2026, копии из WhatsApp): из 100 ИИ-изображений новейших генераторов 93 помечены подделкой, 7 — «не уверены», ни одно — настоящим. Из 100 настоящих фото 97 признаны настоящими, 2 ошибочно помечены подделкой.'],
     'about.testVoice': ["קול: בבדיקה קטנה שלנו, 41 הקלטות באנגלית ו-26 בעברית זוהו נכון. זו בדיקה קטנה, ובהקלטות אחרות יהיו טעויות. לא בדקנו ערבית ורוסית.", "Voice: in a small test of ours, 41 English and 26 Hebrew recordings were identified correctly. It was a small test, and other recordings will bring mistakes. We have not tested Arabic or Russian.", "الصوت: في اختبار صغير أجريناه، تم التعرف بشكل صحيح على 41 تسجيلًا بالإنجليزية و26 بالعبرية. كان اختبارًا صغيرًا وستحدث أخطاء في تسجيلات أخرى. لم نختبر العربية والروسية.", "Голос: в нашем небольшом тесте 41 запись на английском и 26 на иврите определены верно. Тест был небольшим, на других записях будут ошибки. Арабский и русский мы не проверяли."],
-    'about.testVideo': ["סרטונים (דצמבר 2026, העתקי וואטסאפ, 30 סרטוני Veo 3 ו-30 אמיתיים). במחשב עם כרטיס מסך מתאים: 29 מסרטוני ה-AI זוהו כמזויפים ו-1 כ\"לא בטוח\"; 25 מהאמיתיים זוהו כאמיתיים ו-5 כ\"לא בטוח\". בשיטה של הטלפון: 26 זוהו כמזויפים ו-4 כ\"לא בטוח\"; 9 מהאמיתיים זוהו כאמיתיים ו-21 כ\"לא בטוח\". בטלפון או במחשב בלי שבב גרפי מתאים בודקים רק 3 תמונות: 24 זוהו כמזויפים ו-6 כ\"לא בטוח\"; 5 מהאמיתיים זוהו כאמיתיים ו-25 כ\"לא בטוח\". שיטות הטלפון נמדדו על מחשב.", "Videos (Dec 2026, WhatsApp copies, 30 Veo 3 videos and 30 real ones). On a computer with a suitable graphics card: 29 AI videos were flagged fake and 1 \"not sure\"; 25 real ones were called real and 5 \"not sure\". With the phone method: 26 were flagged fake and 4 \"not sure\"; 9 real ones were called real and 21 \"not sure\". Phones and computers without a suitable graphics chip check only 3 frames: 24 were flagged fake and 6 \"not sure\"; 5 real ones were called real and 25 \"not sure\". The phone methods were measured on a computer.", "الفيديوهات (ديسمبر 2026، نسخ واتساب، 30 فيديو Veo 3 و30 حقيقيًا). على حاسوب ببطاقة رسومات مناسبة: 29 من فيديوهات الذكاء الاصطناعي صُنفت مزيفة و1 \"غير متأكد\"؛ 25 من الحقيقية صُنفت حقيقية و5 \"غير متأكد\". بطريقة الهاتف: 26 صُنفت مزيفة و4 \"غير متأكد\"؛ 9 من الحقيقية صُنفت حقيقية و21 \"غير متأكد\". الهواتف والحواسيب بدون شريحة رسومات مناسبة تفحص 3 لقطات فقط: 24 صُنفت مزيفة و6 \"غير متأكد\"؛ 5 من الحقيقية صُنفت حقيقية و25 \"غير متأكد\". قيست طرق الهاتف على حاسوب.", "Видео (декабрь 2026, копии WhatsApp, 30 видео Veo 3 и 30 настоящих). На компьютере с подходящей видеокартой: 29 ИИ-видео отмечены как подделка, 1 — «не уверены»; 25 настоящих признаны настоящими, 5 — «не уверены». Методом для телефона: 26 отмечены как подделка, 4 — «не уверены»; 9 настоящих признаны настоящими, 21 — «не уверены». Телефоны и компьютеры без подходящего графического чипа проверяют только 3 кадра: 24 отмечены как подделка, 6 — «не уверены»; 5 настоящих признаны настоящими, 25 — «не уверены». Методы для телефона измерены на компьютере."],
+    'about.testVideo': ["סרטונים (דצמבר 2026, העתקי וואטסאפ, 30 סרטוני Veo 3 ו-30 אמיתיים). במחשב עם כרטיס מסך מתאים: 29 מסרטוני ה-AI זוהו כמזויפים ו-1 כ\"לא בטוח\"; 25 מהאמיתיים זוהו כאמיתיים ו-5 כ\"לא בטוח\". בשיטה של הטלפון: 26 זוהו כמזויפים ו-4 כ\"לא בטוח\"; 9 מהאמיתיים זוהו כאמיתיים ו-21 כ\"לא בטוח\". בטלפון או במחשב בלי שבב גרפי מתאים בודקים עד 3 תמונות: 24 זוהו כמזויפים ו-6 כ\"לא בטוח\"; 5 מהאמיתיים זוהו כאמיתיים ו-25 כ\"לא בטוח\". שיטות הטלפון נמדדו על מחשב.", "Videos (Dec 2026, WhatsApp copies, 30 Veo 3 videos and 30 real ones). On a computer with a suitable graphics card: 29 AI videos were flagged fake and 1 \"not sure\"; 25 real ones were called real and 5 \"not sure\". With the phone method: 26 were flagged fake and 4 \"not sure\"; 9 real ones were called real and 21 \"not sure\". Phones and computers without a suitable graphics chip check up to 3 frames: 24 were flagged fake and 6 \"not sure\"; 5 real ones were called real and 25 \"not sure\". The phone methods were measured on a computer.", "الفيديوهات (ديسمبر 2026، نسخ واتساب، 30 فيديو Veo 3 و30 حقيقيًا). على حاسوب ببطاقة رسومات مناسبة: 29 من فيديوهات الذكاء الاصطناعي صُنفت مزيفة و1 \"غير متأكد\"؛ 25 من الحقيقية صُنفت حقيقية و5 \"غير متأكد\". بطريقة الهاتف: 26 صُنفت مزيفة و4 \"غير متأكد\"؛ 9 من الحقيقية صُنفت حقيقية و21 \"غير متأكد\". الهواتف والحواسيب بدون شريحة رسومات مناسبة تفحص حتى 3 لقطات: 24 صُنفت مزيفة و6 \"غير متأكد\"؛ 5 من الحقيقية صُنفت حقيقية و25 \"غير متأكد\". قيست طرق الهاتف على حاسوب.", "Видео (декабрь 2026, копии WhatsApp, 30 видео Veo 3 и 30 настоящих). На компьютере с подходящей видеокартой: 29 ИИ-видео отмечены как подделка, 1 — «не уверены»; 25 настоящих признаны настоящими, 5 — «не уверены». Методом для телефона: 26 отмечены как подделка, 4 — «не уверены»; 9 настоящих признаны настоящими, 21 — «не уверены». Телефоны и компьютеры без подходящего графического чипа проверяют до 3 кадров: 24 отмечены как подделка, 6 — «не уверены»; 5 настоящих признаны настоящими, 25 — «не уверены». Методы для телефона измерены на компьютере."],
     'about.limitsH': ['⚠️ המגבלות', '⚠️ Limitations', '⚠️ القيود', '⚠️ Ограничения'],
     'about.limits': ["אף מערכת לא מושלמת, ויהיו טעויות לשני הכיוונים. כשהמנוע לא בטוח, נגיד \"לא בטוח\", גם אם זה אומר שהרבה סרטונים אמיתיים יקבלו \"לא בטוח\".", "No system is perfect, and there will be mistakes in both directions. When the engine isn't sure we say \"not sure\", even if that means many real videos get \"not sure\".", "لا يوجد نظام مثالي، وستحدث أخطاء في الاتجاهين. عندما لا يكون المحرك متأكدًا نقول \"غير متأكد\"، حتى لو حصلت فيديوهات حقيقية كثيرة على \"غير متأكد\".", "Ни одна система не идеальна, ошибки будут в обе стороны. Когда движок не уверен, мы говорим «не уверены», даже если многие настоящие видео получат «не уверены»."],
     'legal.privacyH': ['📄 מדיניות פרטיות', '📄 Privacy policy', '📄 سياسة الخصوصية', '📄 Политика конфиденциальности'],
     'legal.draft': ['טיוטה לגרסת ההדגמה. לפני השקה רשמית היא תיבדק עם עורך דין.', 'Draft for the demo version. It will be reviewed by a lawyer before an official launch.', 'مسودة لنسخة العرض. ستتم مراجعتها مع محامٍ قبل الإطلاق الرسمي.', 'Черновик для демо-версии. Перед официальным запуском его проверит юрист.'],
     'legal.p1': ["הבדיקה עצמה רצה בתוך הטלפון שלך. התמונות, הסרטונים וההקלטות שאתה בודק לא נשלחים לשום שרת שלנו.", "The check itself runs inside your phone. The photos, videos and recordings you check are not sent to any server of ours.", "يتم الفحص داخل هاتفك. الصور والفيديوهات والتسجيلات التي تفحصها لا تُرسل إلى أي خادم لنا.", "Проверка выполняется внутри вашего телефона. Фото, видео и записи, которые вы проверяете, не отправляются ни на какой наш сервер."],
-    'legal.p2': ["מה נשמר בטלפון בלבד: היסטוריית הבדיקות (שם הקובץ, התוצאה, פרטי מצלמה אם יש והמשוב שלך, בלי הקבצים עצמם), השפה, התצוגה, האישור לתנאים ופרטי בן המשפחה אם הזנת. אפשר למחוק הכול דרך ניקוי נתוני האתר בדפדפן.", "Stored on your phone only: the check history (file name, result, camera details if any and your feedback, without the files themselves), language, display settings, your acceptance of the terms and the family helper details if you entered them. You can erase all of it by clearing the site data in your browser.", "ما يُحفظ على هاتفك فقط: سجل الفحوصات (اسم الملف، النتيجة، بيانات الكاميرا إن وجدت وملاحظاتك، بدون الملفات نفسها)، اللغة، إعدادات العرض، موافقتك على الشروط وبيانات فرد العائلة إن أدخلتها. يمكنك حذف كل ذلك بمسح بيانات الموقع في المتصفح.", "Хранится только на вашем телефоне: история проверок (имя файла, результат, данные камеры, если есть, и ваш отзыв, без самих файлов), язык, настройки вида, ваше согласие с условиями и данные родственника, если вы их ввели. Всё это можно стереть, очистив данные сайта в браузере."],
+    'legal.p2': ["מה נשמר בטלפון בלבד: היסטוריית הבדיקות (שם הקובץ, התוצאה, פרטי מצלמה אם יש והמשוב שלך, בלי הקבצים עצמם), השפה, התצוגה, האישור לתנאים ופרטי בן המשפחה אם הזנת. נשמרים גם מנועי הזיהוי (כולל חלקים מהורדה שנעצרה), עותק של האפליקציה, קובץ ששיתפת אליה עד שהיא נפתחת, וסימונים טכניים קטנים. אם תאשר התראות, הטלפון עצמו יוצר אותן ושום דבר לא נשלח אלינו. אפשר לכבות אותן בהגדרות הדפדפן. אפשר למחוק הכול דרך ניקוי נתוני האתר בדפדפן.", "Stored on your phone only: the check history (file name, result, camera details if any and your feedback, without the files themselves), language, display settings, your acceptance of the terms and the family helper details if you entered them. Also kept: the detection engines (including parts of a download that stopped), a copy of the app, a file you shared to it until it opens, and small technical marks. If you allow notifications, your phone creates them itself and nothing is sent to us; you can turn them off in the browser settings. You can erase all of it by clearing the site data in your browser.", "ما يُحفظ على هاتفك فقط: سجل الفحوصات (اسم الملف، النتيجة، بيانات الكاميرا إن وجدت وملاحظاتك، بدون الملفات نفسها)، اللغة، إعدادات العرض، موافقتك على الشروط وبيانات فرد العائلة إن أدخلتها. يُحفظ أيضًا: محركات الكشف (بما فيها أجزاء من تنزيل توقف)، ونسخة من التطبيق، وملف شاركته معه إلى أن يُفتح، وعلامات تقنية صغيرة. إذا سمحت بالإشعارات فهاتفك ينشئها بنفسه ولا يُرسل إلينا شيء، ويمكنك إيقافها من إعدادات المتصفح. يمكنك حذف كل ذلك بمسح بيانات الموقع في المتصفح.", "Хранится только на вашем телефоне: история проверок (имя файла, результат, данные камеры, если есть, и ваш отзыв, без самих файлов), язык, настройки вида, ваше согласие с условиями и данные родственника, если вы их ввели. Также хранятся движки распознавания (включая части прерванной загрузки), копия приложения, файл, которым вы с ним поделились, пока оно не откроется, и небольшие технические метки. Если вы разрешите уведомления, их создаёт сам телефон, нам ничего не отправляется; отключить их можно в настройках браузера. Всё это можно стереть, очистив данные сайта в браузере."],
     'legal.p3': ["האתר נמצא ב-GitHub Pages, ומנועי הזיהוי והגופן יורדים מאתרים חיצוניים (Hugging Face, jsDelivr ו-Google). הגופן נטען כבר כשהאתר נפתח. כמו בכל אתר, הם רואים את כתובת ה-IP של המכשיר, אבל לא את מה שאתה בודק.", "The site is hosted on GitHub Pages, and the detection engines and the font are downloaded from outside sites (Hugging Face, jsDelivr and Google). The font loads as soon as the site opens. Like any website, they see your device's IP address, but not what you check.", "الموقع مستضاف على GitHub Pages، وتُنزَّل محركات الكشف والخط من مواقع خارجية (Hugging Face وjsDelivr وGoogle). يُحمَّل الخط فور فتح الموقع. مثل أي موقع، ترى عنوان IP لجهازك، لكن ليس ما تفحصه.", "Сайт размещён на GitHub Pages, а движки распознавания и шрифт загружаются с внешних сайтов (Hugging Face, jsDelivr и Google). Шрифт загружается сразу при открытии сайта. Как любой сайт, они видят IP-адрес устройства, но не то, что вы проверяете."],
     'legal.p4': ["רק אם תבחר בעצמך לחפש את התמונה ברשת, היא נשלחת לשירות שבחרת (למשל Google, Bing או TinEye), לפי מדיניות הפרטיות שלו. בכפתור השיתוף נשלח רק כרטיס עם התוצאה, לא הקובץ שלך.", "Only if you choose to search the image online is it sent to the service you picked (e.g. Google, Bing or TinEye), under that service's privacy policy. The share button sends only a card with the result, not your file.", "تُرسل الصورة إلى الخدمة التي اخترتها (مثل Google أو Bing أو TinEye) فقط إذا اخترت البحث عنها في الإنترنت، وفق سياسة الخصوصية الخاصة بها. زر المشاركة يرسل بطاقة النتيجة فقط وليس ملفك.", "Только если вы сами решите искать изображение в интернете, оно отправится в выбранный сервис (например Google, Bing или TinEye) по его политике конфиденциальности. Кнопка «поделиться» отправляет только карточку с результатом, а не ваш файл."],
     'legal.p5': ["אין פרסומות ואין מכירת מידע. לא צריך להירשם או להכניס מספר טלפון כדי להשתמש באפליקציה.", "No ads and no selling of data. You don't need to sign up or give a phone number to use the app.", "لا إعلانات ولا بيع للبيانات. لا تحتاج إلى التسجيل أو إدخال رقم هاتف لاستخدام التطبيق.", "Никакой рекламы и продажи данных. Для работы приложения не нужно регистрироваться или вводить номер телефона."],
@@ -1027,7 +1033,7 @@
     'consent.full': ["לקריאת מדיניות הפרטיות המלאה", "Read the full privacy policy", "قراءة سياسة الخصوصية الكاملة", "Читать политику конфиденциальности"],
     'consent.check': ["קראתי את מדיניות הפרטיות ואני מסכים/ה לתנאי השימוש. אני בן/בת 18 ומעלה, או שהורה שלי אישר לי.", "I have read the privacy policy and agree to the terms of use. I am 18 or older, or my parent gave me permission.", "قرأت سياسة الخصوصية وأوافق على شروط الاستخدام. عمري 18 عامًا أو أكثر، أو وافق أحد والديّ.", "Я прочитал(а) политику конфиденциальности и принимаю условия использования. Мне есть 18 лет, или мне разрешил родитель."],
     'consent.accept': ["אישור והמשך", "Accept and continue", "موافقة ومتابعة", "Принять и продолжить"],
-    'legal.date': ["עודכן: דצמבר 2026", "Updated: December 2026", "آخر تحديث: ديسمبر 2026", "Обновлено: декабрь 2026"],
+    'legal.date': ["עודכן: ינואר 2027", "Updated: January 2027", "آخر تحديث: يناير 2027", "Обновлено: январь 2027"],
     'about.tipH':['💡 הכלל הכי חשוב', '💡 The most important rule', '💡 القاعدة الأهم', '💡 Главное правило'],
     'about.tip': ['אם מבקשים ממך כסף או קוד, גם אם הקול נשמע אמיתי, נתק והתקשר בעצמך למספר שאתה מכיר.', 'If someone asks you for money or a code, even if the voice sounds real, hang up and call back on a number you know.', 'إذا طلب منك أحد مالًا أو رمزًا، حتى لو بدا الصوت حقيقيًا، أغلق الخط واتصل بنفسك على رقم تعرفه.', 'Если у вас просят деньги или код, даже если голос звучит по-настоящему, положите трубку и перезвоните на известный вам номер.'],
     'stat.today':['היום', 'Today', 'اليوم', 'Сегодня'],
@@ -1046,11 +1052,19 @@
     'img.fail.l': ["מנוע הבדיקה לא הצליח לעלות בטלפון הזה (אולי אין מספיק זיכרון או שהחיבור נקטע). נסו לסגור אפליקציות אחרות, להתחבר ל-Wi-Fi ולנסות שוב, או לבדוק ממחשב.", "The checking engine couldn't start on this phone (maybe not enough memory, or the connection dropped). Try closing other apps, connecting to Wi-Fi and trying again, or check from a computer.", "تعذّر تشغيل محرك الفحص على هذا الهاتف (ربما لا توجد ذاكرة كافية أو انقطع الاتصال). جرّب إغلاق التطبيقات الأخرى والاتصال بشبكة Wi-Fi والمحاولة مجددًا، أو افحص من حاسوب.", "Движок проверки не запустился на этом телефоне (возможно, не хватает памяти или прервалась связь). Закройте другие приложения, подключитесь к Wi-Fi и попробуйте снова или проверьте с компьютера."],
     'img.open.l': ["לא הצלחנו לפתוח את הקובץ. אולי הוא פגום או גדול מדי, או שזה לא קובץ של תמונה, סרטון או קול. נסו לבדוק צילום מסך של התמונה.", "We couldn't open this file. It may be damaged or too big, or it isn't a photo, video or voice file. Try a screenshot of the photo instead.", "لم نتمكن من فتح الملف. قد يكون تالفًا أو كبيرًا جدًا، أو ليس ملف صورة أو فيديو أو صوت. جرّب لقطة شاشة للصورة.", "Не удалось открыть файл. Возможно, он повреждён или слишком большой, или это не фото, видео или голос. Попробуйте проверить скриншот фото."],
     'scan.preparing': ['מכין את המנוע...', 'Preparing the engine...', 'جارٍ تجهيز المحرك...', 'Готовим движок...'],
-    'scan.cpu': ["בודק... עברו {s} שניות. אל תסגרו את המסך.", "Checking... {s} seconds so far. Keep the screen open.", "جارٍ الفحص... مرت {s} ثانية. لا تغلق الشاشة.", "Проверяем... прошло {s} с. Не закрывайте экран."],
+    'scan.cpu': ["בודק... עברו {s} שניות.", "Checking... {s} seconds so far.", "جارٍ الفحص... مرت {s} ثانية.", "Проверяем... прошло {s} с."],
+    'voice.askBtn': ["🎤 לבדוק גם את הקול? (הורדה חד-פעמית, {mb} MB)", "🎤 Check the voice too? (one-time download, {mb} MB)", "🎤 فحص الصوت أيضًا؟ (تنزيل لمرة واحدة، {mb} MB)", "🎤 Проверить и голос? (разовая загрузка, {mb} МБ)"],
+    'voice.wait': ["🎤 זו התשובה לפי התמונה. עכשיו בודקים גם את הקול, והתשובה יכולה להשתנות.", "🎤 This answer is from the picture. We're now checking the voice too, and the answer may change.", "🎤 هذه الإجابة حسب الصورة. نفحص الآن الصوت أيضًا، وقد تتغير الإجابة.", "🎤 Это ответ по картинке. Сейчас проверяем и голос, ответ может измениться."],
+    'voice.done': ["🎤 גם הקול נבדק.", "🎤 The voice was checked too.", "🎤 تم فحص الصوت أيضًا.", "🎤 Голос тоже проверен."],
+    'notify.btn': ["🔔 הודיעו לי כשמוכן", "🔔 Notify me when it's ready", "🔔 أخبروني عندما يجهز", "🔔 Сообщить, когда будет готово"],
+    'notify.on': ["אפשר לעבור לאפליקציה אחרת ונשלח הודעה כשמוכן. אל תסגרו את FakeBreak. בחלק מהטלפונים הבדיקה נעצרת ברקע וממשיכה כשחוזרים. אם הטלפון סגר את הדף, צריך להתחיל שוב.", "You can switch to another app and we'll notify you when it's ready. Don't close FakeBreak. On some phones the check pauses in the background and continues when you come back. If the phone closed the page, start again.", "يمكنك الانتقال إلى تطبيق آخر وسنرسل إشعارًا عندما يجهز. لا تغلق FakeBreak. في بعض الهواتف يتوقف الفحص في الخلفية ويستمر عند عودتك. إذا أغلق الهاتف الصفحة، ابدأ من جديد.", "Можно перейти в другое приложение, мы пришлём уведомление, когда будет готово. Не закрывайте FakeBreak. На некоторых телефонах проверка в фоне останавливается и продолжается, когда вы вернётесь. Если телефон закрыл страницу, начните заново."],
+    'notify.done': ["הבדיקה מוכנה. לחצו כדי לראות את התשובה.", "Your check is ready. Tap to see the answer.", "الفحص جاهز. اضغط لرؤية الإجابة.", "Проверка готова. Нажмите, чтобы увидеть ответ."],
+    'wait.keep': ["השאירו את המסך פתוח.", "Keep the screen open.", "اترك الشاشة مفتوحة.", "Не закрывайте экран."],
+    'voice.changed': ["הקול בסרטון נבדק והתשובה השתנתה. פתחו אותה מ\"הבדיקות שלי\".", "The video's voice was checked and the answer changed. Open it in \"My checks\".", "تم فحص صوت الفيديو وتغيرت الإجابة. افتحها من \"فحوصاتي\".", "Голос в видео проверен, и ответ изменился. Откройте его в «Мои проверки»."],
     'line.voiceMaybe': ["חלק מההקלטה נשמע כמו AI, אבל אנחנו לא בטוחים. אם מבקשים כסף או פרטים, נתקו והתקשרו למספר שאתם מכירים.", "Part of the recording sounds like AI, but we're not sure. If you're asked for money or details, hang up and call a number you know.", "جزء من التسجيل يبدو كأنه ذكاء اصطناعي، لكننا لسنا متأكدين. إذا طُلب منك مال أو بيانات، أغلق الخط واتصل برقم تعرفه.", "Часть записи похожа на ИИ, но мы не уверены. Если просят деньги или данные, положите трубку и позвоните на известный вам номер."],
     'wait.soon': ["עוד רגע מוכן 🙂", "Ready in a moment 🙂", "سيكون جاهزًا بعد لحظة 🙂", "Ещё немного, и готово 🙂"],
     'wait.more': ["עדיין בודקים, עוד קצת סבלנות. במכשיר הזה זה יכול לקחת כמה דקות.", "Still checking, a little more patience. On this device it can take a few minutes.", "ما زلنا نفحص، قليلًا من الصبر. على هذا الجهاز قد يستغرق بضع دقائق.", "Ещё проверяем, немного терпения. На этом устройстве это может занять несколько минут."],
-    'wait.long': ["הבדיקה לוקחת יותר זמן מהרגיל. התשובה תופיע כאן כשהיא תסתיים. השאירו את המסך פתוח.", "This check is taking longer than usual. The answer will appear here when it ends. Keep the screen open.", "يستغرق هذا الفحص وقتًا أطول من المعتاد. ستظهر الإجابة هنا عند انتهائه. اترك الشاشة مفتوحة.", "Проверка идёт дольше обычного. Ответ появится здесь, когда она закончится. Не закрывайте экран."],
+    'wait.long': ["הבדיקה לוקחת יותר זמן מהרגיל. התשובה תופיע כאן כשהיא תסתיים.", "This check is taking longer than usual. The answer will appear here when it ends.", "يستغرق هذا الفحص وقتًا أطول من المعتاد. ستظهر الإجابة هنا عند انتهائه.", "Проверка идёт дольше обычного. Ответ появится здесь, когда она закончится."],
     'wait.download': ["בדרך כלל כל מנוע יורד רק פעם אחת, אז בפעם הבאה זה אמור להיות מהיר יותר.", "Usually each engine downloads only once, so next time should be faster.", "عادةً يُنزَّل كل محرك مرة واحدة فقط، لذا ستكون المرة القادمة أسرع على الأرجح.", "Обычно каждый движок загружается только один раз, так что в следующий раз должно быть быстрее."],
     'scan.connecting': ['מתחבר למנוע הזיהוי...', 'Connecting to the detection engine...', 'جارٍ الاتصال بمحرك الكشف...', 'Подключаемся к движку...'],
     'scan.video': ['מכין את הסרטון...', 'Preparing the video...', 'جارٍ تجهيز الفيديو...', 'Готовим видео...'],
@@ -1328,6 +1342,7 @@
   }
   function goHome() {
     endCall();
+    if (!current || current.voice !== 'running') keepAwake(false);
     if (mode !== 'simple') renderHistory();
     go(mode === 'simple' ? 'home-simple' : 'home-pro');
   }
@@ -1449,8 +1464,15 @@
     if (!d.live || d.saved) return;
     d.saved = Date.now();
     countCheck(d.kind);
-    const { preview, signs, ...rest } = d; // the photo itself stays out of storage
+    const { preview, signs, voice, voiceMb, ...rest } = d; // the photo itself stays out of storage
     const list = [{ ...rest, v: 2, when: d.saved }, ...loadHistory()].slice(0, HISTORY_MAX);
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch (e) { /* storage full or blocked */ }
+  }
+
+  // The voice of a video is checked after the answer was already saved.
+  function updateHistory(d) {
+    const { preview, signs, voice, voiceMb, ...rest } = d;
+    const list = loadHistory().map(h => h.when === d.saved ? { ...h, ...rest, v: 2, when: h.when } : h);
     try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch (e) { /* storage full or blocked */ }
   }
 
@@ -1592,17 +1614,56 @@
     }
   }
 
-  // The exact version of each engine we tested, and its SHA-256: a replaced or damaged file is refused. The address
+  // The exact version of each engine we tested, its SHA-256 and its size: a replaced or damaged file is refused. The address
   // without the version stays the name in the phone's storage, so nobody has to download an engine again.
   const modelPin = url => ({
-    [PE_MODEL_URL]: ['17e493fd263f9195999d01dde1eee78ea8956638', '7c65b8ec821821c298e995db8e2efffe31b4b2293fc72f7be2c7af2432ce9d91'],
-    [GT_IMG_URL]: ['a77e13dfb7486a11303844cc570337dc0771e8fa', '852c3f2ef01676399e785d0113418c2aa8ba596586399b08b8db6532e5dfdf88'],
-    [GT_VID_URL]: ['871aa986c6df888d35b6e7747d3d6b5eeac65226', 'ef347d40d026370900653ab707e1dd66087af5686593eecb0b19a6b1c5d90819']
+    [PE_MODEL_URL]: ['17e493fd263f9195999d01dde1eee78ea8956638', '7c65b8ec821821c298e995db8e2efffe31b4b2293fc72f7be2c7af2432ce9d91', 47477440],
+    [GT_IMG_URL]: ['a77e13dfb7486a11303844cc570337dc0771e8fa', '852c3f2ef01676399e785d0113418c2aa8ba596586399b08b8db6532e5dfdf88', 218348357],
+    [GT_VID_URL]: ['871aa986c6df888d35b6e7747d3d6b5eeac65226', 'ef347d40d026370900653ab707e1dd66087af5686593eecb0b19a6b1c5d90819', 633574709]
   })[url] || [];
+
+  // Big engines come in pieces that are kept as they arrive: someone who closes the page in the middle continues from
+  // there next time. Returns null when the site won't send pieces (then the whole file is downloaded).
+  const PIECE = 16 * 1048576;
+  const pieceKeys = (url, size) => Array.from({ length: Math.ceil(size / PIECE) }, (_, i) => url + '?piece=' + i);
+  async function fetchPieces(cache, url, address, size) {
+    const blobs = [];
+    for (const [i, key] of pieceKeys(url, size).entries()) {
+      const from = i * PIECE, length = Math.min(PIECE, size - from);
+      let blob = null;
+      try { const hit = await cache.match(key); blob = hit && await hit.blob(); } catch (e) { /* download it */ }
+      if (!blob || blob.size !== length) {
+        for (let tries = 1; ; tries++) {
+          try {
+            const res = await fetch(address, { headers: { Range: `bytes=${from}-${from + length - 1}` } });
+            if (res.status !== 206) { if (res.body) res.body.cancel(); return null; }
+            const reader = res.body.getReader(), chunks = [];
+            let loaded = 0;
+            for (;;) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              chunks.push(value);
+              loaded += value.length;
+              downloadProgress(from + loaded, size);
+            }
+            blob = new Blob(chunks);
+            if (blob.size !== length) throw new Error('piece of the wrong size');
+            break;
+          } catch (e) { // a weak connection: try this piece again before giving up
+            if (tries === 4) throw e;
+            await new Promise(r => setTimeout(r, tries * 1500));
+          }
+        }
+        try { await cache.put(key, new Response(blob)); } catch (e) { /* storage full: keep going without it */ }
+      }
+      blobs.push(blob);
+    }
+    return new Blob(blobs);
+  }
 
   async function fetchModel(url) {
     const cache = await openModelCache();
-    const [version, sha] = modelPin(url);
+    const [version, sha, size] = modelPin(url);
     const isRight = async data => {
       const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
       return [...digest].map(b => b.toString(16).padStart(2, '0')).join('') === sha;
@@ -1619,7 +1680,24 @@
       }
       await cache.delete(url);
     }
-    const res = await fetch(version ? url.replace('/main/', '/' + version + '/') : url);
+    const address = version ? url.replace('/main/', '/' + version + '/') : url;
+    const dropPieces = () => Promise.all(pieceKeys(url, size).map(k => cache.delete(k))).catch(() => {});
+    if (cache && size) {
+      let blob = null, bytes = null;
+      try {
+        blob = await fetchPieces(cache, url, address, size);
+        if (blob) bytes = await blob.arrayBuffer().catch(async e => { await dropPieces(); throw e; }); // a saved piece can't be read
+      } catch (e) { if (!navigator.onLine) throw e; console.warn('pieces failed, downloading the whole file:', e); }
+      if (bytes) {
+        if (await isRight(bytes)) {
+          // If there is no room for the whole file, the pieces stay and serve as the saved copy.
+          try { await cache.put(url, new Response(blob)); await dropPieces(); } catch (e) { /* storage full */ }
+          return bytes;
+        }
+        await dropPieces();
+      }
+    }
+    const res = await fetch(address);
     if (!res.ok) throw new Error('model download failed');
     const total = +res.headers.get('content-length') || 0;
     const reader = res.body.getReader();
@@ -1636,7 +1714,7 @@
     chunks.length = 0; // a phone can't hold this copy too
     const bytes = await blob.arrayBuffer();
     if (sha && !await isRight(bytes)) throw new Error('model file is not the one we tested');
-    if (cache) try { await cache.put(url, new Response(blob)); } catch (e) { /* storage full: just skip caching */ }
+    if (cache) try { await cache.put(url, new Response(blob)); if (size) await dropPieces(); } catch (e) { /* storage full: just skip caching */ }
     return bytes;
   }
 
@@ -1729,8 +1807,12 @@
     let timer;
     const out = await Promise.race([
       session.run({ [session.inputNames[0]]: input }),
-      new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('GPU timeout')), 60000); })
-    ]).finally(() => clearTimeout(timer));
+      new Promise((_, reject) => { 
+        // 60 seconds on screen: a phone may pause the chip while the page is hidden.
+        let left = 60;
+        timer = setInterval(() => { if (!document.hidden && --left <= 0) reject(new Error('GPU timeout')); }, 1000);
+      })
+    ]).finally(() => clearInterval(timer));
     const got = [...out[session.outputNames[0]].data];
     if (!got.length || !got.every(z => Number.isFinite(z) && z !== 0)) throw new Error('GPU gave no answer: ' + got);
     return got;
@@ -1788,6 +1870,7 @@
   async function makeRoomFor(kind) {
     if (!IS_PHONE) return;
     const free = async pending => { try { const x = await pending; if (x && x.close) x.close(); } catch (e) { /* it never loaded */ } };
+    if (kind !== 'voice' && voiceStop) voiceStop.abort(); // what arrived is kept
     if (kind !== 'voice' && voiceSession) { const v = voiceSession; voiceSession = null; await free(v); }
     if (kind === 'voice' && gtSession) { const g = gtSession; gtSession = null; await free(g); }
     if (kind !== 'image' && peSession) { const p = peSession; peSession = null; await free(p); }
@@ -1813,9 +1896,22 @@
   }
 
   // Download the voice engine's parts (once; cached afterwards) and join them.
-  let voiceSession = null;
+  let voiceSession = null, voiceStop = null;
+  const voiceManifest = async () => {
+    const res = await fetch(VOICE_MODEL_DIR + 'manifest.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  };
+  const voiceKey = manifest => new URL(VOICE_MODEL_DIR + 'pellav2-' + manifest.sha256 + '.onnx', location.href).href;
+  // How many MB are still missing on this device before a voice can be checked (0: ready).
+  async function voiceMissing() {
+    if (voiceSession) return 0;
+    const manifest = await voiceManifest(), cache = await openModelCache();
+    return cache && await cache.match(voiceKey(manifest)) ? 0 : Math.round(manifest.size / 1048576);
+  }
   async function getVoiceSession() {
     if (!voiceSession) {
+      const stop = voiceStop = new AbortController();
       voiceSession = (async () => {
         try {
           await getOrt();
@@ -1824,13 +1920,12 @@
         }
         let manifest;
         try {
-          const res = await fetch(VOICE_MODEL_DIR + 'manifest.json', { cache: 'no-cache' });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          manifest = await res.json();
+          manifest = await voiceManifest();
         } catch (e) {
           throw stageError('download', e);
         }
-        const key = new URL(VOICE_MODEL_DIR + 'pellav2-' + manifest.sha256 + '.onnx', location.href).href;
+        if (stop.signal.aborted) throw stageError('download', new Error('stopped'));
+        const key = voiceKey(manifest);
         const cache = await openModelCache();
         const hit = await cachedBytes(cache, key);
         let bytes;
@@ -1839,18 +1934,24 @@
             bytes = new Uint8Array(hit);
           } else {
             bytes = new Uint8Array(manifest.size);
+            const partKey = i => key + '?part=' + i;
+            const dropParts = async () => { if (cache) for (let i = 0; i < manifest.parts; i++) await cache.delete(partKey(i)).catch(() => {}); };
             const download = async dirs => {
               let loaded = 0;
               for (let i = 0; i < manifest.parts; i++) {
                 const name = 'pellav2.part' + String(i).padStart(2, '0');
-                let part = null;
-                for (const dir of dirs) {
+                const saved = await cachedBytes(cache, partKey(i)); // from a download that was stopped in the middle
+                let part = saved && new Uint8Array(saved);
+                if (!part) for (const dir of dirs) {
                   try {
-                    const res = await fetch(dir + name);
-                    if (res.ok) { part = new Uint8Array(await res.arrayBuffer()); break; }
-                  } catch (e) { /* try the next address */ }
+                    const res = await fetch(dir + name, { signal: stop.signal });
+                    if (!res.ok) continue;
+                    const got = new Uint8Array(await res.arrayBuffer());
+                    if (loaded + got.length <= manifest.size) { part = got; break; }
+                  } catch (e) { if (stop.signal.aborted) throw e; /* else try the next address */ }
                 }
                 if (!part) throw new Error('could not download ' + name);
+                if (!saved && cache) try { await cache.put(partKey(i), new Response(part)); } catch (e) { /* storage full */ }
                 bytes.set(part, loaded);
                 loaded += part.length;
                 downloadProgress(loaded, manifest.size);
@@ -1861,10 +1962,11 @@
               .map(b => b.toString(16).padStart(2, '0')).join('') === manifest.sha256;
             await download([VOICE_MODEL_CDN, VOICE_MODEL_DIR]);
             if (!await intact()) {
+              await dropParts();
               await download([VOICE_MODEL_DIR]);
               if (!await intact()) throw new Error('damaged download');
             }
-            if (cache) try { await cache.put(key, new Response(bytes)); } catch (e) { /* storage full: just skip caching */ }
+            if (cache) try { await cache.put(key, new Response(bytes)); await dropParts(); } catch (e) { /* storage full: the parts stay */ }
           }
         } catch (e) {
           // A failed allocation of the 369 MB buffer is a memory problem, not a network one.
@@ -1989,7 +2091,10 @@
     return picked.map(p => p.start).sort((a, b) => a - b);
   }
 
-  async function scoreVoice(file) {
+  const scoreVoice = async file => runVoice(await prepareVoice(file));
+
+  // Find the speech in a file. Light: no big engine.
+  async function prepareVoice(file) {
     let mono;
     try {
       mono = await decodeVoice(file);
@@ -2019,9 +2124,15 @@
     if (speechSeconds < MIN_SPEECH_SECONDS) throw stageError('nospeech', speechSeconds.toFixed(1) + ' s of speech');
     const starts = speechWindows(probs);
     if (!starts.length) throw stageError('nospeech', 'no window with enough speech');
+    return { mono, starts, noVad };
+  }
+
+  // wanted: false when another check started meanwhile.
+  async function runVoice({ mono, starts, noVad }, wanted = () => true) {
     const session = await getVoiceSession();
     const windows = [];
     for (let i = 0; i < starts.length; i++) {
+      if (!wanted()) throw stageError('run', new Error('stopped'));
       setProgress(t('scan.voice', { i: i + 1, n: starts.length }));
       const f = pellaFeatures(pellaPrep(mono.subarray(starts[i], starts[i] + PELLA_CROP)));
       let out;
@@ -2571,8 +2682,10 @@
           scores[i] = await gtScore(eight[i].canvas);
           gpu = await gpuReady(); // it can fail in the middle
           logits.push(scores[i]);
-          // Without a graphics card each frame takes long, so 3 is all.
-          if (logits.length >= 3 && (!gpu || logits.length === 3 && ( Math.min(...logits) > 0.6 || Math.max(...logits) <= -1.7))) break;
+          const clear = Math.min(...logits) > 0.6 || Math.max(...logits) <= -1.7;
+          // Without a graphics card each frame takes long, so 3 is all, and all 3 must be clear: after one that isn't,
+          // the answer is "not sure" whatever the others say.
+          if (!gpu ? !clear || logits.length >= 3 : clear && logits.length === 3) break;
         }
         shown = eight.filter((_, i) => i in scores);
         logits = scores.filter(() => true); // back in time order
@@ -2623,40 +2736,89 @@
 
       // The voice in the video: many deepfakes pair a real-looking picture with a cloned voice.
       // No audio track or no speech → we simply skip this part.
-      let voice = null, voiceSkipped = lightVideo;
+      // The picture's answer comes first: on a phone the voice engine is another 369 MB download, and people gave up
+      // waiting for both. The voice then updates the answer, or waits for a tap if the phone doesn't have the engine.
+      let prep = null, voiceSkipped = lightVideo;
       if (!lightVideo) {
-        await makeRoomFor('voice');
-        try { voice = await scoreVoice(file); } catch (e) { voiceSkipped = e.stage !== 'nospeech'; console.info('video voice skipped:', e.stage || e); }
+        await makeRoomFor('voice'); // the sound of a long video takes a lot of memory too
+        try { prep = await prepareVoice(file); } catch (e) { voiceSkipped = e.stage !== 'nospeech'; console.info('video voice skipped:', e.stage || e); }
       }
       markVideo(false);
-      if (voice) {
-        const vMean = voice.windows.reduce((a, w) => a + w.p, 0) / voice.windows.length;
-        bars.push([t('bar.videoVoice'), Math.round(vMean * 100)]);
-        for (const w of voice.windows.filter(w => w.p >= 0.5)) {
-          segments.push([w.start, Math.min(duration, w.start + 4)]);
-          marks.push([w.start, t('mark.videoVoice', { p: Math.round(w.p * 100) })]);
+      const picture = { verdict, pct, proSub };
+      const finish = (voice, skipped) => {
+        let { verdict, pct, proSub } = picture;
+        const segs = [...segments], mks = [...marks], brs = [...bars];
+        if (voice) {
+          const vMean = voice.windows.reduce((a, w) => a + w.p, 0) / voice.windows.length;
+          brs.push([t('bar.videoVoice'), Math.round(vMean * 100)]);
+          for (const w of voice.windows.filter(w => w.p >= 0.5)) {
+            segs.push([w.start, Math.min(duration, w.start + 4)]);
+            mks.push([w.start, t('mark.videoVoice', { p: Math.round(w.p * 100) })]);
+          }
+          // pellav2 separates sharply (0.1% real vs 99.9% fake in our tests), so a confident fake voice
+          // (90%+) makes the whole video fake: a cloned voice on real footage is still a deepfake.
+          if (vMean >= 0.5 && !voice.noVad) {
+            const pictureFake = verdict === 'fake'; // "not sure" isn't fake: most real videos get it on phones
+            verdict = pictureFake || vMean >= 0.9 ? 'fake' : 'maybe';
+            pct = verdict === 'fake' ? Math.max(pct, 70, Math.round(vMean * 100)) : Math.max(pct, 50);
+            proSub = t(pictureFake ? 'sub.videoBoth' : verdict === 'fake' ? 'sub.videoVoiceFake' : 'sub.videoVoice');
+          } else if (verdict === 'real' && voice.windows.some(w => w.p >= 0.5)) {
+            verdict = 'maybe'; // one part sounds like AI, or music may have passed as a voice: same as for recordings
+            pct = 50;
+            proSub = t('sub.videoVoice');
+          }
         }
-        // pellav2 separates sharply (0.1% real vs 99.9% fake in our tests), so a confident fake voice
-        // (90%+) makes the whole video fake: a cloned voice on real footage is still a deepfake.
-        if (vMean >= 0.5 && !voice.noVad) {
-          const pictureFake = verdict === 'fake'; // "not sure" isn't fake: most real videos get it on phones
-          verdict = pictureFake || vMean >= 0.9 ? 'fake' : 'maybe';
-          pct = verdict === 'fake' ? Math.max(pct, 70, Math.round(vMean * 100)) : Math.max(pct, 50);
-          proSub = t(pictureFake ? 'sub.videoBoth' : verdict === 'fake' ? 'sub.videoVoiceFake' : 'sub.videoVoice');
-        }
-      }
-      marks.sort((a, b) => a[0] - b[0]);
+        // Someone may be asking for money right now: never "looks real" before the voice was checked.
+        if (callMode && skipped && verdict === 'real') { verdict = 'maybe'; pct = 50; }
+        mks.sort((a, b) => a[0] - b[0]);
 
-      // A suspicious voice gets the stronger warning.
-      const maybeLine = verdict === 'maybe' && t(voice && voice.windows.some(w => w.p >= 0.5) ? 'line.videoVoiceMaybe' : 'line.videoNew');
-      if (maybeLine) proSub += ' ' + maybeLine;
-      if (voiceSkipped) proSub += ' ' + t('sub.videoNoVoice');
-      const r = withLabel(label, {
-        verdict, pct: Math.min(98, pct), proSub, total: duration, segments, marks, bars,
-        ...(maybeLine ? { simpleLine: maybeLine } : {}),
-        ...(verdict === 'real' && voiceSkipped ? { simpleLine: t('line.video.real') + ' ' + t('sub.videoNoVoice') } : {})
-      });
-      showResult(callAdvice(buildResult('video', file.name, r.pct, r)));
+        // A suspicious voice gets the stronger warning.
+        const maybeLine = verdict === 'maybe' && t(voice && voice.windows.some(w => w.p >= 0.5) ? 'line.videoVoiceMaybe' : 'line.videoNew');
+        if (maybeLine) proSub += ' ' + maybeLine;
+        if (skipped) proSub += ' ' + t('sub.videoNoVoice');
+        const r = withLabel(label, {
+          verdict, pct: Math.min(98, pct), proSub, total: duration, segments: segs, marks: mks, bars: brs,
+          ...(maybeLine ? { simpleLine: maybeLine } : {}),
+          ...(verdict === 'real' && skipped ? { simpleLine: t('line.video.real') + ' ' + t('sub.videoNoVoice') } : {})
+        });
+        return callAdvice(buildResult('video', file.name, r.pct, r));
+      };
+
+      const d = finish(null, voiceSkipped || !!prep), mine = scanId;
+      if (prep) {
+        const missing = IS_PHONE ? await voiceMissing().catch(() => 369) : 0;
+        d.voiceMb = missing;
+        d.voice = !missing ? 'running' : d.verdict === 'fake' ? undefined : 'ask';
+        d.checkVoice = async () => {
+          const before = d.verdict;
+          d.voice = 'running';
+          renderVoice(d);
+          voiceBusy = true;
+          keepAwake(true);
+          markVideo(true);
+          try {
+            await makeRoomFor('voice');
+            const done = finish(await runVoice(prep, () => mine === scanId), false);
+            Object.assign(d, done, { voice: 'done', saved: d.saved });
+          } catch (e) {
+            console.info('video voice not checked:', e.stage || e);
+            d.voice = 'failed';
+          }
+          if (mine !== scanId) return; // another check is on the screen now
+          markVideo(false);
+          voiceBusy = false;
+          keepAwake(false);
+          updateHistory(d);
+          const on = document.querySelector('.screen.active').id;
+          const changed = d.verdict !== before;
+          if (current === d && (on.startsWith('result') || (changed && on.startsWith('home')))) showResult(d);
+          else if (on.startsWith('home')) renderHistory();
+          if (changed && current !== d || changed && !/^(home|result)/.test(on)) toast(t('voice.changed'), 15000);
+          if (changed) notifyReady();
+        };
+      }
+      showResult(d);
+      if (d.voice === 'running') d.checkVoice();
     } catch (e) {
       markVideo(false);
       console.error(e);
@@ -2850,6 +3012,12 @@
     document.getElementById('scan-steps').innerHTML = '';
     setProgress(progress || '');
     go('scan');
+    scanId++;
+    voiceBusy = false;
+    markVideo(false); // a voice check this one interrupts must not look like a crash
+    if (current) current.voice = undefined;
+    document.getElementById('scan-notify').style.display = 'none';
+    keepAwake(true);
     startWaiting();
   }
 
@@ -2869,10 +3037,62 @@
       if (now - lastDownload < 5000) from = now; // the download has its own numbers: count from its end
       const s = (now - from) / 1000;
       const text = from === now ? t('wait.download') : s < 8 ? '' : t(s < 40 ? 'wait.soon' : s < 120 ? 'wait.more' : 'wait.long');
-      if (line.textContent !== text) line.textContent = text;
+      if (s > 8 || from === now) showNotifyButton();
+      const granted = canNotify() && Notification.permission === 'granted' && text;
+      const full = text && text + ' ' + t(granted ? 'notify.on' : 'wait.keep');
+      if (line.textContent !== full) line.textContent = full;
     }, 1000);
   }
-  function setProgress(msg) { document.getElementById('scan-progress').textContent = msg; }
+  function setProgress(msg) {
+    document.getElementById('scan-progress').textContent = msg;
+    if (current && current.voice === 'running') for (const p of document.querySelectorAll('.voice-more p')) p.textContent = t('voice.wait') + ' ' + msg;
+  }
+
+  // Under a video's answer: the voice is being checked, or can be.
+  function renderVoice(d) {
+    for (const box of document.querySelectorAll('.voice-more')) {
+      const [p, button] = box.children;
+      box.style.display = d.voice ? 'block' : 'none';
+      p.textContent = d.voice ? t(d.voice === 'running' ? 'voice.wait' : d.voice === 'done' ? 'voice.done' : 'sub.videoNoVoice') : '';
+      button.style.display = d.voice === 'ask' ? '' : 'none';
+      button.textContent = t('voice.askBtn', { mb: d.voiceMb });
+    }
+  }
+
+  // Keep the screen on while a check runs: phones stop a page when the screen turns off.
+  let scanId = 0, wakeLock = null, awake = false, awakeTimer = null, voiceBusy = false;
+  async function keepAwake(on) {
+    if (!on && voiceBusy) return;
+    awake = on;
+    clearTimeout(awakeTimer);
+    if (on) awakeTimer = setTimeout(() => { voiceBusy = false; keepAwake(false); }, 20 * 60000); // something is stuck
+    try {
+      if (on && !wakeLock && !document.hidden && navigator.wakeLock) {
+        const lock = wakeLock = await navigator.wakeLock.request('screen');
+        lock.addEventListener('release', () => { if (wakeLock === lock) wakeLock = null; });
+      }
+      if (!awake && wakeLock) await wakeLock.release();
+    } catch (e) { wakeLock = null; /* battery saver: the screen may turn off */ }
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && awake) keepAwake(true); });
+
+  // A notification from the phone itself when a check ends while the person is in another app. No server is involved,
+  // and it says nothing about the file or the answer, because others can see a locked screen.
+  const canNotify = () => 'Notification' in window && 'serviceWorker' in navigator && !!navigator.serviceWorker.controller;
+  async function askNotify() {
+    try { await Notification.requestPermission(); } catch (e) { /* old browser */ }
+    showNotifyButton();
+  }
+  function showNotifyButton() {
+    document.getElementById('scan-notify').style.display = canNotify() && Notification.permission === 'default' ? '' : 'none';
+  }
+  async function notifyReady() {
+    if (!document.hidden || !canNotify() || Notification.permission !== 'granted') return;
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      await reg.showNotification('FakeBreak', { body: t('notify.done'), icon: 'icon-192.png', tag: 'check' });
+    } catch (e) { console.info('no notification:', e); }
+  }
 
   function fmtTime(sec) {
     const s = Math.round(sec);
@@ -2881,7 +3101,10 @@
 
   function showResult(d) {
     current = d;
+    if (d.live && !d.saved) notifyReady();
+    if (d.voice !== 'running') keepAwake(false);
     saveToHistory(d);
+    renderVoice(d);
     document.querySelectorAll('[data-fb]').forEach(el => el.classList.remove('open'));
     if (mode === 'simple') {
       document.getElementById('rs-card').className = 'verdict-card v-' + d.verdict;
@@ -3079,7 +3302,7 @@
   async function share() {
     const d = current;
     if (!d) return;
-    const text = t('share.text', { verdict: d.simpleTitle }) + ' ' + APP_URL;
+    const text = t('share.text', { verdict: d.simpleTitle }) + ' ' + (d.voice && d.voice !== 'done' ? t('sub.videoNoVoice') + ' ' : '') + APP_URL;
     try {
       const blob = await new Promise(res => shareImage(d).toBlob(res, 'image/png'));
       const file = new File([blob], 'fakebreak-result.png', { type: 'image/png' });
@@ -3093,11 +3316,11 @@
     window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
   }
 
-  function toast(msg) {
+  function toast(msg, ms = 2500) {
     const el = document.getElementById('toast');
     el.textContent = msg;
     el.classList.add('show');
-    setTimeout(() => el.classList.remove('show'), 2500);
+    setTimeout(() => el.classList.remove('show'), ms);
   }
 
   showInApp();
