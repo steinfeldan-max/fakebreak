@@ -2060,6 +2060,22 @@
   addEventListener('pagehide', () => markVideo(false));
   document.addEventListener('visibilitychange', () => { if (document.hidden) markVideo(false); });
 
+  // The same for photos: after a crash, for a day, only the answer itself is worked out (no search for faces and hands), and
+  // the engine is closed after each photo. After two crashes the graphics chip isn't used either.
+  const PHOTO_MARK = 'fb-photo-running', LIGHT_PHOTO = 'fb-light-photo';
+  const markPhoto = on => { try { if (on) localStorage.setItem(PHOTO_MARK, '1'); else localStorage.removeItem(PHOTO_MARK); } catch (e) { /* private mode */ } };
+  let lightPhoto = 0;
+  try {
+    let [n, when] = (localStorage.getItem(LIGHT_PHOTO) || '0 0').split(' ').map(Number);
+    if (!(Date.now() - when < 24 * 3600 * 1000)) n = 0;
+    if (localStorage.getItem(PHOTO_MARK)) localStorage.setItem(LIGHT_PHOTO, ++n + ' ' + Date.now());
+    lightPhoto = n || 0;
+  } catch (e) { /* private mode */ }
+  if (lightPhoto > 1) gpuBroken = true;
+  markPhoto(false);
+  addEventListener('pagehide', () => markPhoto(false));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) markPhoto(false); });
+
   async function getPeSession() {
     if (!peSession) peSession = loadSession(PE_MODEL_URL, true, false, true).catch(e => { peSession = null; throw e; });
     return peSession;
@@ -2454,6 +2470,7 @@
       if (pixelWorker) { pixelWorker.terminate(); pixelWorker = null; }
       data = await Pixels.prepare(source, isJpeg);
     }
+    if (IS_PHONE && pixelWorker && source instanceof Blob) { pixelWorker.terminate(); pixelWorker = null; } // gives its memory back before the engine runs
     return new ort.Tensor('float32', data, [2, 3, GT_RES, GT_RES]);
   }
 
@@ -2756,6 +2773,7 @@
     try {
       await makeRoomFor(kind);
       if (kind === 'video') markVideo(true);
+      markPhoto(kind === 'image');
       // 1. AI label inside the file: when present, it's the most reliable signal there is.
       const { head, text } = await fileEnds(file);
       const label = findAiLabel(text);
@@ -2811,6 +2829,7 @@
           z = await gtScore(file, file.type === 'image/jpeg');
         } catch (e) {
           console.error(e);
+          markPhoto(false);
           const why = t(e.stage === 'open' ? 'img.open.l' : 'img.fail.l');
           showResult(callAdvice(buildResult('image', file.name, made ? 98 : null, made ? withLabel(label, {}) : {
             verdict: 'maybe', simpleTitle: t('img.fail.t'), simpleLine: why, proTitle: t('img.fail.t'), proSub: why
@@ -2829,7 +2848,15 @@
         if (current && current.preview) URL.revokeObjectURL(current.preview);
         const r = withLabel(label, { ...c, bars, preview: url, ...(proSub ? { proSub } : {}) });
         showResult(callAdvice(buildResult('image', file.name, r.pct, r)));
-        addSigns(current, url);
+        if (lightPhoto) {
+          const g = gtSession;
+          gtSession = null;
+          if (g) g.then(closeSession, () => {});
+          markPhoto(false);
+        } else {
+          const mine = scanId; // a newer check has its own mark
+          addSigns(current, url).finally(() => { if (mine === scanId) markPhoto(false); });
+        }
         return;
       }
 
@@ -3002,6 +3029,7 @@
       if (d.voice === 'running') d.checkVoice();
     } catch (e) {
       markVideo(false);
+      markPhoto(false);
       console.error(e);
       goHome();
       toast(t('toast.errFile'));
@@ -3202,6 +3230,7 @@
     scanId++;
     voiceBusy = false;
     markVideo(false); // a voice check this one interrupts must not look like a crash
+    markPhoto(false);
     if (current) current.voice = undefined;
     keepAwake(true);
     startWaiting();
