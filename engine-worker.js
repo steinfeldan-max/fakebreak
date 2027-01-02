@@ -71,9 +71,9 @@ self.onmessage = async ({ data: m }) => {
     }
     const feeds = {};
     for (const [name, f] of Object.entries(m.run.feeds)) feeds[name] = new ort.Tensor(f.type, f.data, f.dims);
-    const name = session.outputNames[0];
-    const out = await session.run(feeds, [name]);
-    self.postMessage({ id: m.id, ok: true, data: out[name].data.slice() });
+    const name = session.outputNames[0], mask = m.run.mask && session.outputNames.includes('mask');
+    const out = await session.run(feeds, mask ? [name, 'mask'] : [name]);
+    self.postMessage({ id: m.id, ok: true, data: out[name].data.slice(), mask: mask ? out.mask.data.slice() : undefined });
   } catch (e) {
     self.postMessage({ id: m.id, ok: false, error: String(e && e.message || e) });
   }
