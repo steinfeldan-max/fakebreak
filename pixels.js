@@ -12,29 +12,34 @@ const Pixels = (() => {
   // Images as plain RGB pixel arrays { w, h, px: Uint8Array(w*h*3) }. The engine is sensitive to how an image
   // is shrunk: with the browser's own canvas scaling it caught 71 of 100 AI WhatsApp photos instead of 93, so
   // we resize exactly like the Pillow library it was trained with (pilResize below).
-  function canvasPixels(canvas) {
-    const { width: w, height: h } = canvas;
-    return rgbPixels(canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h));
-  }
-
   function rgbPixels({ data: rgba, width: w, height: h }) {
     const px = new Uint8Array(w * h * 3);
     for (let i = 0, j = 0; i < rgba.length; i += 4, j += 3) { px[j] = rgba[i]; px[j + 1] = rgba[i + 1]; px[j + 2] = rgba[i + 2]; }
     return { w, h, px };
   }
 
-  // Decode without colour management (Pillow ignores colour profiles too).
-  async function blobPixels(blob) {
+  // Decode without colour management (Pillow ignores colour profiles too). With `max`, the picture is also shrunk to that
+  // long side. It is read in strips: a 48-megapixel iPhone photo took about 700 MB when it was read at once.
+  async function blobPixels(blob, max = Infinity) {
     const bmp = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
     // Crafted or giant pictures: resizing a 1x1600 strip needs about 1 GB, and so does a 200-megapixel photo.
     if (bmp.width * bmp.height > 110e6 || Math.max(bmp.width, bmp.height) > 25 * Math.min(bmp.width, bmp.height)) {
       bmp.close();
       throw Object.assign(new Error('picture too big or too narrow'), { tooBig: true });
     }
-    const canvas = newCanvas(bmp.width, bmp.height);
-    canvas.getContext('2d').drawImage(bmp, 0, 0);
+    const { width: w, height: h } = bmp, k = Math.min(1, max / Math.max(w, h));
+    const outW = Math.max(1, Math.round(w * k)), outH = Math.max(1, Math.round(h * k));
+    const px = new Uint8Array(outW * h * 3), rows = Math.min(h, 512);
+    const canvas = newCanvas(w, rows), ctx = canvas.getContext('2d', { willReadFrequently: true });
+    for (let y = 0; y < h; y += rows) {
+      const n = Math.min(rows, h - y);
+      ctx.clearRect(0, 0, w, rows);
+      ctx.drawImage(bmp, 0, -y);
+      px.set(pilResize(rgbPixels(ctx.getImageData(0, 0, w, n)), outW, n, 'lanczos').px, y * outW * 3);
+    }
     bmp.close();
-    return canvasPixels(canvas);
+    canvas.width = canvas.height = 0; // Safari keeps a canvas's memory for a while otherwise
+    return { ...pilResize({ w: outW, h, px }, outW, outH, 'lanczos'), shrunk: k < 1 };
   }
 
   // Port of Pillow's resampling (Resample.c): separable, antialiased, horizontal pass then vertical, 8-bit
@@ -118,7 +123,7 @@ const Pixels = (() => {
   // second time wiped out the traces (a Nano Banana photo went from "fake" to "real" in our test).
   async function whatsappCopy(img, isJpeg) {
     const long = Math.max(img.w, img.h);
-    if (isJpeg && long <= 1600) return img;
+    if (isJpeg && long <= 1600 && !img.shrunk) return img;
     const k = Math.min(1, 1600 / long);
     const small = k < 1 ? pilResize(img, Math.max(1, Math.round(img.w * k)), Math.max(1, Math.round(img.h * k)), 'lanczos') : img;
     const canvas = newCanvas(small.w, small.h);
@@ -157,7 +162,7 @@ const Pixels = (() => {
   async function prepare(source, isJpeg) {
     let pixels;
     try {
-      pixels = source instanceof Blob ? await blobPixels(source) : rgbPixels(source);
+      pixels = source instanceof Blob ? await blobPixels(source, 1600) : rgbPixels(source);
     } catch (e) {
       throw Object.assign(new Error('open: ' + (e && e.message || e)), { stage: 'open', tooBig: !!(e && e.tooBig) });
     }
