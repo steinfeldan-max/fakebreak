@@ -564,6 +564,109 @@
     z-index: 5;
   }
   .toast.show { opacity: 1; }
+
+  /* ===== The living lens: one glass lens on every screen. Calm at home, ticking during a check, and lit in the colour of the
+     answer. Static gradients only; no blur filters, no canvas. Overrides the rules above. ===== */
+  :root {
+    --c: 240, 153, 123; /* colour of the lens light */
+    --dark-bg: radial-gradient(90% 45% at 0 0, rgba(127, 119, 221, .42), rgba(127, 119, 221, 0)), linear-gradient(#2C2569, #26215C 38%, #150F3B);
+    --surface: linear-gradient(rgba(255, 255, 255, .11), rgba(255, 255, 255, .06));
+    --line: rgba(201, 196, 242, .24);
+  }
+  [data-verdict="fake"] :is(#result-simple, #result-pro) { --c: 226, 75, 74; }
+  [data-verdict="real"] :is(#result-simple, #result-pro) { --c: 29, 158, 117; }
+  [data-verdict="maybe"] :is(#result-simple, #result-pro) { --c: 239, 159, 39; }
+
+  /* The lens */
+  .lens { width: 120px; height: 120px; background: none; }
+  #home-pro .lens { width: 160px; height: 160px; }
+  #scan .lens { width: 248px; height: 248px; }
+  .lens::before, .gauge::before, .verdict-icon::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(var(--c), .6); }
+  .lens::after { inset: 15%; border: 1px solid rgba(255, 255, 255, .34);
+    background: radial-gradient(circle at 32% 20%, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 34%), radial-gradient(circle at 50% 112%, rgba(var(--c), .95), rgba(var(--c), .3) 48%, rgba(var(--c), .1) 75%), #2A2368;
+    box-shadow: 0 0 26px rgba(var(--c), .4); }
+  .lens svg { position: relative; z-index: 1; width: 34%; height: 34%; stroke: #fff; }
+  .lens-arc { inset: 5%; }
+  #scan .lens-arc { animation: none; transition: transform .25s ease-out; } /* moves one step a second, from the code */
+  @supports ((-webkit-mask: radial-gradient(#000, #000)) or (mask: radial-gradient(#000, #000))) and (background: conic-gradient(red, blue)) {
+    .lens::before, .gauge::before, .verdict-icon::before {
+      border: 0; background: repeating-conic-gradient(from -.6deg, rgba(var(--tick, 201, 196, 242), .85) 0 1.2deg, rgba(0, 0, 0, 0) 1.2deg 6deg);
+      -webkit-mask: radial-gradient(closest-side, transparent 93%, #000 94%); mask: radial-gradient(closest-side, transparent 93%, #000 94%);
+    }
+  }
+
+  /* Main buttons, panels */
+  .btn-primary, .btn-share-pro, .drop-pro .big { background: linear-gradient(#FFB99F, #F0997B); border-radius: 999px; font-weight: 700; box-shadow: 0 8px 24px rgba(240, 153, 123, .28); }
+  .panel, .card { border-radius: 24px; }
+  .btn-call, .btn-big { border-radius: 22px; }
+
+  #lang, #welcome, #intro, #record.pro { background: var(--dark-bg); }
+  #welcome .btn-primary { margin-bottom: 14px; }
+
+  /* Home: detailed */
+  #home-pro h1 { font-size: 30px; text-align: center; }
+  #home-pro { isolation: isolate; }
+  #home-pro h1, #home-pro .top { position: relative; z-index: 1; }
+  #home-pro .drop-pro { position: relative; border: 0; border-radius: 0; background: none; margin: -10px -24px 0; width: calc(100% + 48px); flex: none; padding: 0 24px; gap: 6px; }
+  #home-pro .drop-pro::before { /* light and rings spreading from the lens; its centre is 80px from the top */
+    content: ''; position: absolute; z-index: -1; inset: -120px 0 auto; height: 400px; pointer-events: none;
+    background: radial-gradient(circle at 50% 200px, rgba(240, 153, 123, .36) 50px, rgba(240, 153, 123, 0) 190px),
+      radial-gradient(circle at 50% 200px, rgba(201, 196, 242, 0) 109px, rgba(201, 196, 242, .26) 110px 111px, rgba(201, 196, 242, 0) 112px 147px, rgba(201, 196, 242, .15) 148px 149px, rgba(201, 196, 242, 0) 150px 185px, rgba(201, 196, 242, .08) 186px 187px, rgba(201, 196, 242, 0) 188px);
+  }
+  #home-pro .drop-pro .big { position: relative; z-index: 2; margin-top: -26px; font-size: 21px; padding: 15px; }
+
+  /* Home: simple */
+  #home-simple { background: linear-gradient(#E6E2FF, #fff 46%); }
+  .tool-btn, .rec-card { background: #fff; }
+  .rec-card { border-radius: 24px; }
+  .drop-simple { border-radius: 32px; gap: 8px; padding: 12px 16px 14px; flex-grow: 0; font-weight: 700; box-shadow: 0 12px 28px rgba(38, 33, 92, .28);
+    background: radial-gradient(circle at 50% 72px, rgba(240, 153, 123, .36) 40px, rgba(240, 153, 123, 0) 170px),
+      radial-gradient(circle at 50% 72px, rgba(201, 196, 242, 0) 89px, rgba(201, 196, 242, .28) 90px 91px, rgba(201, 196, 242, 0) 92px 123px, rgba(201, 196, 242, .16) 124px 125px, rgba(201, 196, 242, 0) 126px), linear-gradient(#332C7A, #1B1548); }
+
+  /* Checking: the lights go down in both views */
+  #scan, #scan.simple, #scan.pro { color: #fff; gap: 18px;
+    background: radial-gradient(circle at 50% 36%, rgba(240, 153, 123, .26), rgba(240, 153, 123, 0) 260px), linear-gradient(#2C2569, #150F3B); }
+  #scan.simple .lens svg { stroke: #fff; }
+  #scan.simple .lens::after { border-color: rgba(255, 255, 255, .34); }
+  #scan.simple .lens-arc { --coral: #F0997B; }
+  #scan .title { font-size: 32px; font-weight: 700; margin-top: 8px; }
+  #scan.simple .file, #scan.pro .file { color: #C9C4F2; }
+  #scan.simple .scan-info, #scan.pro .scan-info { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; }
+  #scan.simple .progress { color: #fff; }
+
+  /* Results: the light of the page takes the colour of the answer */
+  #result-simple { background: linear-gradient(rgba(var(--c), .3), rgba(var(--c), .07) 430px, rgba(var(--c), 0) 620px) #fff; gap: 16px; }
+  #result-simple .verdict-card { background: none; padding: 6px 0 4px; gap: 14px; }
+  .verdict-icon { --tick: var(--c); position: relative; width: 150px; height: 150px; box-shadow: none; }
+  #result-simple .verdict-icon { background: radial-gradient(circle at 34% 22%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 26%), radial-gradient(circle closest-side, rgb(var(--c)) 78%, rgba(var(--c), 0) 79%); }
+  .verdict-title { font-size: 36px; }
+  #result-simple .btn-again-simple { background: #fff; border: 2px solid var(--violet); padding: 16px; }
+  #result-pro { background: radial-gradient(circle at 50% 190px, rgba(var(--c), .42), rgba(var(--c), 0) 300px), linear-gradient(#2C2569, #26215C 38%, #150F3B); }
+  /* "Looks real" is only an estimate: the page stays neutral, and green is only in the lens and the title. */
+  [data-verdict="real"] #result-simple { background: linear-gradient(#E6E2FF, #fff 46%); }
+  [data-verdict="real"] #result-simple .verdict-line { color: var(--ink); }
+  [data-verdict="real"] #result-pro { background: var(--dark-bg); }
+  #result-pro .gauge-wrap { flex-direction: column; text-align: center; background: none; border: 0; padding: 8px 0 0; gap: 20px; }
+  .gauge { width: 172px; height: 172px; border-radius: 50%; }
+  .gauge::before { inset: -11px; }
+  .gauge svg { position: relative; }
+  .gauge::after { content: ''; position: absolute; inset: 12%; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .26);
+    background: radial-gradient(circle at 32% 18%, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 28%), radial-gradient(circle at 50% 115%, rgba(var(--c), .75), rgba(var(--c), .1) 70%), #211A57; }
+  .gauge .num { z-index: 1; }
+  .gauge .num b { font-size: 46px; line-height: 1.05; }
+  .gauge .num span { font-size: 14px; color: #fff; }
+  .gauge-text h1 { font-size: 30px; line-height: 1.2; }
+  .gauge-text p { font-size: 15px; }
+  #result-pro :is(.gauge-text p, .card h2, .heat-note, .timeline-labels) { color: #D6D2F7; }
+  #result-pro .disclaimer { color: #fff; font-size: 15px; }
+  .btn-again-pro { border-radius: 999px; }
+  #result-simple.active .verdict-icon, #result-pro.active .gauge { animation: popin .45s ease-out 1; }
+  @media (prefers-reduced-motion: reduce) {
+    #scan .lens-arc { animation: none; transition: none; }
+    #result-simple.active .verdict-icon, #result-pro.active .gauge { animation: none; }
+  }
+    /* long words (Russian) on small screens */
+    #rs-title, #rs-line, #rp-title, #rp-sub { overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
 </style>
 </head>
 <body>
@@ -928,6 +1031,8 @@
       </div>
     </div>
 
+    <p class="disclaimer" data-t="rp.disclaimer"></p>
+
     <div class="card signs pro" id="rp-signs">
       <h2 data-t="signs.title"></h2>
       <div class="signs-img"><img id="rp-signs-img" alt=""><div class="signs-boxes" id="rp-signs-boxes"></div></div>
@@ -961,7 +1066,6 @@
       <button class="btn btn-pro btn-share-pro" onclick="share()" data-t="rp.share"></button>
       <button class="btn btn-pro btn-again-pro" onclick="goHome()" data-t="rp.again"></button>
     </div>
-    <p class="disclaimer" data-t="rp.disclaimer"></p>
     <div class="feedback pro" data-fb>
       <button class="fb-open" onclick="openFeedback(this)" data-t="fb.open"></button>
       <div class="fb-choices">
@@ -3308,11 +3412,13 @@
     scanStep = '';
     lastDownload = 0;
     line.textContent = t('wait.keep');
+    document.querySelector('#scan .lens-arc').style.transform = '';
     clearInterval(waitTimer);
     let from = scanStart;
     waitTimer = setInterval(() => {
       if (!document.getElementById('scan').classList.contains('active')) return clearInterval(waitTimer);
       const now = Date.now();
+      document.querySelector('#scan .lens-arc').style.transform = `rotate(${Math.round((now - scanStart) / 1000) * 30}deg)`;
       if (now - lastDownload < 5000) from = now; // the download has its own numbers: count from its end
       const s = (now - from) / 1000;
       const text = from === now ? t('wait.download') : s < 8 ? '' : t(s < 40 ? 'wait.soon' : s < 120 ? 'wait.more' : 'wait.long');
@@ -3361,6 +3467,7 @@
 
   function showResult(d) {
     current = d;
+    document.querySelector('.phone').dataset.verdict = d.verdict; // the results take its colour
     if (d.voice !== 'running') keepAwake(false);
     saveToHistory(d);
     renderVoice(d);
