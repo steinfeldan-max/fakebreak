@@ -267,6 +267,25 @@
   #home-pro h1 { font-size: 24px; font-weight: 700; }
   .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
 
+  /* Only have a link: how to check */
+  #home-simple .link-help { color: var(--ink); font-size: 18px; margin: -6px 0; }
+  #link { gap: 18px; }
+  #link.pro { background: var(--dark-bg); color: #fff; }
+  #link.simple { background: #fff; color: var(--ink); }
+  #link .top { display: flex; justify-content: space-between; align-items: center; }
+  #link.pro .switch { border: 1px solid var(--violet); color: #fff; }
+  #link.simple .switch { border: 2px solid var(--violet); color: var(--ink); font-size: 16px; }
+  #link h1 { font-size: 26px; line-height: 1.25; }
+  .link-text, .link-steps { font-size: 17px; line-height: 1.5; }
+  #link.simple .link-text, #link.simple .link-steps { font-size: 20px; }
+  .link-steps { list-style: none; counter-reset: n; display: flex; flex-direction: column; gap: 14px; border-radius: 20px; padding: 18px 16px; }
+  #link.pro .link-steps { background: var(--surface); border: 1px solid var(--line); }
+  #link.simple .link-steps { background: var(--violet-soft); }
+  .link-steps li { display: flex; gap: 12px; align-items: center; counter-increment: n; }
+  .link-steps li::before { content: counter(n); flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--coral); color: var(--ink); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .link-note { font-size: 15px; line-height: 1.5; color: var(--muted); }
+  #link.pro .link-note { color: #C9C4F2; }
+
   /* Seniors: bigger text, family member, read aloud, feedback */
   .phone.big-text { zoom: 1.18; }
   .tools-row { display: flex; gap: 8px; }
@@ -658,11 +677,12 @@
       <span class="lens" aria-hidden="true"><span class="lens-arc"></span><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
       <span data-t="home.drop"></span>
     </button>
+    <button class="about-link link-help" onclick="openLinkHelp()" data-t="link.open"></button>
+    <p class="accuracy-note" data-t="notice.accuracy"></p>
     <div class="rec-card">
       <button class="btn btn-text-simple" onclick="openRecord()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-t="home.record"></span></button>
       <p class="rec-beta" data-t="rec.beta"></p>
     </div>
-    <p class="accuracy-note" data-t="notice.accuracy"></p>
     <button class="about-link" onclick="openAbout()" data-t="about.link"></button>
   </section>
 
@@ -681,6 +701,7 @@
       <span class="big" data-t="home.upload"></span>
       <span class="small" data-t="home.uploadSub"></span>
     </button>
+    <button class="about-link link-help" onclick="openLinkHelp()" data-t="link.open"></button>
     <p class="accuracy-note dark" data-t="notice.accuracy"></p>
     <button class="about-link" onclick="openAbout()" data-t="about.link"></button>
     <button class="btn btn-call btn-call-pro" onclick="openCall()" data-t="call.btn"></button>
@@ -699,6 +720,19 @@
         <div id="history-list"></div>
       </details>
     </div>
+  </section>
+
+  <!-- Screen: how to check when you only have a link -->
+  <section class="screen" id="link">
+    <div class="top">
+      <div class="logo"><span><span class="fake">Fake</span><span class="break">Break</span></span></div>
+      <button class="switch" onclick="goHome()" data-t="text.back"></button>
+    </div>
+    <h1 data-t="link.h"></h1>
+    <p class="link-text" data-t="link.text"></p>
+    <ol class="link-steps"><li><span data-t="link.s1"></span></li><li><span data-t="link.s2"></span></li><li><span data-t="link.s3"></span></li></ol>
+    <button class="btn btn-primary" onclick="pickFile()" data-t="link.pick"></button>
+    <p class="link-note" data-t="link.none"></p>
   </section>
 
   <!-- Screen: voice recording -->
@@ -1066,7 +1100,7 @@
     'legal.privacyH': ['📄 מדיניות פרטיות', '📄 Privacy policy', '📄 سياسة الخصوصية', '📄 Политика конфиденциальности'],
     'legal.draft': ['טיוטה לגרסת ההדגמה. לפני השקה רשמית היא תיבדק עם עורך דין.', 'Draft for the demo version. It will be reviewed by a lawyer before an official launch.', 'مسودة لنسخة العرض. ستتم مراجعتها مع محامٍ قبل الإطلاق الرسمي.', 'Черновик для демо-версии. Перед официальным запуском его проверит юрист.'],
     'legal.p1': ["הבדיקה עצמה רצה בתוך הטלפון שלך. התמונות, הסרטונים וההקלטות שאתה בודק לא נשלחים לשום שרת שלנו.", "The check itself runs inside your phone. The photos, videos and recordings you check are not sent to any server of ours.", "يتم الفحص داخل هاتفك. الصور والفيديوهات والتسجيلات التي تفحصها لا تُرسل إلى أي خادم لنا.", "Проверка выполняется внутри вашего телефона. Фото, видео и записи, которые вы проверяете, не отправляются ни на какой наш сервер."],
-    'legal.p2': ["מה נשמר בטלפון בלבד: היסטוריית הבדיקות (שם הקובץ, התוצאה, פרטי מצלמה אם יש והמשוב שלך, בלי הקבצים עצמם), השפה, התצוגה, האישור לתנאים ופרטי בן המשפחה אם הזנת. נשמרים גם מנועי הזיהוי (כולל חלקים מהורדה שנעצרה), עותק של האפליקציה, קובץ ששיתפת אליה עד שהיא נפתחת, וסימונים טכניים קטנים. אפשר למחוק הכול דרך ניקוי נתוני האתר בדפדפן.", "Stored on your phone only: the check history (file name, result, camera details if any and your feedback, without the files themselves), language, display settings, your acceptance of the terms and the family helper details if you entered them. Also kept: the detection engines (including parts of a download that stopped), a copy of the app, a file you shared to it until it opens, and small technical marks. You can erase all of it by clearing the site data in your browser.", "ما يُحفظ على هاتفك فقط: سجل الفحوصات (اسم الملف، النتيجة، بيانات الكاميرا إن وجدت وملاحظاتك، بدون الملفات نفسها)، اللغة، إعدادات العرض، موافقتك على الشروط وبيانات فرد العائلة إن أدخلتها. يُحفظ أيضًا: محركات الكشف (بما فيها أجزاء من تنزيل توقف)، ونسخة من التطبيق، وملف شاركته معه إلى أن يُفتح، وعلامات تقنية صغيرة. يمكنك حذف كل ذلك بمسح بيانات الموقع في المتصفح.", "Хранится только на вашем телефоне: история проверок (имя файла, результат, данные камеры, если есть, и ваш отзыв, без самих файлов), язык, настройки вида, ваше согласие с условиями и данные родственника, если вы их ввели. Также хранятся движки распознавания (включая части прерванной загрузки), копия приложения, файл, которым вы с ним поделились, пока оно не откроется, и небольшие технические метки. Всё это можно стереть, очистив данные сайта в браузере."],
+    'legal.p2': ["מה נשמר בטלפון בלבד: היסטוריית הבדיקות (שם הקובץ, התוצאה, פרטי מצלמה אם יש והמשוב שלך, בלי הקבצים עצמם), השפה, התצוגה, האישור לתנאים ופרטי בן המשפחה אם הזנת. נשמרים גם מנועי הזיהוי (כולל חלקים מהורדה שנעצרה), עותק של האפליקציה, קובץ או טקסט ששיתפת אליה עד שהיא נפתחת, וסימונים טכניים קטנים. אפשר למחוק הכול דרך ניקוי נתוני האתר בדפדפן.", "Stored on your phone only: the check history (file name, result, camera details if any and your feedback, without the files themselves), language, display settings, your acceptance of the terms and the family helper details if you entered them. Also kept: the detection engines (including parts of a download that stopped), a copy of the app, a file or text you shared to it until it opens, and small technical marks. You can erase all of it by clearing the site data in your browser.", "ما يُحفظ على هاتفك فقط: سجل الفحوصات (اسم الملف، النتيجة، بيانات الكاميرا إن وجدت وملاحظاتك، بدون الملفات نفسها)، اللغة، إعدادات العرض، موافقتك على الشروط وبيانات فرد العائلة إن أدخلتها. يُحفظ أيضًا: محركات الكشف (بما فيها أجزاء من تنزيل توقف)، ونسخة من التطبيق، وملف أو نص شاركته معه إلى أن يُفتح، وعلامات تقنية صغيرة. يمكنك حذف كل ذلك بمسح بيانات الموقع في المتصفح.", "Хранится только на вашем телефоне: история проверок (имя файла, результат, данные камеры, если есть, и ваш отзыв, без самих файлов), язык, настройки вида, ваше согласие с условиями и данные родственника, если вы их ввели. Также хранятся движки распознавания (включая части прерванной загрузки), копия приложения, файл или текст, которым вы с ним поделились, пока оно не откроется, и небольшие технические метки. Всё это можно стереть, очистив данные сайта в браузере."],
     'legal.p3': ["האתר נמצא ב-GitHub Pages, ומנועי הזיהוי והגופן יורדים מאתרים חיצוניים (Hugging Face, jsDelivr ו-Google). הגופן נטען כבר כשהאתר נפתח. כמו בכל אתר, הם רואים את כתובת ה-IP של המכשיר, אבל לא את מה שאתה בודק.", "The site is hosted on GitHub Pages, and the detection engines and the font are downloaded from outside sites (Hugging Face, jsDelivr and Google). The font loads as soon as the site opens. Like any website, they see your device's IP address, but not what you check.", "الموقع مستضاف على GitHub Pages، وتُنزَّل محركات الكشف والخط من مواقع خارجية (Hugging Face وjsDelivr وGoogle). يُحمَّل الخط فور فتح الموقع. مثل أي موقع، ترى عنوان IP لجهازك، لكن ليس ما تفحصه.", "Сайт размещён на GitHub Pages, а движки распознавания и шрифт загружаются с внешних сайтов (Hugging Face, jsDelivr и Google). Шрифт загружается сразу при открытии сайта. Как любой сайт, они видят IP-адрес устройства, но не то, что вы проверяете."],
     'legal.p4': ["רק אם תבחר בעצמך לחפש את התמונה ברשת, היא נשלחת לשירות שבחרת (למשל Google, Bing או TinEye), לפי מדיניות הפרטיות שלו. בכפתור השיתוף נשלח רק כרטיס עם התוצאה, לא הקובץ שלך.", "Only if you choose to search the image online is it sent to the service you picked (e.g. Google, Bing or TinEye), under that service's privacy policy. The share button sends only a card with the result, not your file.", "تُرسل الصورة إلى الخدمة التي اخترتها (مثل Google أو Bing أو TinEye) فقط إذا اخترت البحث عنها في الإنترنت، وفق سياسة الخصوصية الخاصة بها. زر المشاركة يرسل بطاقة النتيجة فقط وليس ملفك.", "Только если вы сами решите искать изображение в интернете, оно отправится в выбранный сервис (например Google, Bing или TinEye) по его политике конфиденциальности. Кнопка «поделиться» отправляет только карточку с результатом, а не ваш файл."],
     'legal.p5': ["אין פרסומות ואין מכירת מידע. לא צריך להירשם או להכניס מספר טלפון כדי להשתמש באפליקציה.", "No ads and no selling of data. You don't need to sign up or give a phone number to use the app.", "لا إعلانات ولا بيع للبيانات. لا تحتاج إلى التسجيل أو إدخال رقم هاتف لاستخدام التطبيق.", "Никакой рекламы и продажи данных. Для работы приложения не нужно регистрироваться или вводить номер телефона."],
@@ -1178,6 +1212,14 @@
     'sub.labelEdited': ["לפי סימון בתוך הקובץ, השתמשו ב-AI כדי לערוך חלק ממנו.", "A label inside the file says AI was used to edit part of it.", "تقول علامة داخل الملف إن الذكاء الاصطناعي استُخدم لتعديل جزء منه.", "Метка внутри файла говорит, что часть его отредактирована с помощью ИИ."],
     'sub.labelName': ["בתוך הקובץ מופיע השם {src}, שקשור לכלי AI. זו לא הוכחה, אבל כדאי לבדוק את המקור.", "The name {src}, linked to an AI tool, appears inside the file. That isn't proof, but check the source.", "يظهر داخل الملف الاسم {src} المرتبط بأداة ذكاء اصطناعي. هذا ليس دليلًا، لكن تحقق من المصدر.", "Внутри файла есть название {src}, связанное с ИИ-инструментом. Это не доказательство, но проверьте источник."],
     'sub.videoNoVoice': ["הקול בסרטון לא נבדק.", "The voice in the video was not checked.", "لم يتم فحص الصوت في الفيديو.", "Голос в видео не проверялся."],
+    'link.open': ["🔗 יש לך רק קישור? ככה בודקים", "🔗 Only have a link? Here's how to check", "🔗 لديك رابط فقط؟ هكذا تفحصه", "🔗 Есть только ссылка? Вот как проверить"],
+    'link.h': ["יש לך רק קישור?", "Only have a link?", "لديك رابط فقط؟", "Есть только ссылка?"],
+    'link.text': ["אי אפשר לבדוק ישר מקישור. שומרים את הסרטון ואז בודקים:", "We can't check straight from a link. Save the video, then check it:", "لا يمكننا الفحص مباشرة من رابط. احفظ الفيديو ثم افحصه:", "Проверить прямо по ссылке нельзя. Сохраните видео, а потом проверьте:"],
+    'link.s1': ["פותחים את הסרטון, לוחצים על שיתוף ושומרים אותו בטלפון", "Open the video, tap Share and save it on your phone", "افتح الفيديو واضغط على مشاركة واحفظه على هاتفك", "Откройте видео, нажмите «Поделиться» и сохраните его на телефон"],
+    'link.s2': ["חוזרים לכאן", "Come back here", "عد إلى هنا", "Вернитесь сюда"],
+    'link.s3': ["בוחרים את הסרטון ששמרתם", "Choose the video you saved", "اختر الفيديو الذي حفظته", "Выберите сохранённое видео"],
+    'link.pick': ["בחר סרטון", "Choose a video", "اختر فيديو", "Выбрать видео"],
+    'link.none': ["קיבלתם קישור ממישהו שאתם לא מכירים? אל תפתחו אותו. אין אפשרות לשמור? ככה זה בדרך כלל ביוטיוב ובפייסבוק, או כשמי שהעלה לא מרשה. אז אי אפשר לבדוק את הסרטון כאן. שומרים רק כדי לבדוק, ולא מפרסמים סרטון של מישהו אחר.", "Got a link from someone you don't know? Don't open it. No way to save it? That's usual on YouTube and Facebook, or when the person who posted it doesn't allow it. Then the video can't be checked here. Save it only to check it, and don't repost someone else's video.", "وصلك رابط من شخص لا تعرفه؟ لا تفتحه. لا يوجد خيار للحفظ؟ هذا معتاد في يوتيوب وفيسبوك، أو عندما لا يسمح الناشر بذلك. عندها لا يمكن فحص الفيديو هنا. احفظه للفحص فقط ولا تنشر فيديو شخص آخر.", "Ссылка от незнакомого человека? Не открывайте её. Нет кнопки сохранения? Так обычно бывает на YouTube и Facebook или когда автор этого не разрешил. Тогда проверить видео здесь нельзя. Сохраняйте только для проверки и не публикуйте чужое видео."],
     'share.confirm': ["לבדוק את הקובץ \"{name}\" ב-FakeBreak?", "Check the file \"{name}\" with FakeBreak?", "هل تريد فحص الملف \"{name}\" في FakeBreak؟", "Проверить файл «{name}» в FakeBreak?"],
     'share.warn': ["הערכה בלבד, יכולה לטעות. לא להאשים אף אחד לפיה.", "An estimate only, it can be wrong. Don't accuse anyone.", "تقدير فقط وقد يخطئ. لا تتهموا أحدًا بناءً عليه.", "Только оценка, возможна ошибка. Никого не обвиняйте."],
     'about.licenses': ["רישיונות וקרדיטים של כל המנועים", "Licences and credits for all the engines", "تراخيص جميع المحركات وحقوقها", "Лицензии и авторы всех движков"],
@@ -1617,6 +1659,8 @@
         // Ask first: any website can send a file here, not only the person's own Share menu.
         return withTerms(() => { if (confirm(t('share.confirm', { name: name.slice(0, 60) }))) analyzeFile(file); else goHome(); });
       }
+      // A link shared from another app: show how to check it. The link itself is never opened or kept.
+      if (textRes && (await textRes.text()).includes('http')) return withTerms(() => { goHome(); openLinkHelp(); });
     } catch (e) {
       console.error(e);
     }
@@ -3113,6 +3157,12 @@
     input.value = '';
     input.onchange = () => { if (input.files[0]) analyzeFile(input.files[0]); };
     input.click();
+  }
+
+  // Only have a link? Social networks don't give their videos to other sites, so we explain how to save and choose it.
+  function openLinkHelp() {
+    document.getElementById('link').className = 'screen ' + mode;
+    go('link');
   }
 
   function showScanning(fileName, progress) {
