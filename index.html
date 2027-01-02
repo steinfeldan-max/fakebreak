@@ -43,6 +43,10 @@
     --amber: #EF9F27;
     --amber-soft: #FAEEDA;
     --amber-dark: #633806;
+    --call-red: #C93534; /* white text on it is 5.2:1 */
+    --dark-bg: radial-gradient(130% 55% at 50% 0, #40388F, rgba(64, 56, 143, 0)) #26215C;
+    --surface: linear-gradient(160deg, #3C3489, #2F2872);
+    --line: rgba(127, 119, 221, .45);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -207,42 +211,66 @@
   #age .note { font-size: 14px; color: var(--muted); text-align: center; margin-top: auto; }
 
   /* Home: simple */
-  #home-simple { background: #fff; color: #1a1a1a; gap: 20px; }
+  #home-simple { background: #fff; color: #1a1a1a; gap: 16px; }
   #home-simple .top { display: flex; justify-content: space-between; align-items: center; }
   #home-simple .logo { font-size: 26px; color: var(--ink); }
-  #home-simple h1 { font-size: 32px; line-height: 1.3; }
+  #home-simple h1 { font-size: 32px; line-height: 1.2; color: var(--ink); }
   .drop-simple {
-    flex: 1;
+    font-family: inherit;
+    flex: 1 0 auto;
     min-height: 220px;
-    border: 4px dashed var(--violet);
+    border: 0;
     border-radius: 28px;
-    background: var(--violet-soft);
+    background: var(--dark-bg);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: 14px;
     font-size: 26px;
     font-weight: 500;
-    color: var(--ink);
+    line-height: 1.3;
+    color: #fff;
     cursor: pointer;
     text-align: center;
-    padding: 16px;
+    padding: 18px 16px;
   }
-  .drop-simple svg { width: 72px; height: 72px; stroke: var(--ink); }
-  .btn-text-simple { background: #fff; color: var(--ink); border: 3px solid var(--violet); font-size: 22px; padding: 18px; width: 100%; }
+  .rec-card { border: 2px solid var(--violet); border-radius: 20px; background: #fff; padding-bottom: 12px; }
+  .btn-text-simple { display: flex; align-items: center; justify-content: center; gap: 12px; background: none; color: var(--ink); font-size: 22px; padding: 16px 14px; width: 100%; }
+  .btn-text-simple svg { flex: none; width: 30px; height: 30px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rec-card .rec-beta { margin: 0; padding: 0 14px; }
+
+  /* The lens: the FakeBreak mark of "checking", on both homes and the scan screen. Only the arc moves (transform). */
+  .lens { position: relative; flex: none; width: 104px; height: 104px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: radial-gradient(circle, rgba(240, 153, 123, .26), rgba(240, 153, 123, 0) 68%); }
+  .lens::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(175, 169, 236, .5); }
+  .lens::after { content: ''; position: absolute; inset: 14%; border-radius: 50%; border: 2px dotted rgba(175, 169, 236, .55); }
+  .lens svg { width: 40%; height: 40%; fill: none; stroke: var(--coral); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .lens-arc { position: absolute; inset: -1px; border-radius: 50%; border: 4px solid transparent; border-top-color: var(--coral); animation: spin 4s ease-in-out 1; } /* homes: one turn, then still */
+  #scan .lens-arc { animation: spin 8s linear infinite; }
+  @supports ((-webkit-mask: radial-gradient(#000, #000)) or (mask: radial-gradient(#000, #000))) and (background: conic-gradient(red, blue)) {
+    .lens-arc {
+      border: 0; background: conic-gradient(rgba(240, 153, 123, 0) 45%, var(--coral) 99%, rgba(240, 153, 123, 0));
+      -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+      mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+    }
+  }
+  .checking .screen:not(#scan) .lens-arc { animation-play-state: paused; } /* leave the graphics chip to the engine */
+  @media (prefers-reduced-motion: reduce) {
+    .lens-arc { animation: none; }
+    #scan .lens-arc { animation: blink 3s ease-in-out infinite; }
+  }
 
   /* Home: detailed */
-  #home-pro { background: var(--ink); color: #fff; gap: 18px; }
+  #home-pro { background: var(--dark-bg); color: #fff; gap: 14px; }
   #home-pro .top { display: flex; justify-content: space-between; align-items: center; }
   #home-pro .logo { font-size: 22px; }
-  #home-pro h1 { font-size: 22px; font-weight: 500; }
-  .scan-options { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; }
+  #home-pro h1 { font-size: 24px; font-weight: 700; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
 
   /* Seniors: bigger text, family member, read aloud, feedback */
   .phone.big-text { zoom: 1.18; }
   .tools-row { display: flex; gap: 8px; }
-  .tool-btn { font-family: inherit; flex: 1; background: #fff; color: var(--ink); border: 2px solid var(--violet); border-radius: 12px; padding: 8px; font-size: 16px; cursor: pointer; }
+  .tool-btn { font-family: inherit; flex: 1; background: #fff; color: var(--ink); border: 2px solid var(--violet); border-radius: 14px; padding: 8px; min-height: 44px; font-size: 16px; cursor: pointer; }
   .btn-family { display: none; background: var(--green); color: #fff; text-align: center; text-decoration: none; }
   #family { background: #fff; color: var(--ink); gap: 12px; }
   #family .top { display: flex; justify-content: space-between; align-items: center; }
@@ -279,12 +307,14 @@
   #consent .btn-primary:disabled { opacity: .4; cursor: default; }
   .legal-date { font-size: 12px !important; color: #8b88a8 !important; margin-top: 8px; }
   .about-link { font-family: inherit; background: none; border: none; text-decoration: underline; font-size: 15px; cursor: pointer; align-self: center; padding: 4px; }
+  #home-simple .about-link, #home-pro .about-link { min-height: 44px; }
   #home-simple .about-link { color: var(--muted); }
-  #home-pro .about-link { color: #AFA9EC; }
+  #home-pro .about-link { color: #C9C4F2; margin: -10px 0; }
+  #home-pro .lens { width: 84px; height: 84px; }
 
   /* Suspicious call */
-  .btn-call { background: var(--red); color: #fff; font-size: 22px; padding: 18px; width: 100%; }
-  .btn-call-pro { font-size: 16px; padding: 12px; }
+  .btn-call { background: var(--call-red); color: #fff; font-size: 22px; line-height: 1.25; padding: 14px; width: 100%; }
+  .btn-call-pro { font-size: 16px; padding: 12px; min-height: 50px; flex: none; }
   #call { background: #fff; color: var(--ink); align-items: center; text-align: center; gap: 14px; }
   #call .top { align-self: stretch; display: flex; justify-content: space-between; align-items: center; }
   #call .switch { border: 2px solid var(--violet); color: var(--ink); font-size: 16px; }
@@ -336,24 +366,26 @@
   .clip-hint { font-size: 13px; color: var(--muted); }
   #record.pro .clip-hint { color: #8A85C9; }
   .drop-pro {
-    border: 2px dashed var(--violet);
-    border-radius: 20px;
-    padding: 22px 12px;
-    text-align: center;
-    background: var(--ink-2);
-    cursor: pointer;
-    color: #fff;
-    font-family: inherit;
+    font-family: inherit; color: #fff; cursor: pointer; text-align: center; width: 100%; padding: 18px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px; transition: transform .1s;
   }
-  .drop-pro .big { font-size: 17px; font-weight: 500; margin-top: 8px; }
-  .drop-pro .small { font-size: 12px; color: #AFA9EC; margin-top: 4px; }
-  .drop-pro svg { width: 36px; height: 36px; stroke: var(--coral); fill: none; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .stat { background: var(--ink-2); border-radius: 14px; padding: 12px 8px; text-align: center; }
-  .stat .n { font-size: 22px; font-weight: 700; color: var(--coral); }
-  .stat .l { font-size: 12px; color: #AFA9EC; margin-top: 2px; }
-  .recent h2 { font-size: 15px; font-weight: 500; color: #AFA9EC; margin-bottom: 10px; }
-  .row { display: flex; align-items: center; justify-content: space-between; background: var(--ink-2); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; font-size: 14px; cursor: pointer; border: 1px solid transparent; }
+  .drop-pro:active, .rec-row:active { transform: scale(.98); }
+  .drop-pro .big { align-self: stretch; background: var(--coral); color: var(--ink); border-radius: 16px; padding: 15px; margin-top: 4px; font-size: 19px; font-weight: 500; }
+  .drop-pro .small, .rec-row .small { font-size: 14px; color: #C9C4F2; }
+  .rec-panel { padding: 0 14px 12px; }
+  .rec-row { font-family: inherit; background: none; border: 0; color: #fff; cursor: pointer; width: 100%; min-height: 60px; display: flex; align-items: center; gap: 12px; text-align: start; transition: transform .1s; }
+  .rec-row svg { flex: none; width: 28px; height: 28px; fill: none; stroke: var(--coral); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rec-row .big { font-size: 17px; font-weight: 500; }
+  .rec-row .small { margin-inline-start: auto; }
+  .rec-panel .rec-beta { margin: 0; }
+  .mine { padding: 14px 14px 2px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .stat { padding: 0 6px; text-align: center; }
+  .stat + .stat { border-inline-start: 1px solid var(--line); }
+  .stat .n { font-size: 24px; font-weight: 700; color: var(--coral); }
+  .stat .l { font-size: 13px; color: #C9C4F2; margin-top: 2px; }
+  .recent h2 { font-size: 15px; font-weight: 500; color: #C9C4F2; margin-bottom: 10px; }
+  .row { display: flex; align-items: center; justify-content: space-between; background: rgba(20, 17, 52, .45); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; font-size: 14px; cursor: pointer; border: 1px solid transparent; }
   .row:hover { border-color: var(--violet); }
   .recent summary { display: flex; align-items: center; gap: 8px; min-height: 48px; cursor: pointer; list-style: none; }
   .recent summary::-webkit-details-marker { display: none; }
@@ -375,6 +407,7 @@
     cursor: pointer;
     font-size: 14px;
     padding: 8px 14px;
+    min-height: 44px;
   }
   #home-simple .switch, #result-simple .switch, #text.simple .switch { border: 2px solid var(--violet); color: var(--ink); font-size: 16px; }
   #home-pro .switch, #result-pro .switch, #text.pro .switch { border: 1px solid var(--violet); color: #fff; }
@@ -382,18 +415,27 @@
   /* Scanning */
   #scan { align-items: center; justify-content: center; gap: 24px; text-align: center; }
   #scan.simple { background: #fff; color: var(--ink); }
-  #scan.pro { background: var(--ink); color: #fff; }
-  .spinner { width: 120px; height: 120px; border-radius: 50%; border: 10px solid var(--violet-soft); border-top-color: var(--coral); animation: spin 1s linear infinite; }
-  #scan.pro .spinner { border-color: var(--ink-2); border-top-color: var(--coral); }
+  #scan.pro { background: var(--dark-bg); color: #fff; }
+  #scan .lens { width: 176px; height: 176px; }
+  #scan .lens-arc { animation-duration: 1.6s; }
+  #scan.simple .lens::before { border-color: var(--violet); }
+  #scan.simple .lens::after { border-color: var(--violet); }
+  #scan.simple .lens svg { stroke: var(--ink); }
+  #scan.simple .lens-arc { --coral: var(--coral-dark); }
+  #scan.pro #scan-wait { color: #fff; }
+  .scan-info { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 10px; border-radius: 20px; padding: 16px; }
+  #scan.pro .scan-info { background: var(--surface); border: 1px solid var(--line); }
+  #scan.simple .scan-info { background: var(--violet-soft); }
+  .steps:empty { display: none; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .voice-more { display: none; text-align: center; line-height: 1.5; }
   .voice-more p { margin-bottom: 8px; }
   .voice-more button { width: 100%; }
   #scan .title { font-size: 28px; font-weight: 500; }
-  #scan .file { font-size: 15px; color: var(--muted); }
+  #scan .file { font-size: 15px; color: var(--muted); max-width: 100%; overflow-wrap: anywhere; }
   #scan.pro .file { color: #AFA9EC; }
   #scan .progress { font-size: 15px; line-height: 1.5; max-width: 280px; }
-  #scan.simple .progress { color: var(--muted); font-size: 17px; }
+  #scan.simple .progress { color: var(--ink); font-size: 17px; }
   #scan.pro .progress { color: var(--coral); }
   .steps { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; text-align: start; min-width: 220px; }
   .steps li { color: #6B6890; }
@@ -412,6 +454,7 @@
   .verdict-title { font-size: 34px; font-weight: 700; line-height: 1.2; }
   .verdict-line { font-size: 22px; line-height: 1.5; }
   .v-fake { background: var(--red-soft); color: var(--red-dark); }
+  .verdict-icon { box-shadow: 0 0 0 8px rgba(255, 255, 255, .75); }
   .v-fake .verdict-icon { background: var(--red); }
   .v-real { background: var(--green-soft); color: var(--green-dark); }
   .v-real .verdict-icon { background: var(--green); }
@@ -422,10 +465,10 @@
   .btn-again-simple { background: var(--violet-soft); color: var(--ink); }
 
   /* Result: detailed */
-  #result-pro { background: var(--ink); color: #fff; gap: 16px; }
+  #result-pro { background: var(--dark-bg); color: #fff; gap: 16px; }
   #result-pro .top { display: flex; justify-content: space-between; align-items: center; }
   #result-pro .logo { font-size: 20px; }
-  .card { background: var(--ink-2); border-radius: 18px; padding: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px; }
   .gauge-wrap { display: flex; align-items: center; gap: 16px; }
   .gauge { position: relative; width: 110px; height: 110px; flex-shrink: 0; }
   .gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
@@ -435,7 +478,7 @@
   .gauge-text h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
   .gauge-text p { font-size: 13px; color: #AFA9EC; line-height: 1.5; }
   .card h2 { font-size: 14px; font-weight: 500; color: #AFA9EC; margin-bottom: 12px; }
-  .timeline { position: relative; height: 34px; background: #2E2870; border-radius: 8px; overflow: hidden; direction: ltr; }
+  .timeline { position: relative; height: 34px; background: rgba(20, 17, 52, .6); border-radius: 8px; overflow: hidden; direction: ltr; }
   .timeline .seg { position: absolute; top: 0; bottom: 0; background: var(--red); opacity: .85; }
   .timeline-labels { display: flex; justify-content: space-between; font-size: 11px; color: #AFA9EC; margin-top: 6px; direction: ltr; }
   .marks { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
@@ -446,7 +489,7 @@
   .signs { display: none; flex-direction: column; gap: 10px; background: var(--violet-soft); border-radius: 18px; padding: 14px; text-align: start; }
   .signs.show { display: flex; }
   .signs h2 { font-size: 20px; }
-  .signs.pro { background: var(--ink-2); }
+  .signs.pro { background: var(--surface); }
   .signs.pro h2 { font-size: 16px; font-weight: 500; }
   .signs-img { position: relative; border-radius: 12px; overflow: hidden; line-height: 0; }
   .signs-img img { width: 100%; display: block; }
@@ -468,7 +511,7 @@
   .bar-row:last-child { margin-bottom: 0; }
   .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
   .bar-head .p { direction: ltr; font-weight: 500; }
-  .bar { height: 8px; background: #2E2870; border-radius: 99px; overflow: hidden; direction: ltr; }
+  .bar { height: 8px; background: rgba(20, 17, 52, .6); border-radius: 99px; overflow: hidden; direction: ltr; }
   .bar i { display: block; height: 100%; border-radius: 99px; }
   .actions-pro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .btn-pro { font-size: 15px; padding: 14px; }
@@ -609,14 +652,16 @@
       <button class="tool-btn" onclick="toggleBigText()" id="big-btn" data-t="big.on"></button>
       <button class="tool-btn" onclick="openFamily()" data-t="family.btn"></button>
     </div>
-    <h1 data-t="home.simpleTitle"></h1>
     <button class="btn btn-call" onclick="openCall()" data-t="call.btn"></button>
-    <div class="drop-simple" onclick="pickFile()">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+    <h1 data-t="home.simpleTitle"></h1>
+    <button class="btn drop-simple" onclick="pickFile()">
+      <span class="lens" aria-hidden="true"><span class="lens-arc"></span><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
       <span data-t="home.drop"></span>
+    </button>
+    <div class="rec-card">
+      <button class="btn btn-text-simple" onclick="openRecord()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-t="home.record"></span></button>
+      <p class="rec-beta" data-t="rec.beta"></p>
     </div>
-    <button class="btn btn-text-simple" onclick="openRecord()" data-t="home.record"></button>
-    <p class="rec-beta" data-t="rec.beta"></p>
     <p class="accuracy-note" data-t="notice.accuracy"></p>
     <button class="about-link" onclick="openAbout()" data-t="about.link"></button>
   </section>
@@ -631,31 +676,29 @@
       <button class="switch" onclick="setMode('simple')" data-t="sw.simple"></button>
     </div>
     <h1 data-t="home.proTitle"></h1>
-    <div class="scan-options">
-      <button class="drop-pro" onclick="pickFile()">
-        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><circle cx="12" cy="12" r="3"/></svg>
-        <div class="big" data-t="home.upload"></div>
-        <div class="small" data-t="home.uploadSub"></div>
-      </button>
-      <button class="drop-pro" onclick="openRecord()">
-        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-        <div class="big" data-t="home.recordShort"></div>
-        <div class="small" data-t="home.recordSub"></div>
-      </button>
-    </div>
-    <p class="rec-beta dark" data-t="rec.beta"></p>
-    <button class="btn btn-call btn-call-pro" onclick="openCall()" data-t="call.btn"></button>
+    <button class="panel drop-pro" onclick="pickFile()">
+      <span class="lens" aria-hidden="true"><span class="lens-arc"></span><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><circle cx="12" cy="12" r="3"/></svg></span>
+      <span class="big" data-t="home.upload"></span>
+      <span class="small" data-t="home.uploadSub"></span>
+    </button>
     <p class="accuracy-note dark" data-t="notice.accuracy"></p>
-    <div class="stats">
-      <div class="stat"><div class="n" id="stat-total">0</div><div class="l" data-t="stat.scans"></div></div>
-      <div class="stat"><div class="n" id="stat-fakes">0</div><div class="l" data-t="stat.busted"></div></div>
-      <div class="stat"><div class="n" id="stat-today">0</div><div class="l" data-t="stat.today"></div></div>
-    </div>
-    <details class="recent">
-      <summary><h2 data-t="home.history"></h2><span id="recheck-mark" hidden>🔄 <span data-t="recheck.title"></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <div id="history-list"></div>
-    </details>
     <button class="about-link" onclick="openAbout()" data-t="about.link"></button>
+    <button class="btn btn-call btn-call-pro" onclick="openCall()" data-t="call.btn"></button>
+    <div class="panel rec-panel">
+      <button class="rec-row" onclick="openRecord()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="big" data-t="home.recordShort"></span><span class="small" data-t="home.recordSub"></span></button>
+      <p class="rec-beta dark" data-t="rec.beta"></p>
+    </div>
+    <div class="panel mine">
+      <div class="stats">
+        <div class="stat"><div class="n" id="stat-total">0</div><div class="l" data-t="stat.scans"></div></div>
+        <div class="stat"><div class="n" id="stat-fakes">0</div><div class="l" data-t="stat.busted"></div></div>
+        <div class="stat"><div class="n" id="stat-today">0</div><div class="l" data-t="stat.today"></div></div>
+      </div>
+      <details class="recent">
+        <summary><h2 data-t="home.history"></h2><span id="recheck-mark" hidden>🔄 <span data-t="recheck.title"></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div id="history-list"></div>
+      </details>
+    </div>
   </section>
 
   <!-- Screen: voice recording -->
@@ -745,11 +788,13 @@
 
   <!-- Screen 4: scanning -->
   <section class="screen" id="scan">
-    <div class="spinner"></div>
+    <div class="lens" aria-hidden="true"><span class="lens-arc"></span><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><circle cx="12" cy="12" r="3"/></svg></div>
     <div class="title" id="scan-title"></div>
     <div class="file" id="scan-file"></div>
-    <div class="progress" id="scan-progress"></div>
-    <div class="progress" id="scan-wait" role="status" style="font-weight:700"></div>
+    <div class="scan-info">
+      <div class="progress" id="scan-progress"></div>
+      <div class="progress" id="scan-wait" role="status" style="font-weight:700"></div>
+    </div>
     <ul class="steps" id="scan-steps"></ul>
   </section>
 
@@ -817,7 +862,7 @@
     <div class="card gauge-wrap">
       <div class="gauge">
         <svg viewBox="0 0 36 36">
-          <circle cx="18" cy="18" r="15.9" fill="none" stroke="#2E2870" stroke-width="3.2"/>
+          <circle cx="18" cy="18" r="15.9" fill="none" stroke="#1F1A4E" stroke-width="3.2"/>
           <circle id="rp-ring" cx="18" cy="18" r="15.9" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0 100"/>
         </svg>
         <div class="num"><b id="rp-pct"></b><span>AI</span></div>
@@ -1359,6 +1404,7 @@
     maybe: '<svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14"/><path d="M12 18h.01"/></svg>'
   };
   const COLORS = { fake: '#E24B4A', real: '#5DCAA5', maybe: '#EF9F27' };
+  const TITLE_COLORS = { ...COLORS, fake: '#FF9A96' }; // the red itself is too dark to read on the purple card
 
   let mode = 'pro';
   let current = null;
@@ -3125,6 +3171,7 @@
   async function keepAwake(on) {
     if (!on && voiceBusy) return;
     awake = on;
+    document.body.classList.toggle('checking', on); // pauses the lens on the home screens
     clearTimeout(awakeTimer);
     if (on) awakeTimer = setTimeout(() => { voiceBusy = false; keepAwake(false); }, 20 * 60000); // something is stuck
     try {
@@ -3177,7 +3224,7 @@
     // "?" when the engines couldn't give a real number (rather than showing one we picked to mean "not sure").
     document.getElementById('rp-pct').textContent = noNumber(d) ? '?' : d.pct + '%';
     document.getElementById('rp-title').textContent = d.proTitle;
-    document.getElementById('rp-title').style.color = COLORS[d.verdict];
+    document.getElementById('rp-title').style.color = TITLE_COLORS[d.verdict];
     document.getElementById('rp-sub').textContent = d.proSub;
     document.getElementById('rp-badge').innerHTML = `<span class="badge-live">${t('badge.live')}</span>`;
 
