@@ -269,22 +269,24 @@
 
   /* Only have a link: how to check */
   #home-simple .link-help { color: var(--ink); font-size: 18px; margin: -6px 0; }
-  #link { gap: 18px; }
-  #link.pro { background: var(--dark-bg); color: #fff; }
-  #link.simple { background: #fff; color: var(--ink); }
-  #link .top { display: flex; justify-content: space-between; align-items: center; }
-  #link.pro .switch { border: 1px solid var(--violet); color: #fff; }
-  #link.simple .switch { border: 2px solid var(--violet); color: var(--ink); font-size: 16px; }
-  #link h1 { font-size: 26px; line-height: 1.25; }
+  :is(#link, #install) { gap: 18px; }
+  :is(#link, #install).pro { background: var(--dark-bg); color: #fff; }
+  :is(#link, #install).simple { background: #fff; color: var(--ink); }
+  :is(#link, #install) .top { display: flex; justify-content: space-between; align-items: center; }
+  :is(#link, #install).pro .switch { border: 1px solid var(--violet); color: #fff; }
+  :is(#link, #install).simple .switch { border: 2px solid var(--violet); color: var(--ink); font-size: 16px; }
+  :is(#link, #install) h1 { font-size: 26px; line-height: 1.25; }
   .link-text, .link-steps { font-size: 17px; line-height: 1.5; }
-  #link.simple .link-text, #link.simple .link-steps { font-size: 20px; }
+  :is(#link, #install).simple .link-text, :is(#link, #install).simple .link-steps { font-size: 20px; }
   .link-steps { list-style: none; counter-reset: n; display: flex; flex-direction: column; gap: 14px; border-radius: 20px; padding: 18px 16px; }
-  #link.pro .link-steps { background: var(--surface); border: 1px solid var(--line); }
-  #link.simple .link-steps { background: var(--violet-soft); }
+  :is(#link, #install).pro .link-steps { background: var(--surface); border: 1px solid var(--line); }
+  :is(#link, #install).simple .link-steps { background: var(--violet-soft); }
   .link-steps li { display: flex; gap: 12px; align-items: center; counter-increment: n; }
   .link-steps li::before { content: counter(n); flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--coral); color: var(--ink); font-weight: 700; display: flex; align-items: center; justify-content: center; }
   .link-note { font-size: 15px; line-height: 1.5; color: var(--muted); }
-  #link.pro .link-note { color: #C9C4F2; }
+  :is(#link, #install).pro .link-note { color: #C9C4F2; }
+  .step-pic { display: flex; gap: 8px; margin-inline-start: auto; flex: none; }
+  .step-pic svg { width: 40px; height: 40px; padding: 7px; border-radius: 10px; background: #fff; color: var(--ink); }
 
   /* Seniors: bigger text, family member, read aloud, feedback */
   .phone.big-text { zoom: 1.18; }
@@ -722,6 +724,23 @@
     </div>
   </section>
 
+  <!-- Screen: how to add the app to an iPhone's home screen -->
+  <section class="screen pro" id="install">
+    <div class="top">
+      <div class="logo"><span><span class="fake">Fake</span><span class="break">Break</span></span></div>
+      <button class="switch" onclick="go('welcome')" data-t="text.back"></button>
+    </div>
+    <h1 data-t="install.h"></h1>
+    <p class="link-text" data-t="install.text"></p>
+    <ol class="link-steps">
+      <li><span data-t="install.s1"></span><span class="step-pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></span></li>
+      <li><span data-t="install.s2"></span><span class="step-pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6v12h12V9h-2M12 15V3M8 7l4-4 4 4"/></svg></span></li>
+      <li><span data-t="install.s3"></span><span class="step-pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg></span></li>
+      <li><span data-t="install.s4"></span></li>
+    </ol>
+    <p class="link-note" data-t="install.note"></p>
+  </section>
+
   <!-- Screen: how to check when you only have a link -->
   <section class="screen" id="link">
     <div class="top">
@@ -998,7 +1017,13 @@
     'inapp.menu': ["או: לחצו על ••• למעלה ובחרו \"פתיחה בדפדפן\".", "Or: tap ••• at the top and choose \"Open in browser\".", "أو: اضغط ••• في الأعلى واختر \"فتح في المتصفح\".", "Или: нажмите ••• вверху и выберите «Открыть в браузере»."],
     'inapp.copy': ["העתיקו את הקישור", "Copy the link", "انسخ الرابط", "Скопировать ссылку"],
     'inapp.stay': ["להמשיך כאן בכל זאת", "Continue here anyway", "المتابعة هنا على أي حال", "Всё равно продолжить здесь"],
-    'install.ios': ['לחץ על כפתור השיתוף ⬆️ בתחתית Safari, ואז "הוסף למסך הבית".', 'Tap the Share button ⬆️ at the bottom of Safari, then "Add to Home Screen".', 'اضغط زر المشاركة ⬆️ أسفل Safari، ثم "إضافة إلى الشاشة الرئيسية".', 'Нажмите «Поделиться» ⬆️ внизу Safari, затем «На экран Домой».'],
+    'install.h': ["איך מוסיפים לאייפון", "Add it to your iPhone", "كيف تضيفه إلى الآيفون", "Как добавить на iPhone"],
+    'install.text': ["ב-Safari, כשהאתר הזה פתוח:", "In Safari, with this site open:", "في Safari، والموقع مفتوح:", "В Safari, когда этот сайт открыт:"],
+    'install.s1': ["לוחצים על הקווים או על 3 הנקודות, ליד הכתובת", "Tap the lines or the 3 dots, next to the address", "اضغط على الخطوط أو النقاط الثلاث، بجانب العنوان", "Нажмите на линии или три точки рядом с адресом"],
+    'install.s2': ["לוחצים על \"שיתוף\" (Share)", "Tap \"Share\"", "اضغط \"مشاركة\" (Share)", "Нажмите «Поделиться» (Share)"],
+    'install.s3': ["גוללים למטה ולוחצים על \"הוסף למסך הבית\" (Add to Home Screen)", "Scroll down and tap \"Add to Home Screen\"", "مرر للأسفل واضغط \"إضافة إلى الشاشة الرئيسية\" (Add to Home Screen)", "Прокрутите вниз и нажмите «На экран Домой» (Add to Home Screen)"],
+    'install.s4': ["לוחצים על \"הוסף\" (Add)", "Tap \"Add\"", "اضغط \"إضافة\" (Add)", "Нажмите «Добавить» (Add)"],
+    'install.note': ["רואים את סימן השיתוף כבר במסך? מתחילים מצעד 2. הכפתורים יכולים להיראות קצת אחרת בכל אייפון. אפשר גם להשתמש באפליקציה בלי להוסיף אותה.", "Already see the Share sign on the screen? Start from step 2. The buttons can look a little different on each iPhone. You can also use the app without adding it.", "ترى علامة المشاركة على الشاشة؟ ابدأ من الخطوة 2. قد تبدو الأزرار مختلفة قليلًا من آيفون لآخر. يمكنك أيضًا استخدام التطبيق بدون إضافته.", "Уже видите знак «Поделиться» на экране? Начните с шага 2. На разных iPhone кнопки могут немного отличаться. Приложением можно пользоваться и без добавления."],
     'intro.watch':['צפה בסרטון ההדרכה', 'Watch the guide', 'شاهد الفيديو التعريفي', 'Смотреть обучение'],
     'welcome.start':['בואו נתחיל', "Let's start", 'لنبدأ', 'Начать'],
 
@@ -1310,7 +1335,7 @@
 
   // ---------- Install to home screen (free, no app store) ----------
   // Android/desktop Chrome: offer the browser's own install prompt. iPhone: Safari has no prompt, so the
-  // button explains "Share → Add to Home Screen". Hidden when already running as the installed app.
+  // button opens a screen with the steps. Hidden when already running as the installed app.
 
   let installPrompt = null;
   const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -1335,7 +1360,7 @@
       installPrompt = null;
       updateInstallButton();
     } else {
-      toast(t('install.ios'));
+      go('install');
     }
   }
 
