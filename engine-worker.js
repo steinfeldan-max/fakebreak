@@ -64,7 +64,7 @@ self.onmessage = async ({ data: m }) => {
     if (m.init) {
       const bytes = new Uint8Array(m.init.bytes);
       if (m.init.single) toSingleView(bytes);
-      if (m.init.gpu) ort.env.wasm.numThreads = 1;
+      if (m.init.gpu || m.init.oneCore) ort.env.wasm.numThreads = 1;
       session = await ort.InferenceSession.create(bytes, { executionProviders: [m.init.gpu ? 'webgpu' : 'wasm'], logSeverityLevel: 3 });
       self.postMessage({ id: m.id, ok: true, inputNames: session.inputNames, outputNames: session.outputNames, threads: ort.env.wasm.numThreads });
       return;
