@@ -29,7 +29,7 @@ async function receiveShare(request) {
     }));
   }
   const text = [form.get('title'), form.get('text'), form.get('url')].filter(Boolean).join('\n');
-  if (text) await cache.put('text', new Response(text));
+  if (text) await cache.put('text', new Response(text.slice(0, 4000)));
   return Response.redirect('./?shared=1', 303);
 }
 
